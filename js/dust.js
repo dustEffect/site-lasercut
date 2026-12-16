@@ -45,6 +45,22 @@
   // Campo de poeira: posições e velocidades aleatórias; drift lento e
   // subtil — a poeira paira mais do que cai, por isso a componente vertical
   // é pequena e sempre ascendente.
+  // Sprite circular suave: gradiente radial num canvas 64×64 — sem texture
+  // externa. Sem map, o PointsMaterial desenha quadrados sólidos.
+  function makeDustTexture(THREE) {
+    var canvas = document.createElement('canvas');
+    canvas.width = 64;
+    canvas.height = 64;
+    var ctx = canvas.getContext('2d');
+    var gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
+    gradient.addColorStop(0.4, 'rgba(255, 255, 255, 0.5)');
+    gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 64, 64);
+    return new THREE.CanvasTexture(canvas);
+  }
+
   function createDustField(THREE, count) {
     var positions = new Float32Array(count * 3);
     var velocities = new Float32Array(count * 3);
@@ -65,6 +81,7 @@
       sizeAttenuation: true,
       transparent: true,
       opacity: 0.35,
+      map: makeDustTexture(THREE), // partículas circulares em vez de quadrados
       depthWrite: false
     });
     var points = new THREE.Points(geometry, material);

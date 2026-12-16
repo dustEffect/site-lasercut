@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - Instagram de encomendas: @dusteffect8080 → @silviadalmeida28 (CTA, footer, meta, docs).
+- Poeira do hero (ticket 09): partículas passam de quadrados sólidos a pontos circulares suaves (`CanvasTexture` com gradiente radial, gerado em runtime).
 
 ### Added
 
