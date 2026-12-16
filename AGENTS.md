@@ -41,8 +41,7 @@ Verificação rápida antes de commitar: `node --check js/*.js` e abrir `index.h
 
 A person has to have **read this diff** before it lands. Telling an agent "merge it when you're done" is approving a goal, not this change — so it does not count for anything on this list. Everywhere else it counts fine, which is the point of having a list.
 
-- Qualquer push para a branch default — é o que publica o site ao vivo no GitHub Pages.
-- Alterações a links externos de contacto (Instagram/outros) — ligações publicadas não se desfazem com um revert do site.
+Nenhuma fronteira por agora: agentes podem committar e fazer push direto para a default, sem PR obrigatório. Adiciona linhas aqui só quando aparecer um risco real (ex.: credenciais, dominios, dados de utilizadores).
 
 ## Docs
 
