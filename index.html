@@ -27,10 +27,10 @@
     <svg class="laser-title" viewBox="30 -694 14468 748" aria-hidden="true" focusable="false">
       <defs>
         <filter id="laser-glow" x="-100%" y="-100%" width="300%" height="300%">
-          <feGaussianBlur stdDeviation="30" result="blur" />
+          <feGaussianBlur stdDeviation="45" result="blur" />
           <feMerge>
             <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
+      <circle class="laser-tip" r="64" cx="30" cy="-350" filter="url(#laser-glow)" />
           </feMerge>
         </filter>
       </defs>

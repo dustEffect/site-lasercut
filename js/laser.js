@@ -10,8 +10,9 @@
 (function () {
   'use strict';
 
-  var DURATION_MS = 2800;
-  var FILL_START = 0.75; // fill só aparece a partir de 75% do desenho
+  var DURATION_MS = 5600;
+  var FILL_START = 0.45; // fill começa aos 45% e ganha força ao longo do resto
+  var FILL_RAMP = 0.55; // fração da animação sobre a qual o fill sobe de 0 a 1
 
   var hero = document.getElementById('hero');
   var stroke = document.querySelector('.laser-title-stroke');
@@ -28,9 +29,8 @@
   stroke.style.strokeDashoffset = String(total);
   stroke.style.fillOpacity = '0';
 
-  function easeInOutQuad(t) {
-    return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-  }
+  // Velocidade constante: o laser é uma máquina, não uma easing curve —
+  // e linear mantém o traço legível do início ao fim.
 
   function run() {
     var start = null;
@@ -39,12 +39,13 @@
     function frame(ts) {
       if (start === null) start = ts;
       var p = Math.min((ts - start) / DURATION_MS, 1);
-      var e = easeInOutQuad(p);
+      var e = p; // linear (ver comentário de easeInOutQuad removido)
       stroke.style.strokeDashoffset = String(total * (1 - e));
       var pt = stroke.getPointAtLength(total * e);
       tip.setAttribute('cx', String(pt.x));
       tip.setAttribute('cy', String(pt.y));
-      stroke.style.fillOpacity = p > FILL_START ? String((p - FILL_START) / (1 - FILL_START)) : '0';
+      // Fill sobe de 0 a 1 entre FILL_START e FILL_START + FILL_RAMP.
+      stroke.style.fillOpacity = String(Math.min(Math.max((p - FILL_START) / FILL_RAMP, 0), 1));
       if (p < 1) {
         requestAnimationFrame(frame);
       } else {
