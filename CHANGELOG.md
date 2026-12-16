@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Instagram de encomendas: @dusteffect8080 → @silviadalmeida28 (CTA, footer, meta, docs).
+
 ### Added
 
 - Auditoria AI-ready: matriz de manutenção no `AGENTS.md`, reviewer `blast-radius`, skill `shipping-a-change`, workflow CI (syntax JS + HTML well-formed).

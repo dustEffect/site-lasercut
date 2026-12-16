@@ -3,7 +3,7 @@
 Site estático de página única (HTML/CSS/JS puro, sem build) que divulga
 artigos feitos à mão com laser cutting. Estética dark premium — referência:
 fountainheadny.com (maiúsculas espaçadas, botões de contorno fino). Bilingue
-PT (default)/EN. Encomendas via Instagram @dusteffect8080. Publicado no
+PT (default)/EN. Encomendas via Instagram @silviadalmeida28. Publicado no
 GitHub Pages.
 
 ## Sistema de tickets

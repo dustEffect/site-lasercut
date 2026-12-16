@@ -3,7 +3,7 @@
 [![AI Ready](https://img.shields.io/badge/AI--Ready-yes-brightgreen?style=flat)](https://github.com/johnpapa/ai-ready)
 
 Site estático de página única que divulga artigos feitos à mão com laser
-cutting. Encomendas via Instagram [@dusteffect8080](https://instagram.com/dusteffect8080).
+cutting. Encomendas via Instagram [@silviadalmeida28](https://instagram.com/silviadalmeida28).
 Publicado no GitHub Pages.
 
 ## Contributing

@@ -12,7 +12,7 @@ var I18N = {
     'encomendar.title': 'ENCOMENDAR',
     'encomendar.text': 'Encomendas via Instagram — responde à DM e combinamos tudo.',
     'encomendar.cta': 'ENCOMENDAR',
-    'footer.handle': '@dusteffect8080'
+    'footer.handle': '@silviadalmeida28'
   },
   en: {
     'hero.tagline': 'The keepsake warms in caring hands.',
@@ -26,6 +26,6 @@ var I18N = {
     'encomendar.title': 'ORDER',
     'encomendar.text': 'Orders via Instagram — reply to the DM and we sort everything out.',
     'encomendar.cta': 'ORDER NOW',
-    'footer.handle': '@dusteffect8080'
+    'footer.handle': '@silviadalmeida28'
   }
 };
