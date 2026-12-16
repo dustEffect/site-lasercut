@@ -4,34 +4,34 @@
 // bloco de dados como única fonte de verdade.
 var GALLERY_ITEMS = [
   {
-    src: 'https://images.unsplash.com/photo-1533090161767-e6ffed986c88?q=80&w=800&auto=format&fit=crop',
-    title: { pt: 'Caixa de joias', en: 'Jewelry box' },
-    description: { pt: 'Contraplacado gravado e cortado a laser, acabamento em cera.', en: 'Laser-engraved and cut plywood, waxed finish.' }
+    src: 'img/ornamento-estrela.jpg',
+    title: { pt: 'Ornamento Estrela Personalizado', en: 'Custom Star Ornament' },
+    description: { pt: 'Gravura a laser em madeira, presente personalizado.', en: 'Laser-engraved wood, a personalized gift.' }
   },
   {
-    src: 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?q=80&w=800&auto=format&fit=crop',
-    title: { pt: 'Placa de luz', en: 'Light plate' },
-    description: { pt: 'Acrílico cortado a laser com gravação dupla camada.', en: 'Laser-cut acrylic with double-layer engraving.' }
+    src: 'img/bola-personalizada.jpg',
+    title: { pt: 'Bola Natalina Personalizada', en: 'Personalized Christmas Bauble' },
+    description: { pt: 'Bola gravada a laser com nome e data à escolha.', en: 'Bauble laser-engraved with a name and date of your choice.' }
   },
   {
-    src: 'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=800&auto=format&fit=crop',
-    title: { pt: 'Mapa das ilhas', en: 'Islands map' },
-    description: { pt: 'MDF cortado peça a peça e montado à mão em camadas.', en: 'MDF cut piece by piece and hand-assembled in layers.' }
+    src: 'img/mapa-porto.jpg',
+    title: { pt: 'Mapa do Porto em Luz', en: 'Porto Map in Light' },
+    description: { pt: 'Mapa cortada a laser com retroiluminação.', en: 'Laser-cut map with backlighting.' }
   },
   {
-    src: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?q=80&w=800&auto=format&fit=crop',
-    title: { pt: 'Suporte de utensílios', en: 'Utensil holder' },
-    description: { pt: 'Bétula encaixada sem cola, cortada num só passo.', en: 'Joinery-fit birch, no glue, cut in a single pass.' }
+    src: 'img/conjunto-para-lembranca.jpg',
+    title: { pt: 'Conjunto Para Lembrança', en: 'Memorial Keepsake Set' },
+    description: { pt: 'Conjunto em madeira cortado e gravado a laser, feito para durar.', en: 'Wood set cut and engraved by laser, made to last.' }
   },
   {
-    src: 'https://images.unsplash.com/photo-1452860606245-08befc0ff44b?q=80&w=800&auto=format&fit=crop',
-    title: { pt: 'Quadro geométrico', en: 'Geometric artwork' },
-    description: { pt: 'Padrão gravado e recortado em contraplacado natural.', en: 'Pattern engraved and cut out in natural plywood.' }
+    src: 'img/chaveiro-pomba.jpg',
+    title: { pt: 'Chaveiro Pomba', en: 'Dove Keychain' },
+    description: { pt: 'Silhueta cortada a laser em madeira, acabamento lixado à mão.', en: 'Laser-cut wood silhouette, hand-sanded finish.' }
   },
   {
-    src: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?q=80&w=800&auto=format&fit=crop',
-    title: { pt: 'Porta-retratos', en: 'Photo frame' },
-    description: { pt: 'Moldura fina cortada a laser, montagem artesanal.', en: 'Slim laser-cut frame, hand-assembled.' }
+    src: 'img/mecanica-typewriter.jpg',
+    title: { pt: 'Mecanica Typewriter', en: 'Typewriter Model' },
+    description: { pt: 'Puzzle 3D em madeira, montado peça a peça.', en: '3D wooden puzzle, assembled piece by piece.' }
   }
 ];
 
