@@ -110,9 +110,11 @@ section p + p {
   z-index: 2;
 }
 
-/* Tagline do hero: um notch acima do corpo padrão (o resto fica como está) */
+/* Tagline do hero: um notch acima do corpo padrão. O piso é baixo de propósito:
+   em telemóvel o título SVG encolhe com a largura do ecrã (~16px de maiúsculas
+   a 390px) e um clamp alto faria a tagline crescer mais que o próprio título. */
 #hero > p {
-  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  font-size: clamp(0.95rem, 2vw, 1.3rem);
 }
 
 /* Nome da marca: SVG com o contorno gravado a laser (ticket 10). O viewBox
@@ -123,7 +125,7 @@ section p + p {
 
 .laser-title {
   display: block;
-  width: min(92vw, 1240px);
+  width: min(96vw, 1240px);
   height: auto;
   margin: 0 auto;
   color: var(--fg); /* stroke/fill do path herdam currentColor */
