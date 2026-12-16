@@ -4,9 +4,9 @@
 
 **Blocked by:** 01 — Esqueleto premium + publicação no GitHub Pages.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Grelha responsiva (3 colunas desktop → 1-2 telemóvel) com ~6 itens placeholder
-- [ ] Cada item: imagem, título, descrição curta
-- [ ] Adicionar/trocar um artigo exige editar apenas o bloco de dados, sem tocar no HTML/CSS
-- [ ] Imagens com dimensões definidas para não pular o layout ao carregar
+- [x] Grelha responsiva (3 colunas desktop → 1-2 telemóvel) com ~6 itens placeholder
+- [x] Cada item: imagem, título, descrição curta
+- [x] Adicionar/trocar um artigo exige editar apenas o bloco de dados, sem tocar no HTML/CSS
+- [x] Imagens com dimensões definidas para não pular o layout ao carregar
