@@ -10,7 +10,7 @@
 (function () {
   'use strict';
 
-  var DURATION_MS = 5600;
+  var DURATION_MS = 9000;
   var FILL_START = 0.45; // fill começa aos 45% e ganha força ao longo do resto
   var FILL_RAMP = 0.55; // fração da animação sobre a qual o fill sobe de 0 a 1
 
