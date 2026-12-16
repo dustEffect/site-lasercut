@@ -24,6 +24,18 @@ body {
   line-height: 1.6;
 }
 
+/* Grain/noise subtil sobre todo o site (ticket 07): SVG feTurbulence em data-URI,
+   fixo e estático — zero JS, sem repaints em scroll. Fica por baixo do toggle (z-index 10). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.04;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E") repeat;
+}
+
 /* Títulos de secção: maiúsculas com letter-spacing largo */
 h1,
 h2 {
@@ -146,7 +158,9 @@ section p + p {
 #como-feito,
 #galeria,
 #encomendar {
-  border-top: 1px solid rgba(242, 242, 242, 0.12);
+  border-top: 1px solid rgba(196, 144, 92, 0.18);
+  /* Brilho radial subtil em tom de madeira no topo de cada secção */
+  background: radial-gradient(120% 55% at 50% 0, rgba(196, 144, 92, 0.06), transparent 70%);
 }
 
 /* Como é feito: 4 passos numerados em grelha — 1 coluna em telemóvel,

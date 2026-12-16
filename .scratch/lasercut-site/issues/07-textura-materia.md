@@ -4,10 +4,10 @@
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Grain visível mas subtil em fundo escuro — sem banding nem granulação agressiva
-- [ ] Gradientes ténues nos separadores entre secções, coerentes com o tema dark premium
-- [ ] Zero impacto em performance (overlay estático, sem JS, sem repaints em scroll)
-- [ ] Legibilidade de todos os textos mantida em desktop e telemóvel
-- [ ] CHANGELOG atualizado em Unreleased
+- [x] Grain visível mas subtil em fundo escuro — sem banding nem granulação agressiva
+- [x] Gradientes ténues nos separadores entre secções, coerentes com o tema dark premium
+- [x] Zero impacto em performance (overlay estático, sem JS, sem repaints em scroll)
+- [x] Legibilidade de todos os textos mantida em desktop e telemóvel
+- [x] CHANGELOG atualizado em Unreleased
