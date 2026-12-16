@@ -72,6 +72,7 @@ section p + p {
 
 /* Hero: ecrã-cheio — foto escura de madeira com overlay escuro para legibilidade */
 #hero {
+  position: relative; /* ancora o canvas da poeira (ticket 09) */
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -81,6 +82,25 @@ section p + p {
   background:
     linear-gradient(rgba(10, 10, 10, 0.6), rgba(10, 10, 10, 0.6)),
     url("../img/hero.jpg") center / cover no-repeat;
+}
+
+/* Camada 3 — poeira Three.js (ticket 09): o canvas fica dentro do hero,
+   acima do background e por baixo do conteúdo (z-index 1 vs 2); o grain
+   global (body::before, z-index 2) continua a pintar por cima. Com
+   pointer-events: none os cliques nos botões do hero não são interceptados. */
+.hero-dust {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* O conteúdo do hero precisa de z-index próprio para ficar à frente do canvas */
+#hero h1,
+#hero > p,
+#hero .hero-actions {
+  position: relative;
+  z-index: 2;
 }
 
 /* Nome da marca grande; clamp encolhe em telemóvel sem cortar */

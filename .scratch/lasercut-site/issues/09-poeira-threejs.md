@@ -4,12 +4,12 @@
 
 **Blocked by:** 08 — Movimento (o parallax do hero decide como o canvas se relaciona com ele).
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Poeira visível mas subtil — densidade e velocidade coerentes com a estética premium, não com festa de partículas
-- [ ] Three.js carregado lazy de CDN com versão pinada, apenas quando o hero é visto — LCP do site não regride
-- [ ] ~1k partículas abaixo de 768px; `devicePixelRatio` capped em 2
-- [ ] `prefers-reduced-motion: reduce` desliga o canvas (hero fica como está)
-- [ ] Fallback estático graceful se WebGL falhar ou não existir — sem erros na consola
-- [ ] Canvas não interfere com o parallax da 08 nem com os cliques nos botões do hero
-- [ ] CHANGELOG atualizado em Unreleased
+- [x] Poeira visível mas subtil — densidade e velocidade coerentes com a estética premium, não com festa de partículas
+- [x] Three.js carregado lazy de CDN com versão pinada, apenas quando o hero é visto — LCP do site não regride
+- [x] ~1k partículas abaixo de 768px; `devicePixelRatio` capped em 2
+- [x] `prefers-reduced-motion: reduce` desliga o canvas (hero fica como está)
+- [x] Fallback estático graceful se WebGL falhar ou não existir — sem erros na consola
+- [x] Canvas não interfere com o parallax da 08 nem com os cliques nos botões do hero
+- [x] CHANGELOG atualizado em Unreleased

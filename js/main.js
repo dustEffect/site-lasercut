@@ -152,6 +152,9 @@ function initHeroParallax() {
     ticking = false;
     var offset = Math.min(window.scrollY * 0.15, 30);
     for (var i = 0; i < heroContent.length; i++) {
+      // O canvas da poeira (ticket 09) é filho direto do hero mas fica
+      // parado: o parallax só desliza o conteúdo textual.
+      if (heroContent[i].nodeName === 'CANVAS') continue;
       heroContent[i].style.transform = 'translate3d(0, ' + offset + 'px, 0)';
     }
   }

@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Camada gráfica 3 — poeira Three.js no hero (ticket 09): campo de `THREE.Points` (~4k partículas, ~1k abaixo de 768px) com drift lento em tom quente `rgb(220,200,170)`; canvas `.hero-dust` criado dinamicamente dentro do hero (`pointer-events: none`, z-index entre o background e o conteúdo). Three.js r160 pinado via ES module com `import()` dinâmico lazy (só quando o hero é visto); desligado com `prefers-reduced-motion`, sem WebGL o hero fica inalterado, `devicePixelRatio` capped em 2 e o render loop pausa fora do viewport ou com a página escondida.
 - Camada gráfica 2 — movimento (ticket 08): reveal das secções via IntersectionObserver (fade/slide subtil, uma vez só), parallax ligeiro do conteúdo do hero (≤30px, requestAnimationFrame) e hovers mais vivos nos `.btn` e `.gallery-item`; tudo desligado com `prefers-reduced-motion: reduce`.
 - Secção "COMO É FEITO" entre Sobre e Galeria: o ofício em 4 passos numerados (grelha 4→2→1 colunas), textos PT/EN nas chaves `comoFeito.*` de `js/i18n.js`.
 - Auditoria AI-ready: matriz de manutenção no `AGENTS.md`, reviewer `blast-radius`, skill `shipping-a-change`, workflow CI (syntax JS + HTML well-formed).
