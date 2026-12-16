@@ -110,7 +110,6 @@ section p + p {
   z-index: 2;
 }
 
-
 /* Nome da marca: SVG com o contorno gravado a laser (ticket 10). O viewBox
    tem proporção ~19:1, por isso o sizing é pela largura, não por font-size. */
 #hero h1 {
