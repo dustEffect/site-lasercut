@@ -102,6 +102,16 @@ section p + p {
   color: var(--bg);
 }
 
+/* CTA grande do ticket 05: mesmo botão de contorno fino, em escala acima */
+.encomendar-cta {
+  margin-top: 2.5rem;
+}
+
+.encomendar-cta .btn {
+  font-size: 1rem;
+  padding: 1.2rem 3.5rem;
+}
+
 /* Separadores subtis entre secções */
 #sobre,
 #galeria,
