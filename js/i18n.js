@@ -1,7 +1,7 @@
 // Dicionário de traduções do site (textos estáticos PT/EN); o catálogo de produtos vive em GALLERY_ITEMS no main.js.
 var I18N = {
   pt: {
-    'hero.tagline': 'Artigos feitos à mão com laser cutting.',
+    'hero.tagline': 'A recordação aquece quando alguém a toca com carinho.',
     'hero.gallery': 'Galeria',
     'hero.order': 'Encomendar',
     'sobre.title': 'SOBRE',
@@ -15,7 +15,7 @@ var I18N = {
     'footer.handle': '@dusteffect8080'
   },
   en: {
-    'hero.tagline': 'Handcrafted pieces made with laser cutting.',
+    'hero.tagline': 'The keepsake warms in caring hands.',
     'hero.gallery': 'Gallery',
     'hero.order': 'Order',
     'sobre.title': 'ABOUT',
