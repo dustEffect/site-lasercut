@@ -129,7 +129,7 @@ section p + p {
   align-items: center;
   gap: 0.5rem;
   width: min(96vw, 1240px);
-  margin: 0 auto;
+  width: min(100%, 1240px); /* 96vw era maior que a content box do hero (padding 1.5rem); margin auto não centra elemento que transborda → título torto em telemóvel */
 }
 
 .laser-title {
