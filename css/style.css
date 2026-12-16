@@ -1,0 +1,106 @@
+/* Tema premium dark — referência: fountainheadny.com */
+
+:root {
+  --bg: #0a0a0a;
+  --fg: #f2f2f2;
+  --fg-muted: #9a9a9a;
+  --line: #f2f2f2;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* Títulos de secção: maiúsculas com letter-spacing largo */
+h1,
+h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  font-weight: 500;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+section {
+  padding: 6rem 1.5rem;
+  text-align: center;
+}
+
+section p {
+  color: var(--fg-muted);
+  max-width: 65ch;
+  margin: 0 auto;
+}
+
+/* Hero: stub — ticket 02 aplica 100vh + imagem de fundo */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Botões de contorno fino: 1px, sem fill */
+.btn {
+  display: inline-block;
+  border: 1px solid var(--line);
+  color: var(--fg);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 0.75rem;
+  padding: 0.9rem 2.2rem;
+  background: transparent;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.btn:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+/* Separadores subtis entre secções */
+#sobre,
+#galeria,
+#encomendar {
+  border-top: 1px solid rgba(242, 242, 242, 0.12);
+}
+
+footer {
+  border-top: 1px solid rgba(242, 242, 242, 0.12);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  color: var(--fg-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
