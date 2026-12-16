@@ -135,12 +135,13 @@ section p + p {
   font-size: 0.75rem;
   padding: 0.9rem 2.2rem;
   background: transparent;
-  transition: background 0.25s ease, color 0.25s ease;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 
 .btn:hover {
   background: var(--fg);
   color: var(--bg);
+  transform: translateY(-2px);
 }
 
 /* CTA grande do ticket 05: mesmo botão de contorno fino, em escala acima */
@@ -263,4 +264,47 @@ footer {
   font-size: 0.8rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
+}
+
+/* Reveal no scroll (ticket 08): a classe .reveal é adicionada via JS antes
+   de observar (IntersectionObserver), por isso sem JS o conteúdo nunca fica
+   escondido. Animação só em transform/opacity — sem layout shift. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hovers vivos nos cards da galeria: lift subtil no hover (ticket 08) */
+.gallery-item {
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-4px);
+}
+
+/* prefers-reduced-motion: desliga reveal, parallax (guard no JS) e hovers
+   animados (ticket 08) */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn,
+  .gallery-item {
+    transition: none;
+  }
+
+  .btn:hover,
+  .gallery-item:hover {
+    transform: none;
+  }
 }

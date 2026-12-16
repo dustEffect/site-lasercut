@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Camada gráfica 2 — movimento (ticket 08): reveal das secções via IntersectionObserver (fade/slide subtil, uma vez só), parallax ligeiro do conteúdo do hero (≤30px, requestAnimationFrame) e hovers mais vivos nos `.btn` e `.gallery-item`; tudo desligado com `prefers-reduced-motion: reduce`.
 - Secção "COMO É FEITO" entre Sobre e Galeria: o ofício em 4 passos numerados (grelha 4→2→1 colunas), textos PT/EN nas chaves `comoFeito.*` de `js/i18n.js`.
 - Auditoria AI-ready: matriz de manutenção no `AGENTS.md`, reviewer `blast-radius`, skill `shipping-a-change`, workflow CI (syntax JS + HTML well-formed).
 - Camada gráfica 1 (textura e matéria): overlay de grain SVG `feTurbulence` em `body::before` (fixo, `pointer-events: none`, opacidade 0.04) e separadores das secções com linha e brilho radial em tom de madeira.

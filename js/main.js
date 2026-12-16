@@ -114,3 +114,52 @@ document.querySelectorAll('a[href^="#"]').forEach(function (link) {
     target.scrollIntoView({ behavior: 'smooth' });
   });
 });
+
+// Camada gráfica 2 — movimento (ticket 08). Tudo desligado quando o
+// utilizador pede prefers-reduced-motion: reduce.
+var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// Reveal das secções: fade/slide subtil ao entrar no viewport, uma vez só.
+// A classe .reveal é adicionada aqui (não no HTML) para que sem JS o
+// conteúdo fique sempre visível; a animação só toca em transform/opacity.
+function initReveal() {
+  if (prefersReducedMotion.matches || !('IntersectionObserver' in window)) return;
+  // threshold 0 + rootMargin: dispara pouco depois de a secção entrar no
+  // ecrã; um threshold por porcentagem falharia em secções mais altas que o
+  // viewport (galeria em telemóvel), que nunca atingiriam a percentagem.
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('reveal-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('#sobre, #como-feito, #galeria, #encomendar').forEach(function (section) {
+    section.classList.add('reveal');
+    observer.observe(section);
+  });
+}
+initReveal();
+
+// Parallax ligeiro do hero (≤ 30px): o conteúdo desliza na direção do scroll
+// enquanto a página ainda mostra o hero; coalescido com requestAnimationFrame
+// para não rebolar.
+function initHeroParallax() {
+  if (prefersReducedMotion.matches) return;
+  var heroContent = document.getElementById('hero').children;
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var offset = Math.min(window.scrollY * 0.15, 30);
+    for (var i = 0; i < heroContent.length; i++) {
+      heroContent[i].style.transform = 'translate3d(0, ' + offset + 'px, 0)';
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }, { passive: true });
+  update();
+}
+initHeroParallax();

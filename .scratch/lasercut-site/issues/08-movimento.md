@@ -4,11 +4,11 @@
 
 **Blocked by:** None (can start immediately; partilha apenas o hero com a 07).
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Reveal das secções usa apenas `transform`/`opacity` (sem jank, sem layout shift)
-- [ ] Parallax do hero subtil (≤30px de deslocamento), via `requestAnimationFrame`
-- [ ] Hovers nos botões de contorno e cards da galeria mais vivos, coerentes com o tema
-- [ ] `prefers-reduced-motion: reduce` desliga reveal, parallax e hovers animados
-- [ ] Sem erros na consola em desktop e telemóvel
-- [ ] CHANGELOG atualizado em Unreleased
+- [x] Reveal das secções usa apenas `transform`/`opacity` (sem jank, sem layout shift)
+- [x] Parallax do hero subtil (≤30px de deslocamento), via `requestAnimationFrame`
+- [x] Hovers nos botões de contorno e cards da galeria mais vivos, coerentes com o tema
+- [x] `prefers-reduced-motion: reduce` desliga reveal, parallax e hovers animados
+- [x] Sem erros na consola em desktop e telemóvel
+- [x] CHANGELOG atualizado em Unreleased
