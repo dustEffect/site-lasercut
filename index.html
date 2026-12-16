@@ -88,6 +88,8 @@
   <!-- Galeria: a grelha é renderizada a partir do bloco de dados GALLERY_ITEMS em js/main.js -->
   <section id="galeria">
     <h2 data-i18n="galeria.title">GALERIA</h2>
+    <!-- Chips de filtro por categoria (ticket 11), renderizadas a partir de CATEGORIES em js/main.js -->
+    <div class="gallery-filters" aria-label="Filtrar galeria / Filter gallery"></div>
     <div class="gallery-grid"></div>
   </section>
 
@@ -95,6 +97,7 @@
   <section id="encomendar">
     <h2 data-i18n="encomendar.title">ENCOMENDAR</h2>
     <p data-i18n="encomendar.text">Encomendas via Instagram — responde à DM e combinamos tudo.</p>
+    <p data-i18n="encomendar.b2b">Também fazemos ofertas e brindes de empresa — peças e gravações com o logotipo da tua marca.</p>
     <div class="encomendar-cta">
       <a class="btn" href="https://instagram.com/silviadalmeida28" target="_blank" rel="noopener" data-i18n="encomendar.cta">ENCOMENDAR</a>
     </div>
@@ -103,6 +106,26 @@
   <footer id="footer">
     <p data-i18n="footer.handle">@silviadalmeida28</p>
   </footer>
+
+  <!-- Modal de produto (ticket 11): um <dialog> partilhado que o JS preenche
+       ao clicar (ou Enter/Espaço) num cartão da galeria. -->
+  <dialog id="product-modal" aria-labelledby="modal-title">
+    <button type="button" id="modal-close" aria-label="Fechar">×</button>
+    <img id="modal-photo" alt="" />
+    <div id="modal-thumbs"></div>
+    <div class="modal-body">
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc"></p>
+      <span id="modal-badge" class="badge-customizable" hidden></span>
+      <div id="modal-options" hidden>
+        <h4 id="modal-options-title"></h4>
+        <ul id="modal-options-list"></ul>
+      </div>
+      <div class="modal-cta">
+        <a class="btn" id="modal-cta" href="https://instagram.com/silviadalmeida28" target="_blank" rel="noopener" data-i18n="encomendar.cta">ENCOMENDAR</a>
+      </div>
+    </div>
+  </dialog>
 
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>

@@ -361,6 +361,16 @@ footer {
   transform: translateY(-4px);
 }
 
+/* Cartão inteiro clica (ticket 11): affordance de cursor + foco visível */
+.gallery-item {
+  cursor: pointer;
+}
+
+.gallery-item:focus-visible {
+  outline: 1px solid var(--fg);
+  outline-offset: 4px;
+}
+
 /* prefers-reduced-motion: desliga reveal, parallax (guard no JS) e hovers
    animados (ticket 08) */
 @media (prefers-reduced-motion: reduce) {
@@ -371,6 +381,7 @@ footer {
   }
 
   .btn,
+  .filter-chip,
   .gallery-item {
     transition: none;
   }
@@ -379,4 +390,157 @@ footer {
   .gallery-item:hover {
     transform: none;
   }
+}
+
+/* Chips de filtro por categoria (ticket 11): contorno fino como os botões,
+   seleção única com o ativo em fill */
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.filter-chip {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg-muted);
+  font-family: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.7rem;
+  padding: 0.5rem 1.2rem;
+  cursor: pointer;
+  transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--fg);
+  color: var(--fg);
+}
+
+.filter-chip.chip-active {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
+}
+
+/* Badge de personalizabilidade: contorno âmbar subtil no cartão e no modal */
+.badge-customizable {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid rgba(196, 144, 92, 0.45);
+  padding: 0.2rem 0.6rem;
+}
+
+/* Modal de produto (ticket 11): painel escuro sobre backdrop; o dialog é
+   position:fixed por defeito no user-agent, por isso o close ancora nele */
+#product-modal {
+  /* margin:auto repõe a centralização do dialog que o reset * { margin: 0 } mata */
+  margin: auto;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  padding: 0;
+  width: min(560px, calc(100% - 3rem));
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+#product-modal::backdrop {
+  background: rgba(10, 10, 10, 0.8);
+}
+
+#modal-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  background: rgba(10, 10, 10, 0.55);
+  border: 1px solid var(--line);
+  color: var(--fg);
+  font-size: 1.2rem;
+  line-height: 1;
+  width: 2.2rem;
+  height: 2.2rem;
+  cursor: pointer;
+}
+
+#modal-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+#modal-thumbs {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem 0;
+}
+
+/* Sem fotos extras não há barra de thumbs */
+#modal-thumbs:empty {
+  display: none;
+}
+
+.modal-thumb {
+  border: 1px solid var(--line);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  width: 3.5rem;
+}
+
+.modal-thumb img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-body {
+  padding: 1.25rem 1.5rem 1.75rem;
+  text-align: left;
+}
+
+.modal-body h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.modal-body > p {
+  color: var(--fg-muted);
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+#modal-options h4 {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin: 1.25rem 0 0.5rem;
+}
+
+#modal-options ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+}
+
+#modal-options li {
+  margin-bottom: 0.35rem;
+}
+
+.modal-cta {
+  margin-top: 1.5rem;
+  text-align: center;
 }
