@@ -113,7 +113,7 @@ section p + p {
 
 /* Tagline do hero: maior que o corpo padrão para contrabalançar o título grande */
 #hero > p {
-  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  font-size: clamp(1.2rem, 2.2vw, 1.4rem);
 }
 
 /* Nome da marca: SVG com o contorno gravado a laser (ticket 10). O viewBox
