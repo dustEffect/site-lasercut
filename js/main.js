@@ -14,7 +14,7 @@ var GALLERY_ITEMS = [
   {
     category: 'porta-chaves',
     customizable: true,
-    photos: ['img/chaveiro-pomba.jpg'],
+    photos: ['img/chaveiro-pomba.jpg', 'img/chaveiro-pomba-epoxy.jpg', 'img/chaveiro-pomba-sem-epoxy.jpg'],
     title: { pt: 'Porta-chaves Icónico Personalizado', en: 'Personalized Iconic Keychain' },
     description: { pt: 'Ícone ou figura à escolha, cortado a laser em madeira com acabamento lixado à mão.', en: 'Icon or figure of your choice, laser-cut wood with a hand-sanded finish.' },
     options: [
