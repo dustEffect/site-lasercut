@@ -1,0 +1,50 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - '.scratch/**'
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: JS syntax
+        run: |
+          for f in js/*.js; do
+            echo "checking $f"
+            node --check "$f"
+          done
+      - name: HTML well-formed
+        run: |
+          python3 - <<'EOF'
+          from html.parser import HTMLParser
+          import sys
+
+          class P(HTMLParser):
+              VOID = {'meta', 'link', 'img', 'br', 'input', 'hr', 'source'}
+              def __init__(self):
+                  super().__init__()
+                  self.stack = []
+              def handle_starttag(self, tag, attrs):
+                  if tag not in self.VOID:
+                      self.stack.append(tag)
+              def handle_endtag(self, tag):
+                  if self.stack and self.stack[-1] == tag:
+                      self.stack.pop()
+                  elif tag in self.stack:
+                      print(f'tag mismatch: {tag}')
+                      sys.exit(1)
+
+          p = P()
+          p.feed(open('index.html').read())
+          if p.stack:
+              print(f'unclosed tags: {p.stack}')
+              sys.exit(1)
+          print('index.html OK')
+          EOF

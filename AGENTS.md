@@ -21,6 +21,17 @@ esta máquina de estados — atualiza-a à medida que trabalhas:
 Ticket novo: continua a numeração em ordem de dependência e copia a estrutura
 de um ficheiro existente.
 
+## Maintenance matrix
+
+| Alteração | Também atualizar |
+|---|---|
+| Item novo na galeria | Só `GALLERY_ITEMS` em `js/main.js` (imagem em `img/`, título/descrição `{pt,en}` no mesmo bloco) |
+| Texto estático novo | Chave `data-i18n` em `index.html` **e** a mesma chave em `pt` e `en` no `js/i18n.js` — paridade verificável com grep dos dois lados |
+| Imagem nova | `img/` redimensionada com `sips` (≤700KB) + referência em `GALLERY_ITEMS` ou no CSS do hero |
+| Ticket trabalhado | `**Status:**` do ficheiro em `.scratch/lasercut-site/issues/` + acceptance criteria `[x]` |
+
+Verificação rápida antes de commitar: `node --check js/*.js` e abrir `index.html` no browser sem erros na consola.
+
 ## Done means
 
 - Todos os acceptance criteria do ticket trabalhado estão `[x]` e o seu `**Status:**` é `done` (verificável com grep nos ficheiros de `.scratch/lasercut-site/issues/`).

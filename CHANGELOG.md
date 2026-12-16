@@ -9,5 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- Ticket system local em `.scratch/lasercut-site/issues/` (01–06).
-- Configuração AI-ready: `AGENTS.md`, pointer Copilot, reviewer agent `spec-conformance`.
+- Auditoria AI-ready: matriz de manutenção no `AGENTS.md`, reviewer `blast-radius`, skill `shipping-a-change`, workflow CI (syntax JS + HTML well-formed).
+
+## [0.1.0] - 2026-12-16
+
+### Added
+
+- Primeira versão pública em GitHub Pages: https://dusteffect.github.io/site-lasercut/
+- Marca **SLOW CUT ATELIER** com verso "A recordação aquece quando alguém a toca com carinho."
+- Hero de ecrã-cheio com foto real, secção Sobre (3 parágrafos), galeria de 7 produtos conduzida pelo bloco `GALLERY_ITEMS`, CTA de encomendas via Instagram @dusteffect8080.
+- Toggle PT|EN com dicionário em `js/i18n.js`, troca sem reload e preferência em localStorage.
+- Sistema de tickets em `.scratch/lasercut-site/issues/` (01–06, todos `done`).
