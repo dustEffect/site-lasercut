@@ -117,19 +117,40 @@ section p + p {
   font-size: clamp(0.95rem, 2vw, 1.3rem);
 }
 
-/* Nome da marca: SVG com o contorno gravado a laser (ticket 10). O viewBox
-   tem proporção ~19:1, por isso o sizing é pela largura, não por font-size. */
+/* Nome da marca: dois SVGs com o contorno gravado a laser (ticket 10).
+   Mobile (<600px): empilhados — SLOW CUT / ATELIER — para o título ganhar
+   presença num ecrã estreito. A linha 2 usa 83.4% da largura da linha 1
+   (6177/7406, proporção dos viewBox) para manter a mesma escala de glifos.
+   Desktop: os dois alinham-se numa linha só, com gap = avanço da palavra. */
 #hero h1 {
   font-size: 0; /* o h1 já não tem texto directo; evita line-height fantasma */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: min(96vw, 1240px);
+  margin: 0 auto;
 }
 
 .laser-title {
   display: block;
-  width: min(96vw, 1240px);
   height: auto;
-  margin: 0 auto;
   color: var(--fg); /* stroke/fill do path herdam currentColor */
   overflow: visible; /* o glow da ponta não pode ser cortado */
+}
+
+.laser-title--1 { width: 100%; }
+.laser-title--2 { width: 83.4%; }
+
+@media (min-width: 600px) {
+  #hero h1 {
+    flex-direction: row;
+    justify-content: center;
+    gap: 3.75%; /* avanço entre palavras, em % do contentor */
+  }
+
+  .laser-title--1 { width: 52.5%; }
+  .laser-title--2 { width: 43.8%; }
 }
 
 /* A ponta do laser: círculo âmbar com blur (filter no SVG); o JS move-o ao

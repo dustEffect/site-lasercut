@@ -1,11 +1,12 @@
 // Camada 4 — laser a gravar o contorno do título do hero (ticket 10).
 //
-// O <h1> do hero contém um SVG com o path de "SLOW CUT ATELIER" (Cormorant
-// Garamond Medium, gerado offline). Sem JS (ou com prefers-reduced-motion)
+// O <h1> do hero contém dois SVGs (SLOW CUT / ATELIER) com os paths da
+// Cormorant Garamond Medium (gerados offline). Em desktop alinham-se numa
+// linha; abaixo de 600px empilham. Sem JS (ou com prefers-reduced-motion)
 // o título aparece já desenhado e preenchido — este ficheiro só adiciona a
-// animação: o contorno desenha-se traço a traço via stroke-dashoffset, um
-// círculo âmbar com glow segue a ponta do traço (getPointAtLength) e o
-// fill aparece nos últimos 25%. Dispara uma vez, quando o hero é visto.
+// animação: os contornos desenham-se em paralelo via stroke-dashoffset, um
+// círculo âmbar com glow segue a ponta de cada path (getPointAtLength) e o
+// fill aparece a partir de 45%. Dispara uma vez, quando o hero é visto.
 
 (function () {
   'use strict';
@@ -15,44 +16,51 @@
   var FILL_RAMP = 0.55; // fração da animação sobre a qual o fill sobe de 0 a 1
 
   var hero = document.getElementById('hero');
-  var stroke = document.querySelector('.laser-title-stroke');
-  var tip = document.querySelector('.laser-tip');
-  if (!hero || !stroke || !tip) return;
+  var strokes = document.querySelectorAll('.laser-title-stroke');
+  var tips = document.querySelectorAll('.laser-tip');
+  if (!hero || !strokes.length || strokes.length !== tips.length) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!('IntersectionObserver' in window)) return;
 
-  var total = stroke.getTotalLength();
-
-  // Estado "por gravar": contour invisível, fill desligado. Tudo é feito em
-  // inline styles para o HTML estático continuar a mostrar o título final.
-  stroke.style.strokeDasharray = total + ' ' + total;
-  stroke.style.strokeDashoffset = String(total);
-  stroke.style.fillOpacity = '0';
+  // Cada path tem o seu comprimento total para o dash e a ponta.
+  var totals = [];
+  strokes.forEach(function (stroke) {
+    var total = stroke.getTotalLength();
+    totals.push(total);
+    // Estado "por gravar": contour invisível, fill desligado. Tudo é feito em
+    // inline styles para o HTML estático continuar a mostrar o título final.
+    stroke.style.strokeDasharray = total + ' ' + total;
+    stroke.style.strokeDashoffset = String(total);
+    stroke.style.fillOpacity = '0';
+  });
 
   // Velocidade constante: o laser é uma máquina, não uma easing curve —
   // e linear mantém o traço legível do início ao fim.
-
   function run() {
     var start = null;
-    tip.style.opacity = '1';
+    tips.forEach(function (tip) { tip.style.opacity = '1'; });
 
     function frame(ts) {
       if (start === null) start = ts;
       var p = Math.min((ts - start) / DURATION_MS, 1);
-      var e = p; // linear (ver comentário de easeInOutQuad removido)
-      stroke.style.strokeDashoffset = String(total * (1 - e));
-      var pt = stroke.getPointAtLength(total * e);
-      tip.setAttribute('cx', String(pt.x));
-      tip.setAttribute('cy', String(pt.y));
-      // Fill sobe de 0 a 1 entre FILL_START e FILL_START + FILL_RAMP.
-      stroke.style.fillOpacity = String(Math.min(Math.max((p - FILL_START) / FILL_RAMP, 0), 1));
+      var e = p; // linear
+      var fillOpacity = String(Math.min(Math.max((p - FILL_START) / FILL_RAMP, 0), 1));
+      strokes.forEach(function (stroke, i) {
+        stroke.style.strokeDashoffset = String(totals[i] * (1 - e));
+        var pt = stroke.getPointAtLength(totals[i] * e);
+        tips[i].setAttribute('cx', String(pt.x));
+        tips[i].setAttribute('cy', String(pt.y));
+        stroke.style.fillOpacity = fillOpacity;
+      });
       if (p < 1) {
         requestAnimationFrame(frame);
       } else {
         // Estado final limpo: sem dash nem ponta; o CSS/atributos base ficam.
-        tip.style.opacity = '0';
-        stroke.style.strokeDasharray = 'none';
-        stroke.style.fillOpacity = '1';
+        tips.forEach(function (tip) { tip.style.opacity = '0'; });
+        strokes.forEach(function (stroke) {
+          stroke.style.strokeDasharray = 'none';
+          stroke.style.fillOpacity = '1';
+        });
       }
     }
     requestAnimationFrame(frame);
