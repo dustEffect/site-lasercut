@@ -9,39 +9,44 @@
 </head>
 <body>
 
+  <!-- Toggle PT|EN (ticket 06): fixo no canto, troca o idioma sem reload -->
+  <button id="lang-toggle" type="button" aria-label="Mudar idioma / Change language">
+    <span data-lang="pt" class="lang-active">PT</span><span>|</span><span data-lang="en">EN</span>
+  </button>
+
   <!-- Hero: imagem de ecrã-cheio + nome da marca (ticket 02) -->
   <section id="hero">
     <h1>LASERCUT STUDIO</h1>
-    <p>Artigos feitos à mão com laser cutting.</p>
+    <p data-i18n="hero.tagline">Artigos feitos à mão com laser cutting.</p>
     <div class="hero-actions">
-      <a class="btn" href="#galeria">Galeria</a>
-      <a class="btn" href="#encomendar">Encomendar</a>
+      <a class="btn" href="#galeria" data-i18n="hero.gallery">Galeria</a>
+      <a class="btn" href="#encomendar" data-i18n="hero.order">Encomendar</a>
     </div>
   </section>
 
   <section id="sobre">
-    <h2>SOBRE</h2>
-    <p>Cada peça deste estúdio nasce de uma folha de material cortada a laser e acabada à mão. O laser dá a precisão; as mãos dão o carácter — do corte ao polimento, tudo passa por quem faz.</p>
-    <p>Trabalhamos peças pequenas e intencionais: luminárias, gravuras e objectos que só existem nesta escala. Se algo te chama a atenção, há sempre uma encomenda à espera de acontecer.</p>
+    <h2 data-i18n="sobre.title">SOBRE</h2>
+    <p data-i18n="sobre.p1">Cada peça deste estúdio nasce de uma folha de material cortada a laser e acabada à mão. O laser dá a precisão; as mãos dão o carácter — do corte ao polimento, tudo passa por quem faz.</p>
+    <p data-i18n="sobre.p2">Trabalhamos peças pequenas e intencionais: luminárias, gravuras e objectos que só existem nesta escala. Se algo te chama a atenção, há sempre uma encomenda à espera de acontecer.</p>
   </section>
 
   <!-- Galeria: a grelha é renderizada a partir do bloco de dados GALLERY_ITEMS em js/main.js -->
   <section id="galeria">
-    <h2>GALERIA</h2>
+    <h2 data-i18n="galeria.title">GALERIA</h2>
     <div class="gallery-grid"></div>
   </section>
 
   <!-- Encomendar: CTA grande para o Instagram em separador novo; footer com o handle segue abaixo -->
   <section id="encomendar">
-    <h2>ENCOMENDAR</h2>
-    <p>Encomendas via Instagram — responde à DM e combinamos tudo.</p>
+    <h2 data-i18n="encomendar.title">ENCOMENDAR</h2>
+    <p data-i18n="encomendar.text">Encomendas via Instagram — responde à DM e combinamos tudo.</p>
     <div class="encomendar-cta">
-      <a class="btn" href="https://instagram.com/dusteffect8080" target="_blank" rel="noopener">ENCOMENDAR</a>
+      <a class="btn" href="https://instagram.com/dusteffect8080" target="_blank" rel="noopener" data-i18n="encomendar.cta">ENCOMENDAR</a>
     </div>
   </section>
 
   <footer id="footer">
-    <p>@dusteffect8080</p>
+    <p data-i18n="footer.handle">@dusteffect8080</p>
   </footer>
 
   <script src="js/main.js"></script>

@@ -83,6 +83,35 @@ section p + p {
   flex-wrap: wrap;
 }
 
+/* Toggle PT|EN (ticket 06): fixo no canto, discreto, visível em todas as secções */
+#lang-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  display: flex;
+  gap: 0.4rem;
+  align-items: baseline;
+  background: rgba(10, 10, 10, 0.55);
+  border: 1px solid rgba(242, 242, 242, 0.35);
+  color: var(--fg-muted);
+  font-family: inherit;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+
+#lang-toggle:hover {
+  border-color: var(--fg);
+}
+
+/* Idioma ativo em destaque; o inativo fica em tom apagado */
+#lang-toggle .lang-active {
+  color: var(--fg);
+}
+
 /* Botões de contorno fino: 1px, sem fill */
 .btn {
   display: inline-block;
