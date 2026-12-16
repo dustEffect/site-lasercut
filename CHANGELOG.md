@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Secção "COMO É FEITO" entre Sobre e Galeria: o ofício em 4 passos numerados (grelha 4→2→1 colunas), textos PT/EN nas chaves `comoFeito.*` de `js/i18n.js`.
 - Auditoria AI-ready: matriz de manutenção no `AGENTS.md`, reviewer `blast-radius`, skill `shipping-a-change`, workflow CI (syntax JS + HTML well-formed).
 
 ## [0.1.0] - 2026-12-16

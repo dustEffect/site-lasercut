@@ -143,9 +143,44 @@ section p + p {
 
 /* Separadores subtis entre secções */
 #sobre,
+#como-feito,
 #galeria,
 #encomendar {
   border-top: 1px solid rgba(242, 242, 242, 0.12);
+}
+
+/* Como é feito: 4 passos numerados em grelha — 1 coluna em telemóvel,
+   2 em ecrãs médios, 4 em desktop (media queries partilhadas com a galeria) */
+.steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Número grande do passo; clamp encolhe em telemóvel sem cortar */
+.step-num {
+  display: block;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--fg-muted);
+  margin-bottom: 0.75rem;
+}
+
+/* Título do passo: maiúsculas espaçadas como os h2/h3 do tema */
+.step h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.step p {
+  font-size: 0.85rem;
 }
 
 /* Galeria: grelha responsiva renderizada a partir de GALLERY_ITEMS (js/main.js) */
@@ -190,11 +225,19 @@ section p + p {
   .gallery-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (min-width: 900px) {
   .gallery-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .steps {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
