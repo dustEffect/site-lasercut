@@ -66,6 +66,7 @@ section {
 
 section p {
   color: var(--fg-muted);
+  font-size: 1.2rem; /* corpo maior: os parágrafos das secções pediam mais presença */
   max-width: 65ch;
   margin: 0 auto;
 }
@@ -108,6 +109,11 @@ section p + p {
 #hero .hero-actions {
   position: relative;
   z-index: 2;
+}
+
+/* Tagline do hero: maior que o corpo padrão para contrabalançar o título grande */
+#hero > p {
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
 }
 
 /* Nome da marca: SVG com o contorno gravado a laser (ticket 10). O viewBox
@@ -176,8 +182,8 @@ section p + p {
   text-decoration: none;
   text-transform: uppercase;
   letter-spacing: 0.25em;
-  font-size: 0.75rem;
-  padding: 0.9rem 2.2rem;
+  font-size: 0.95rem;
+  padding: 1rem 2.5rem;
   background: transparent;
   transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
@@ -239,7 +245,7 @@ section p + p {
 }
 
 .step p {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
 }
 
 /* Galeria: grelha responsiva renderizada a partir de GALLERY_ITEMS (js/main.js) */
@@ -277,7 +283,7 @@ section p + p {
 .gallery-item p {
   max-width: none;
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
 }
 
 @media (min-width: 600px) {
