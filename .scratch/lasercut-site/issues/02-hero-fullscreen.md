@@ -4,9 +4,9 @@
 
 **Blocked by:** 01 — Esqueleto premium + publicação no GitHub Pages.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Imagem hero cobre o ecrã todo (100vh) com overlay escuro para legibilidade
-- [ ] Nome da marca grande, maiúsculas, letter-spacing largo, centrado
-- [ ] Botões "Galeria" e "Encomendar" com estilo contorno fino, ancoram às secções com scroll suave
-- [ ] Funciona em telemóvel (imagem não corta mal, botões alcançáveis)
+- [x] Imagem hero cobre o ecrã todo (100vh) com overlay escuro para legibilidade
+- [x] Nome da marca grande, maiúsculas, letter-spacing largo, centrado
+- [x] Botões "Galeria" e "Encomendar" com estilo contorno fino, ancoram às secções com scroll suave
+- [x] Funciona em telemóvel (imagem não corta mal, botões alcançáveis)

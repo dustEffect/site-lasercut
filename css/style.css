@@ -58,13 +58,22 @@ section p + p {
   margin-top: 1.25rem;
 }
 
-/* Hero: stub — ticket 02 aplica 100vh + imagem de fundo */
+/* Hero: ecrã-cheio — foto escura de madeira com overlay escuro para legibilidade */
 #hero {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 2rem;
+  padding: 1.5rem;
+  background:
+    linear-gradient(rgba(10, 10, 10, 0.6), rgba(10, 10, 10, 0.6)),
+    url("https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=1920&q=80") center / cover no-repeat;
+}
+
+/* Nome da marca grande; clamp encolhe em telemóvel sem cortar */
+#hero h1 {
+  font-size: clamp(1.75rem, 6vw, 4rem);
 }
 
 .hero-actions {
