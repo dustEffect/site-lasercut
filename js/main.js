@@ -10,7 +10,7 @@ var GALLERY_ITEMS = [
   },
   {
     src: 'img/bola-personalizada.jpg',
-    title: { pt: 'Bola Natalina Personalizada', en: 'Personalized Christmas Bauble' },
+    title: { pt: 'Bola de Natal Personalizada', en: 'Personalized Christmas Bauble' },
     description: { pt: 'Bola gravada a laser com nome e data à escolha.', en: 'Bauble laser-engraved with a name and date of your choice.' }
   },
   {
@@ -25,8 +25,8 @@ var GALLERY_ITEMS = [
   },
   {
     src: 'img/chaveiro-pomba.jpg',
-    title: { pt: 'Chaveiro Pomba', en: 'Dove Keychain' },
-    description: { pt: 'Silhueta cortada a laser em madeira, acabamento lixado à mão.', en: 'Laser-cut wood silhouette, hand-sanded finish.' }
+    title: { pt: 'Porta-chaves Icónico Personalizado', en: 'Personalized Iconic Keychain' },
+    description: { pt: 'Ícone ou figura à escolha, cortado a laser em madeira com acabamento lixado à mão.', en: 'Icon or figure of your choice, laser-cut wood with a hand-sanded finish.' }
   },
   {
     src: 'img/mecanica-typewriter.jpg',
@@ -110,7 +110,7 @@ function applyLanguage(lang) {
   renderGallery(GALLERY_ITEMS, activeLang);
   try {
     localStorage.setItem(LANG_STORAGE_KEY, activeLang);
-  } catch (e) { /* storage indisponível: troca continua a funcionar na sessão */ }
+  } catch { /* storage indisponível: troca continua a funcionar na sessão */ }
 }
 
 document.getElementById('lang-toggle').addEventListener('click', function () {
@@ -121,7 +121,7 @@ document.getElementById('lang-toggle').addEventListener('click', function () {
 var storedLang = null;
 try {
   storedLang = localStorage.getItem(LANG_STORAGE_KEY);
-} catch (e) { /* storage indisponível: fica PT */ }
+} catch { /* storage indisponível: fica PT */ }
 applyLanguage(storedLang || 'pt');
 
 // Helpers mínimos do site.
