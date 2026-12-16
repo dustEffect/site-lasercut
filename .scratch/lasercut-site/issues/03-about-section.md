@@ -4,8 +4,8 @@
 
 **Blocked by:** 01 — Esqueleto premium + publicação no GitHub Pages.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Secção com título "SOBRE" e dois parágrafos placeholder coerentes
-- [ ] Tipografia e espaçamento coerentes com o resto do site (largura de leitura ~65ch)
-- [ ] Legível em telemóvel e desktop
+- [x] Secção com título "SOBRE" e dois parágrafos placeholder coerentes
+- [x] Tipografia e espaçamento coerentes com o resto do site (largura de leitura ~65ch)
+- [x] Legível em telemóvel e desktop

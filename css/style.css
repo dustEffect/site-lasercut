@@ -53,6 +53,11 @@ section p {
   margin: 0 auto;
 }
 
+/* Espaço entre parágrafos consecutivos (secção Sobre) */
+section p + p {
+  margin-top: 1.25rem;
+}
+
 /* Hero: stub — ticket 02 aplica 100vh + imagem de fundo */
 #hero {
   min-height: 100vh;
