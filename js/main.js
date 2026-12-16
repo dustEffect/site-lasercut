@@ -32,6 +32,11 @@ var GALLERY_ITEMS = [
     src: 'img/mecanica-typewriter.jpg',
     title: { pt: 'Mecanica Typewriter', en: 'Typewriter Model' },
     description: { pt: 'Puzzle 3D em madeira, montado peça a peça.', en: '3D wooden puzzle, assembled piece by piece.' }
+  },
+  {
+    src: 'img/preserio-natalino.jpg',
+    title: { pt: 'Presépio Natalino em Caixa', en: 'Christmas Nativity Box' },
+    description: { pt: 'Presépio com camadas que abrem, cortado e gravado a laser em madeira.', en: 'Layered nativity that opens, laser-cut and engraved wood.' }
   }
 ];
 
