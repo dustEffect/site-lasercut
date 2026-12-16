@@ -5,6 +5,9 @@
   --fg: #f2f2f2;
   --fg-muted: #9a9a9a;
   --line: #f2f2f2;
+  /* Acento quente (ticket 10): âmbar/madeira — glow do laser, números dos passos */
+  --accent: #c4905c;
+  --accent-bright: #e9c29a;
 }
 
 * {
@@ -42,6 +45,8 @@ h2 {
   text-transform: uppercase;
   letter-spacing: 0.35em;
   font-weight: 500;
+  /* Ticket 10: serif display só nos títulos; corpo fica Helvetica */
+  font-family: "Cormorant Garamond", Georgia, serif;
   text-align: center;
 }
 
@@ -50,7 +55,7 @@ h1 {
 }
 
 h2 {
-  font-size: 1.1rem;
+  font-size: 1.5rem; /* Cormorant é opticamente menor que Helvetica à mesma size */
   margin-bottom: 1.5rem;
 }
 
@@ -105,9 +110,26 @@ section p + p {
   z-index: 2;
 }
 
-/* Nome da marca grande; clamp encolhe em telemóvel sem cortar */
+/* Nome da marca: SVG com o contorno gravado a laser (ticket 10). O viewBox
+   tem proporção ~19:1, por isso o sizing é pela largura, não por font-size. */
 #hero h1 {
-  font-size: clamp(1.75rem, 6vw, 4rem);
+  font-size: 0; /* o h1 já não tem texto directo; evita line-height fantasma */
+}
+
+.laser-title {
+  display: block;
+  width: min(88vw, 960px);
+  height: auto;
+  margin: 0 auto;
+  color: var(--fg); /* stroke/fill do path herdam currentColor */
+  overflow: visible; /* o glow da ponta não pode ser cortado */
+}
+
+/* A ponta do laser: círculo âmbar com blur (filter no SVG); o JS move-o ao
+   longo do path e esconde-o no fim (opacidade inline). */
+.laser-tip {
+  fill: var(--accent-bright);
+  opacity: 0;
 }
 
 .hero-actions {
@@ -203,7 +225,7 @@ section p + p {
   font-size: clamp(2.5rem, 6vw, 4rem);
   font-weight: 300;
   letter-spacing: 0.15em;
-  color: var(--fg-muted);
+  color: var(--accent);
   margin-bottom: 0.75rem;
 }
 
