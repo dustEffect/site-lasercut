@@ -91,6 +91,8 @@ section p + p {
 .hero-dust {
   position: absolute;
   inset: 0;
+  width: 100%; /* canvas é replaced element: sem isto usa a largura intrínseca (clientWidth × dpr) e estoura o viewport em telemóvel */
+  height: 100%;
   z-index: 1;
   pointer-events: none;
 }
