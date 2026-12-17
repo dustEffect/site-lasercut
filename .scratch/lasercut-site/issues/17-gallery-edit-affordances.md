@@ -15,13 +15,13 @@ trigger).
 
 **Blocked by:** 16 (admin, collection name and deep-link format must exist).
 
-**Status:** in-progress
+**Status:** done
 
-- [ ] each card shows a pencil affordance on hover that opens that product's Decap entry
-- [ ] "+ New piece" control opens the Decap new-entry form
-- [ ] affordances are subtle (low contrast, hover-revealed) and do not break the card's existing click-to-modal behaviour or keyboard access
-- [ ] clicking while logged out reaches the Decap login wall, no broken state
-- [ ] page opens in the browser without console errors; `node --check js/*.js` clean
+- [x] each card shows a pencil affordance on hover that opens that product's Decap entry
+- [x] "+ New piece" control opens the Decap new-entry form
+- [x] affordances are subtle (low contrast, hover-revealed) and do not break the card's existing click-to-modal behaviour or keyboard access
+- [x] clicking while logged out reaches the Decap login wall, no broken state
+- [x] page opens in the browser without console errors; `node --check js/*.js` clean
 
 ## Notes (orchestrator — verified facts, override the Decap assumptions above)
 
