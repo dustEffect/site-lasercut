@@ -1,0 +1,106 @@
+# Decap CMS config (ticket 16). The backoffice edits the single catalogue
+# file content/products.json, whose shape is {"products": [...]}: a Decap
+# file collection edits one file as one entry, so the whole catalogue is
+# one entry with a "products" list field. Saving commits to the repo and
+# CI redeploys.
+#
+# GitHub backend with the OAuth PKCE flow (client-side, no secret). The
+# OAuth App must be registered with:
+#   Homepage URL:           https://dusteffect.github.io/site-lasercut/
+#   Authorization callback: https://dusteffect.github.io/site-lasercut/admin/
+# Decap sends redirect_uri = the admin page URL, so the callback must match
+# it exactly (trailing slash included). Steps: README.md "Admin backoffice".
+backend:
+  name: github
+  repo: dustEffect/site-lasercut
+  branch: main
+  # OAuth App client id (Decap reads it as backend.app_id).
+  app_id: Ov23liRp9QxQJlDDFRRY
+  # Local testing: `npx decap-server` runs the local proxy (default port
+  # 8081); serve the site with any static server and open its /admin/.
+  local_backend: true
+
+site_url: https://dusteffect.github.io/site-lasercut/
+display_url: https://dusteffect.github.io/site-lasercut/
+
+# Product photos live in img/ at the repo root; the stored paths are the
+# same relative ones the gallery fetches (e.g. "img/foto.jpg").
+media_folder: img
+public_folder: img
+
+collections:
+  - name: products
+    label: Produtos
+    # Collection-level format (the per-file schema has no format key):
+    # content/products.json is parsed with the json formatter.
+    format: json
+    files:
+      - file: content/products.json
+        name: products
+        label: Catalogo de produtos
+        description: >
+          Todo o catalogo e uma entrada: a lista "products" abaixo. O id
+          de cada produto e um slug unico (minusculas, digitos e tracos);
+          ids duplicados falham no self-check do build.
+        fields:
+          - label: Produtos
+            name: products
+            widget: list
+            hint: Um item por produto da galeria.
+            fields:
+              - label: Id (slug)
+                name: id
+                widget: string
+                required: true
+                pattern:
+                  - /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+                  - "So minusculas, digitos e tracos (ex.: porta-chaves-icone)"
+                hint: Identificador unico do produto; nao se repete noutro.
+              - label: Categoria
+                name: category
+                widget: select
+                required: true
+                # Fixed list: mirrors CATEGORIES in js/main.js. Changing a
+                # value here means updating that file too.
+                options:
+                  - {label: "Porta-chaves / Keychains", value: porta-chaves}
+                  - {label: "Mapas / City Maps", value: mapas}
+                  - {label: "Natal / Christmas", value: natal}
+                  - {label: "Placas / Plaques", value: placas}
+                  - {label: "Pecas unicas / Unique Pieces", value: pecas-unicas}
+              - label: Personalizavel
+                name: customizable
+                widget: boolean
+                default: false
+              - label: Fotos
+                name: photos
+                widget: list
+                required: true
+                hint: >
+                  Caminhos de imagem relativos ao site, por exemplo
+                  img/foto.jpg. A primeira foto e a da galeria; as restantes
+                  viram carrossel no modal.
+                field:
+                  label: Foto
+                  name: foto
+                  widget: string
+              - label: Titulo
+                name: title
+                widget: object
+                fields:
+                  - {label: Portugues, name: pt, widget: string, required: true}
+                  - {label: English, name: en, widget: string, required: true}
+              - label: Descricao
+                name: description
+                widget: object
+                fields:
+                  - {label: Portugues, name: pt, widget: text, required: true}
+                  - {label: English, name: en, widget: text, required: true}
+              - label: Opcoes de personalizacao
+                name: options
+                widget: list
+                required: false
+                hint: Deixar vazio quando o produto nao e personalizavel.
+                fields:
+                  - {label: Portugues, name: pt, widget: string, required: true}
+                  - {label: English, name: en, widget: string, required: true}
