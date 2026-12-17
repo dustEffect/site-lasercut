@@ -270,6 +270,15 @@ section p + p {
   font-size: 0.85rem;
 }
 
+/* Backstage photo per step (GitHub issue #1): portrait crop above the number */
+.step-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 1.25rem;
+}
+
 /* Gallery: responsive grid rendered from GALLERY_ITEMS (js/main.js) */
 .gallery-grid {
   display: grid;
