@@ -15,11 +15,11 @@ gracefully (empty gallery state, no console errors).
 
 **Blocked by:** none — can start immediately.
 
-**Status:** in-progress
+**Status:** done
 
-- [ ] `content/products.json` exists with every current product, same fields plus a unique slug `id`
-- [ ] gallery module fetches and renders from the JSON; no hardcoded catalogue array remains
-- [ ] page renders the gallery identically (filters, counts, modal, carousel) with no console errors
-- [ ] `scripts/build.sh` copies `content/` into `dist/`; bundle self-check passes
-- [ ] `node --check js/*.js` without errors
-- [ ] maintenance matrix in AGENTS.md updated: new gallery item = edit `content/products.json`
+- [x] `content/products.json` exists with every current product, same fields plus a unique slug `id`
+- [x] gallery module fetches and renders from the JSON; no hardcoded catalogue array remains
+- [x] page renders the gallery identically (filters, counts, modal, carousel) with no console errors
+- [x] `scripts/build.sh` copies `content/` into `dist/`; bundle self-check passes
+- [x] `node --check js/*.js` without errors
+- [x] maintenance matrix in AGENTS.md updated: new gallery item = edit `content/products.json`
