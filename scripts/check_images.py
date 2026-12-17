@@ -6,7 +6,7 @@ Rules (AGENTS.md maintenance matrix): long edge <= 800px and file size
 <= 1920px / <= 700KB. Non-raster files (e.g. svg) have no pixel
 dimensions, so only the size rule applies to them.
 
-Run locally: python3 scripts/check-images.py (CI runs it on every push).
+Run locally: python3 scripts/check_images.py (CI runs it on every push).
 """
 import re
 import sys
