@@ -6,6 +6,9 @@
   <title>SLOW CUT ATELIER — Artigos à mão com laser cutting</title>
   <meta name="description" content="Artigos feitos à mão com laser cutting. Encomendas via Instagram @silviadalmeida28.">
   <!-- Cormorant Garamond (ticket 10): only for h1/h2 titles; body stays Helvetica -->
+  <!-- Hero is the LCP and a CSS background: preload it so the browser
+       does not wait for the stylesheet parse to start the download. -->
+  <link rel="preload" as="image" href="img/hero.jpg" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&display=swap">
@@ -29,8 +32,8 @@
          already drawn. -->
     <svg class="laser-title laser-title--1" viewBox="30 -694 7406 747" aria-hidden="true" focusable="false">
       <defs>
-        <filter id="laser-glow" x="-100%" y="-100%" width="300%" height="300%">
-          <feGaussianBlur stdDeviation="45" result="blur" />
+        <filter id="laser-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="25" result="blur" />
           <feMerge>
             <feMergeNode in="blur" />
             <feMergeNode in="SourceGraphic" />
