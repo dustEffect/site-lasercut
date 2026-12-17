@@ -7,7 +7,7 @@ description: What to update when you change the site — gallery items, static t
 
 ## Add a new gallery item
 1. `img/` — add the photo, resized with `sips` to ≤1200px wide, ≤700KB
-2. `js/main.js` — append one entry to `GALLERY_ITEMS`: `{src, title:{pt,en}, description:{pt,en}}` (nothing else — no HTML/CSS edits)
+2. `content/products.json` — append one entry to the `products` array: `{id, category, customizable, photos[], title:{pt,en}, description:{pt,en}, options:[{pt,en}]}` (or add it through `/admin`)
 3. Verify — `node --check js/main.js`, open `index.html`, count the grid items
 
 ## Add a new static text
@@ -23,7 +23,7 @@ description: What to update when you change the site — gallery items, static t
 ## When you change this, also change that
 | Change | Also update |
 |---|---|
-| A gallery item's image | the file in `img/` referenced by its `src` |
+| A gallery item's image | the file in `img/` referenced by its `photos` entry |
 | A `data-i18n` key in `index.html` | the same key in `pt` and `en` in `js/i18n.js` |
 | A ticket's work | its `**Status:**` line and acceptance criteria |
 | Anything visible to visitors | `CHANGELOG.md` under Unreleased |
