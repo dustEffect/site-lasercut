@@ -1,6 +1,6 @@
 ---
 name: orchestrate
-description: Drive the site-lasercut ticket queue as an orchestrator — whole queue, one ticket number, or free text (drafts tickets first).
+description: Drive the site-lasercut ticket queue as an orchestrator — whole queue, one ticket number, or free text (grills open decisions, then drafts tickets).
 disable-model-invocation: true
 ---
 
@@ -17,9 +17,15 @@ The invocation argument picks the scope:
 - **Ticket number** (e.g. `17`) — that ticket only: skip the queue scan,
   check its "Blocked by" entries are all `done` (otherwise stop and report
   what is missing), then run the cycle for it alone.
-- **Free text** — the work is not ticketed yet: draft it into ticket `.md`
-  file(s) in the queue first (continue the numbering, structure of an
-  existing ticket, `**Status:** ready-for-agent`), then orchestrate those.
+- **Free text** — first check: does the request leave any material decision
+  open (scope, architecture, data model, UX)? If yes, run the grilling
+  interview first — read
+  `/Users/ricardo.pinho/.pi/agent/skills/grilling/SKILL.md` and follow its
+  round format with ask_user_question until the decisions settle. Then draft
+  the settled work into ticket `.md` file(s) in the queue (continue the
+  numbering, structure of an existing ticket, `**Status:** ready-for-agent`),
+  and orchestrate those. Fully-specified requests skip the interview and go
+  straight to drafting.
 
 ## 1. Queue
 
