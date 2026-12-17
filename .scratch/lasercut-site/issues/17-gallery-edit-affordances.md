@@ -15,7 +15,7 @@ trigger).
 
 **Blocked by:** 16 (admin, collection name and deep-link format must exist).
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 - [ ] each card shows a pencil affordance on hover that opens that product's Decap entry
 - [ ] "+ New piece" control opens the Decap new-entry form
