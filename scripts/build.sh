@@ -13,7 +13,16 @@ cd "$(dirname "$0")/.."
 rm -rf dist
 mkdir -p dist/js dist/img dist/fonts
 
-cat js/i18n.js js/main.js js/dust.js js/laser.js > dist/js/app.js
+BUNDLE_FILES="js/i18n.js js/main.js js/dust.js js/laser.js"
+# shellcheck disable=SC2086  # word splitting is intended: fixed list of paths
+cat ${BUNDLE_FILES} > dist/js/app.js
+# Guard: a new js/*.js missing from BUNDLE_FILES would ship silently absent.
+for f in js/*.js; do
+  case " ${BUNDLE_FILES} " in
+    *" ${f}"*) ;;
+    *) echo "build.sh: ${f} not in BUNDLE_FILES" >&2; exit 1 ;;
+  esac
+done
 
 python3 - <<'EOF'
 css = open('css/style.css').read().replace('../', '')  # css/ -> root paths
@@ -33,7 +42,8 @@ for line in lines:
 open('dist/index.html', 'w').writelines(out)
 EOF
 
-cp img/*.jpg dist/img/
+cp -R img/. dist/img/
+cp -R fonts/. dist/fonts/
 cp fonts/*.woff2 dist/fonts/
 
 # Self-check: bundle parses, no stale references left in the built HTML.
