@@ -506,6 +506,8 @@ footer {
 
   .btn,
   .filter-chip,
+  .card-edit,
+  .new-piece,
   .gallery-item,
   .step,
   .step-num,
@@ -555,6 +557,67 @@ footer {
   background: var(--fg);
   border-color: var(--fg);
   color: var(--bg);
+}
+
+/* Pencil edit affordance (ticket 17): discreet low-contrast control over
+   the card, revealed on hover or keyboard focus. The anchor's
+   click/keydown handlers in js/main.js keep the card's modal closed. */
+.gallery-item {
+  position: relative;
+}
+
+.card-edit {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  /* above the fixed grain overlay (z-index 2) */
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--fg-muted);
+  border-radius: 50%;
+  color: var(--fg-muted);
+  font-size: 0.9rem;
+  line-height: 1;
+  text-decoration: none;
+  opacity: 0.25;
+  transition: opacity 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.gallery-item:hover .card-edit,
+.gallery-item:focus-within .card-edit {
+  opacity: 1;
+  color: var(--accent-bright);
+  border-color: var(--accent);
+}
+
+.card-edit:focus-visible {
+  opacity: 1;
+  outline: 1px solid var(--fg);
+  outline-offset: 2px;
+}
+
+/* "+ New piece" (ticket 17): discreet owner control under the gallery
+   title, low contrast until hover/focus. */
+.new-piece {
+  display: block;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  text-decoration: none;
+  opacity: 0.45;
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+
+.new-piece:hover,
+.new-piece:focus-visible {
+  opacity: 1;
+  color: var(--accent-bright);
 }
 
 /* Customisable badge: subtle amber outline on card and modal */

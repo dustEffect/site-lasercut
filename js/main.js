@@ -14,6 +14,12 @@ var CATEGORIES = [
 // fetch resolves (or forever if it fails — the gallery degrades to empty).
 var GALLERY_ITEMS = [];
 
+// Backoffice deep link (ticket 17): one URL for both the per-card pencil
+// and the "+ New piece" control — the catalogue is a single Sveltia entry,
+// so opening it is both editing and adding. Mirrors the static link in
+// index.html.
+var ADMIN_ENTRY_URL = 'admin/#/collections/products/entries/products';
+
 // Fetches the catalogue (ticket 15) and re-renders filters + gallery in
 // the active language. A failed fetch leaves the gallery empty and logs
 // nothing to the console (graceful degradation).
@@ -108,6 +114,20 @@ function renderGallery(items, lang) {
       });
       figure.appendChild(img);
       figure.appendChild(caption);
+      // Pencil (ticket 17): a separate control over the card opening the
+      // admin entry. stopPropagation keeps the card's modal closed on
+      // click; Enter/Space stop here too so the card's keydown handler
+      // (above) does not also fire.
+      var edit = document.createElement('a');
+      edit.className = 'card-edit';
+      edit.href = ADMIN_ENTRY_URL;
+      edit.setAttribute('aria-label', I18N[lang]['galeria.edit'] + ': ' + item.title[lang]);
+      edit.textContent = '\u270E';
+      edit.addEventListener('click', function (event) { event.stopPropagation(); });
+      edit.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
+      });
+      figure.appendChild(edit);
       grid.appendChild(figure);
     });
 }
