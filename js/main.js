@@ -15,7 +15,7 @@ var GALLERY_ITEMS = [
   {
     category: 'porta-chaves',
     customizable: true,
-    photos: ['img/chaveiro-pomba.jpg', 'img/chaveiro-pomba-epoxy.jpg', 'img/chaveiro-pomba-sem-epoxy.jpg', 'img/chaveiro-porto-skyline.jpg'],
+    photos: ['img/chaveiro-pomba.jpg', 'img/chaveiro-pomba-epoxy.jpg', 'img/chaveiro-pomba-sem-epoxy.jpg'],
     title: { pt: 'Porta-chaves Icónico Personalizado', en: 'Personalized Iconic Keychain' },
     description: { pt: 'Ícone ou figura à escolha, cortado a laser em madeira com acabamento lixado à mão.', en: 'Icon or figure of your choice, laser-cut wood with a hand-sanded finish.' },
     options: [
@@ -23,6 +23,14 @@ var GALLERY_ITEMS = [
       { pt: 'Com ou sem texto', en: 'With or without text' },
       { pt: 'Com ou sem epoxy de fundo', en: 'With or without a backing epoxy finish' }
     ]
+  },
+  {
+    category: 'porta-chaves',
+    customizable: false,
+    photos: ['img/chaveiro-porto-skyline.jpg'],
+    title: { pt: 'Porta-chaves Skyline do Porto', en: 'Porto Skyline Keychain' },
+    description: { pt: 'Chaveiro com o skyline do Porto gravado a laser, com epoxy azul e a inscrição Porto - Portugal.', en: 'Keychain with the Porto skyline laser-engraved, blue epoxy fill and the Porto - Portugal inscription.' },
+    options: []
   },
   {
     category: 'mapas',
