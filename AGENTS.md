@@ -26,7 +26,7 @@ of an existing file.
 |---|---|
 | New gallery item | Only `GALLERY_ITEMS` in `js/main.js` (image in `img/`, title/description `{pt,en}` in the same block) |
 | New static text | `data-i18n` key in `index.html` **and** the same key in `pt` and `en` in `js/i18n.js` — parity verifiable by grepping both sides |
-| New image | `img/` resized with `sips` (≤700KB) + reference in `GALLERY_ITEMS` or the hero CSS |
+| New image | `img/` resized with `sips --resampleHeightWidthMax 800` (long edge ≤800px, ≤250KB); hero-only exception: ≤1920px / ≤700KB — plus reference in `GALLERY_ITEMS` or the hero CSS |
 | Worked ticket | `**Status:**` of the file in `.scratch/lasercut-site/issues/` + acceptance criteria `[x]` |
 
 Quick check before committing: `node --check js/*.js` and open `index.html` in the browser with no console errors.
