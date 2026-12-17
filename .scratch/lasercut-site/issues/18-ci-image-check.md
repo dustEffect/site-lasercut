@@ -12,7 +12,7 @@ workflow_dispatch for manual testing).
 
 **Blocked by:** none — can start immediately (independent of 15–17).
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 - [ ] CI fails with a clear per-file message when an image exceeds 800px long edge or 250KB
 - [ ] hero image(s) exempt at the ≤ 1920px / ≤ 700KB rule
