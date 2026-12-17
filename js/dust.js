@@ -81,7 +81,7 @@
       size: 0.03,
       sizeAttenuation: true,
       transparent: true,
-      opacity: 0.35,
+      opacity: 0.42,
       map: makeDustTexture(THREE), // circular particles instead of squares
       depthWrite: false
     });
