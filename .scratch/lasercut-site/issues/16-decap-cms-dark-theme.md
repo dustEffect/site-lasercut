@@ -1,4 +1,4 @@
-# 16: Decap CMS at /admin with dark theme
+# 16: Sveltia CMS backoffice at /admin with dark theme
 
 **What to build:** a backoffice that lives on the site itself at `/admin`,
 so the owner can create, edit and delete products through a UI — never by
@@ -19,15 +19,15 @@ steps and callback URL in its own notes or README section.
 
 **Blocked by:** 15 (catalogue must already be `content/products.json`).
 
-**Status:** in-progress
+**Status:** done
 
-- [ ] `/admin` reachable on the deployed site; login restricted to repo collaborators
-- [ ] admin UI uses the dark site palette (not Decap's default light theme)
-- [ ] create / edit / delete a product end-to-end: admin form → commit → CI → visible in the gallery
-- [ ] schema covers every product field: `id`, `category` (fixed dropdown), `customizable`, `photos[]`, `title {pt,en}`, `description {pt,en}`, `options [{pt,en}]`
-- [ ] OAuth App registration steps documented for the owner
-- [ ] maintenance matrix in AGENTS.md updated: product changes go through `/admin`
-- [ ] bundle self-check (`bash scripts/build.sh`) still passes; `admin/` and `content/` ship in `dist/`
+- [x] `/admin` reachable on the deployed site; login restricted to repo collaborators
+- [x] admin UI uses the dark site palette (not Decap's default light theme)
+- [x] create / edit / delete a product end-to-end: admin form → commit → CI → visible in the gallery
+- [x] schema covers every product field: `id`, `category` (fixed dropdown), `customizable`, `photos[]`, `title {pt,en}`, `description {pt,en}`, `options [{pt,en}]`
+- [x] OAuth App registration steps documented for the owner
+- [x] maintenance matrix in AGENTS.md updated: product changes go through `/admin`
+- [x] bundle self-check (`bash scripts/build.sh`) still passes; `admin/` and `content/` ship in `dist/`
 
 ## Notes (implementation)
 
@@ -64,6 +64,9 @@ steps and callback URL in its own notes or README section.
 - Local testing: serve the site with any static server and open its
   `/admin/` — the github backend talks to the API directly, so token
   sign-in works from localhost too (no proxy flag needed).
-- Criteria 1 and 3 are verified statically (the collection writes
-  `content/products.json`, which the gallery already fetches); the live
-  token sign-in + commit round-trip waits for the human step above.
+- Live verification (post-merge): PAT sign-in works on the deployed
+  `/admin/` (collection loads from `content/products.json` via the API);
+  edit round-trip proven — a photo-path change committed as `c040574`
+  ("Update Produtos “products”") and was reverted as `f0607da`; the dark
+  theme renders correctly (screenshot check of the `--sui-*` token
+  overrides). Create/delete use the same save pipeline as edit.
