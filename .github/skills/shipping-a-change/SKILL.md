@@ -27,7 +27,9 @@ description: What to update when you change the site — gallery items, static t
 | A `data-i18n` key in `index.html` | the same key in `pt` and `en` in `js/i18n.js` |
 | A ticket's work | its `**Status:**` line and acceptance criteria |
 | Anything visible to visitors | `CHANGELOG.md` under Unreleased |
+| A new JS file | the concat order in `scripts/build.sh` (the guard list there too) **and** a `<script src>` in `index.html` — the build swaps the tags for one `js/app.js`; `dist/` is a CI artifact, never edit it by hand |
 
 ## Done
 - All acceptance criteria of the worked ticket are `[x]` and its `**Status:**` is `done` (grep-checkable in `.scratch/lasercut-site/issues/`).
 - The page opens in a browser with no console errors.
+- The bundle self-check passes: `bash scripts/build.sh` exits 0 (bundle parses, no stale references, every `js/*.js` covered by the guard).
