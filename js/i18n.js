@@ -1,4 +1,4 @@
-// Site translations dictionary (static PT/EN texts); the product catalogue lives in GALLERY_ITEMS in main.js.
+// Site translations dictionary (static PT/EN texts); the product catalogue lives in content/products.json.
 var I18N = {
   pt: {
     'hero.tagline': 'A recordação aquece quando alguém a toca com carinho.',

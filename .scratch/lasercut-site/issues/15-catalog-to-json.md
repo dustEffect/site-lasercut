@@ -15,7 +15,7 @@ gracefully (empty gallery state, no console errors).
 
 **Blocked by:** none — can start immediately.
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 - [ ] `content/products.json` exists with every current product, same fields plus a unique slug `id`
 - [ ] gallery module fetches and renders from the JSON; no hardcoded catalogue array remains

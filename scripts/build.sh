@@ -11,7 +11,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 rm -rf dist
-mkdir -p dist/js dist/img dist/fonts
+mkdir -p dist/js dist/img dist/fonts dist/content
 
 BUNDLE_FILES="js/i18n.js js/main.js js/dust.js js/laser.js"
 # shellcheck disable=SC2086  # word splitting is intended: fixed list of paths
@@ -43,11 +43,14 @@ open('dist/index.html', 'w').writelines(out)
 EOF
 
 cp -R img/. dist/img/
+cp -R content/. dist/content/
 cp -R fonts/. dist/fonts/
 cp fonts/*.woff2 dist/fonts/
 
-# Self-check: bundle parses, no stale references left in the built HTML.
+# Self-check: bundle parses, catalogue JSON parses with unique slug ids
+# (ids back deep links, so duplicates would break them), no stale references.
 node --check dist/js/app.js
+python3 -c "import json,sys; ids=[i['id'] for i in json.load(open('content/products.json'))]; sys.exit('build.sh: duplicate id in content/products.json' if len(ids)!=len(set(ids)) else 0)"
 if grep -q 'script src="js/\(i18n\|main\|dust\|laser\)\.js"\|link rel="stylesheet"\|\.\./' dist/index.html; then
   echo "build.sh: stale reference in dist/index.html" >&2
   exit 1

@@ -1,8 +1,7 @@
-// Gallery (tickets 04/11): single source-of-truth data blocks — to add or
-// swap an item just edit these arrays; the grid and the filter chips are
-// rendered from them. Titles, descriptions and customisation options live
-// in PT/EN right here (ticket 06) to keep the data block as the single
-// source of truth.
+// Gallery (tickets 04/11/15): the catalogue is fetched at runtime from
+// content/products.json (ticket 15) into GALLERY_ITEMS; categories stay in
+// CATEGORIES below. Titles, descriptions and customisation options live
+// in PT/EN in the JSON to keep the data as the single source of truth.
 var CATEGORIES = [
   { id: 'porta-chaves', label: { pt: 'Porta-chaves', en: 'Keychains' } },
   { id: 'mapas', label: { pt: 'Mapas', en: 'City Maps' } },
@@ -11,100 +10,26 @@ var CATEGORIES = [
   { id: 'pecas-unicas', label: { pt: 'Peças únicas', en: 'Unique Pieces' } }
 ];
 
-var GALLERY_ITEMS = [
-  {
-    category: 'porta-chaves',
-    customizable: true,
-    photos: ['img/chaveiro-pomba.jpg', 'img/chaveiro-pomba-epoxy.jpg', 'img/chaveiro-pomba-sem-epoxy.jpg'],
-    title: { pt: 'Porta-chaves Icónico Personalizado', en: 'Personalized Iconic Keychain' },
-    description: { pt: 'Ícone ou figura à escolha, cortado a laser em madeira com acabamento lixado à mão.', en: 'Icon or figure of your choice, laser-cut wood with a hand-sanded finish.' },
-    options: [
-      { pt: 'Com ou sem imagem gravada', en: 'With or without an engraved image' },
-      { pt: 'Com ou sem texto', en: 'With or without text' },
-      { pt: 'Com ou sem epoxy de fundo', en: 'With or without a backing epoxy finish' }
-    ]
-  },
-  {
-    category: 'porta-chaves',
-    customizable: false,
-    photos: ['img/chaveiro-porto-skyline.jpg'],
-    title: { pt: 'Porta-chaves Skyline do Porto', en: 'Porto Skyline Keychain' },
-    description: { pt: 'Chaveiro com o skyline do Porto gravado a laser, com epoxy azul e a inscrição Porto - Portugal.', en: 'Keychain with the Porto skyline laser-engraved, blue epoxy fill and the Porto - Portugal inscription.' },
-    options: []
-  },
-  {
-    category: 'mapas',
-    customizable: true,
-    photos: ['img/mapa-porto-epoxy.jpg', 'img/mapa-porto.jpg', 'img/mapa-porto-sem-epoxy.jpg', 'img/mapa-porto-verso.jpg'],
-    title: { pt: 'Mapa do Porto em Luz', en: 'Porto Map in Light' },
-    description: { pt: 'Mapa cortado a laser com retroiluminação. O verso pode levar texto gravado à escolha.', en: 'Laser-cut map with backlighting. The back can carry engraved text of your choice.' },
-    options: [
-      { pt: 'Qualquer cidade do mundo — não só o Porto', en: 'Any city in the world — not just Porto' },
-      { pt: 'Nome, data ou frase gravados à escolha', en: 'Name, date or phrase engraved to your choice' },
-      { pt: 'Vários tamanhos à escolha', en: 'Several sizes to choose from' },
-      { pt: 'Com ou sem retroiluminação', en: 'With or without backlighting' }
-    ]
-  },
-  {
-    category: 'natal',
-    customizable: true,
-    photos: ['img/bola-personalizada.jpg', 'img/bola-personalizada-2.jpg'],
-    title: { pt: 'Bola de Natal Personalizada', en: 'Personalized Christmas Bauble' },
-    description: { pt: 'Bola gravada a laser com nome e data à escolha.', en: 'Bauble laser-engraved with a name and date of your choice.' },
-    options: [
-      { pt: 'Com nome próprio ou data', en: 'With a name or a date' },
-      { pt: 'Com a inscrição que quiseres', en: 'With any message you like' },
-      { pt: 'Para empresas: com o logotipo da marca', en: 'For companies: with your brand logo' }
-    ]
-  },
-  {
-    category: 'natal',
-    customizable: true,
-    photos: ['img/ornamento-estrela.jpg'],
-    title: { pt: 'Ornamento Estrela Personalizado', en: 'Custom Star Ornament' },
-    description: { pt: 'Gravura a laser em madeira, presente personalizado.', en: 'Laser-engraved wood, a personalized gift.' },
-    options: [
-      { pt: 'Com nome ou data gravados', en: 'With an engraved name or date' },
-      { pt: 'Com frase à escolha', en: 'With a phrase of your choice' }
-    ]
-  },
-  {
-    category: 'natal',
-    customizable: false,
-    photos: ['img/preserio-natalino.jpg'],
-    title: { pt: 'Presépio Natalino em Caixa', en: 'Christmas Nativity Box' },
-    description: { pt: 'Presépio com camadas que abrem, cortado e gravado a laser em madeira.', en: 'Layered nativity that opens, laser-cut and engraved wood.' },
-    options: []
-  },
-  {
-    category: 'placas',
-    customizable: true,
-    photos: ['img/placa-sinalizadora.jpg', 'img/placa-sinalizadora-2.jpg'],
-    title: { pt: 'Placa Sinalizadora Personalizada', en: 'Personalized Sign Plaque' },
-    description: { pt: 'Placa em madeira com o texto à escolha: as letras são feitas em epoxy colorido e toda a placa recebe uma fina camada de epoxy a envernizar.', en: 'Wooden plaque with your chosen text: the letters are made in colored epoxy and the whole plaque gets a thin epoxy layer to varnish and seal it.' },
-    options: [
-      { pt: 'Texto à escolha — nome, andar, divisão ou mensagem', en: 'Text of your choice — name, floor, room or message' },
-      { pt: 'Cor das letras em epoxy à escolha', en: 'Color of the epoxy letters to your choice' },
-      { pt: 'Tamanhos vários à escolha', en: 'Several sizes to choose from' }
-    ]
-  },
-  {
-    category: 'pecas-unicas',
-    customizable: false,
-    photos: ['img/mecanica-typewriter.jpg'],
-    title: { pt: 'Mecanica Typewriter', en: 'Typewriter Model' },
-    description: { pt: 'Puzzle 3D em madeira, montado peça a peça.', en: '3D wooden puzzle, assembled piece by piece.' },
-    options: []
-  },
-  {
-    category: 'pecas-unicas',
-    customizable: false,
-    photos: ['img/conjunto-para-lembranca.jpg'],
-    title: { pt: 'Conjunto Para Lembrança', en: 'Memorial Keepsake Set' },
-    description: { pt: 'Conjunto em madeira cortado e gravado a laser, feito para durar.', en: 'Wood set cut and engraved by laser, made to last.' },
-    options: []
-  }
-];
+// Filled by loadCatalogue() from content/products.json; empty until the
+// fetch resolves (or forever if it fails — the gallery degrades to empty).
+var GALLERY_ITEMS = [];
+
+// Fetches the catalogue (ticket 15) and re-renders filters + gallery in
+// the active language. A failed fetch leaves the gallery empty and logs
+// nothing to the console (graceful degradation).
+function loadCatalogue() {
+  fetch('content/products.json')
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function (items) {
+      GALLERY_ITEMS = items;
+      renderFilters(activeLang);
+      renderGallery(GALLERY_ITEMS, activeLang);
+    })
+    .catch(function () { /* catalogue unavailable: gallery stays empty */ });
+}
 
 // Active filter (ticket 11): single selection, 'all' = no filter.
 var activeCategory = 'all';
@@ -139,8 +64,8 @@ function renderFilters(lang) {
   });
 }
 
-// Renders the gallery grid from GALLERY_ITEMS in the active language,
-// filtered by the selected category (ticket 11).
+// Renders the gallery grid from GALLERY_ITEMS (fetched catalogue) in the
+// active language, filtered by the selected category (ticket 11).
 function renderGallery(items, lang) {
   var grid = document.querySelector('#galeria .gallery-grid');
   if (!grid) return;
@@ -357,6 +282,9 @@ try {
   storedLang = localStorage.getItem(LANG_STORAGE_KEY);
 } catch { /* storage unavailable: stays PT */ }
 applyLanguage(storedLang || 'pt');
+// Catalogue arrives asynchronously (ticket 15); loadCatalogue re-renders
+// filters + gallery once content/products.json resolves.
+loadCatalogue();
 
 // Minimal site helpers.
 

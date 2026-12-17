@@ -28,7 +28,7 @@ of an existing file.
 
 | Change | Also update |
 | --- | --- |
-| New gallery item | Only `GALLERY_ITEMS` in `js/main.js` (image in `img/`, title/description `{pt,en}` in the same block) |
+| New gallery item | Only `content/products.json` (append an entry with a unique slug `id`; image in `img/`, title/description/options `{pt,en}` in the same entry) |
 | New static text | `data-i18n` key in `index.html` **and** the same key in `pt` and `en` in `js/i18n.js` — parity verifiable by grepping both sides |
 | New image | `img/` resized with `sips --resampleHeightWidthMax 800` (long edge ≤800px, ≤250KB); hero-only exception: ≤1920px / ≤700KB — plus reference in `GALLERY_ITEMS` or the hero CSS |
 | New JS file | Add it to the concat order in `scripts/build.sh` **and** a `<script src>` in `index.html` — the build swaps the four tags for one `js/app.js`. `dist/` is a CI artifact: never edit it by hand |
