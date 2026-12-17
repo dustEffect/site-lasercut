@@ -1,11 +1,11 @@
-# 03: Secção Sobre
+# 03: About section
 
-**What to build:** abaixo do hero, uma secção "SOBRE" com texto placeholder (2 parágrafos) a falar de artigos feitos à mão com laser cutting, título no estilo dos h3 do Fountainhead (maiúsculas espaçadas), largura de leitura confortável e centrada.
+**What to build:** below the hero, an "SOBRE" section with placeholder text (2 paragraphs) about hand-made laser-cutting pieces, title in the Fountainhead h3 style (wide-tracked uppercase), comfortable centered reading width.
 
-**Blocked by:** 01 — Esqueleto premium + publicação no GitHub Pages.
+**Blocked by:** 01 — Premium skeleton + GitHub Pages publish.
 
 **Status:** done
 
-- [x] Secção com título "SOBRE" e dois parágrafos placeholder coerentes
-- [x] Tipografia e espaçamento coerentes com o resto do site (largura de leitura ~65ch)
-- [x] Legível em telemóvel e desktop
+- [x] section with "SOBRE" title and two coherent placeholder paragraphs
+- [x] typography and spacing coherent with the rest of the site (reading width ~65ch)
+- [x] legible on mobile and desktop

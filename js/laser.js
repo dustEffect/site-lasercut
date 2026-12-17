@@ -1,19 +1,19 @@
-// Camada 4 — laser a gravar o contorno do título do hero (ticket 10).
+// Layer 4 — laser engraving the hero title outline (ticket 10).
 //
-// O <h1> do hero contém dois SVGs (SLOW CUT / ATELIER) com os paths da
-// Cormorant Garamond Medium (gerados offline). Em desktop alinham-se numa
-// linha; abaixo de 600px empilham. Sem JS (ou com prefers-reduced-motion)
-// o título aparece já desenhado e preenchido — este ficheiro só adiciona a
-// animação: os contornos desenham-se em paralelo via stroke-dashoffset, um
-// círculo âmbar com glow segue a ponta de cada path (getPointAtLength) e o
-// fill aparece a partir de 45%. Dispara uma vez, quando o hero é visto.
+// The hero <h1> contains two SVGs (SLOW CUT / ATELIER) with the Cormorant
+// Garamond Medium paths (generated offline). On desktop they align in one
+// line; below 600px they stack. Without JS (or with prefers-reduced-motion)
+// the title appears already drawn and filled — this file only adds the
+// animation: the outlines draw in parallel via stroke-dashoffset, an amber
+// glow circle follows each path's tip (getPointAtLength), and the fill
+// fades in from 45%. Fires once, when the hero is seen.
 
 (function () {
   'use strict';
 
   var DURATION_MS = 9000;
-  var FILL_START = 0.45; // fill começa aos 45% e ganha força ao longo do resto
-  var FILL_RAMP = 0.55; // fração da animação sobre a qual o fill sobe de 0 a 1
+  var FILL_START = 0.45; // fill starts at 45% and ramps over the rest
+  var FILL_RAMP = 0.55; // fraction of the animation over which the fill rises from 0 to 1
 
   var hero = document.getElementById('hero');
   var strokes = document.querySelectorAll('.laser-title-stroke');
@@ -22,20 +22,20 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!('IntersectionObserver' in window)) return;
 
-  // Cada path tem o seu comprimento total para o dash e a ponta.
+  // Each path stores its total length for the dash and the tip.
   var totals = [];
   strokes.forEach(function (stroke) {
     var total = stroke.getTotalLength();
     totals.push(total);
-    // Estado "por gravar": contour invisível, fill desligado. Tudo é feito em
-    // inline styles para o HTML estático continuar a mostrar o título final.
+    // "Not yet engraved" state: invisible contour, fill off. Everything is
+    // done via inline styles so the static HTML keeps showing the final title.
     stroke.style.strokeDasharray = total + ' ' + total;
     stroke.style.strokeDashoffset = String(total);
     stroke.style.fillOpacity = '0';
   });
 
-  // Velocidade constante: o laser é uma máquina, não uma easing curve —
-  // e linear mantém o traço legível do início ao fim.
+  // Constant speed: the laser is a machine, not an easing curve —
+  // linear keeps the stroke readable from start to finish.
   function run() {
     var start = null;
     tips.forEach(function (tip) { tip.style.opacity = '1'; });
@@ -55,7 +55,7 @@
       if (p < 1) {
         requestAnimationFrame(frame);
       } else {
-        // Estado final limpo: sem dash nem ponta; o CSS/atributos base ficam.
+        // Clean final state: no dash, no tip; base CSS/attributes remain.
         tips.forEach(function (tip) { tip.style.opacity = '0'; });
         strokes.forEach(function (stroke) {
           stroke.style.strokeDasharray = 'none';

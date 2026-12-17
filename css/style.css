@@ -1,11 +1,11 @@
-/* Tema premium dark — referência: fountainheadny.com */
+/* Premium dark theme — reference: fountainheadny.com */
 
 :root {
   --bg: #0a0a0a;
   --fg: #f2f2f2;
   --fg-muted: #9a9a9a;
   --line: #f2f2f2;
-  /* Acento quente (ticket 10): âmbar/madeira — glow do laser, números dos passos */
+  /* Warm accent (ticket 10): amber/wood — laser glow, step numbers */
   --accent: #c4905c;
   --accent-bright: #e9c29a;
 }
@@ -27,8 +27,8 @@ body {
   line-height: 1.6;
 }
 
-/* Grain/noise subtil sobre todo o site (ticket 07): SVG feTurbulence em data-URI,
-   fixo e estático — zero JS, sem repaints em scroll. Fica por baixo do toggle (z-index 10). */
+/* Subtle grain/noise over the whole site (ticket 07): SVG feTurbulence in
+   data-URI, fixed and static — zero JS, no scroll repaints. Sits under the toggle (z-index 10). */
 body::before {
   content: "";
   position: fixed;
@@ -39,13 +39,13 @@ body::before {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E") repeat;
 }
 
-/* Títulos de secção: maiúsculas com letter-spacing largo */
+/* Section titles: uppercase with wide letter-spacing */
 h1,
 h2 {
   text-transform: uppercase;
   letter-spacing: 0.35em;
   font-weight: 500;
-  /* Ticket 10: serif display só nos títulos; corpo fica Helvetica */
+  /* Ticket 10: display serif only on titles; body stays Helvetica */
   font-family: "Cormorant Garamond", Georgia, serif;
   text-align: center;
 }
@@ -55,7 +55,7 @@ h1 {
 }
 
 h2 {
-  font-size: 2rem; /* Cormorant é opticamente menor que Helvetica à mesma size */
+  font-size: 2rem; /* Cormorant is optically smaller than Helvetica at the same size */
   margin-bottom: 1.5rem;
 }
 
@@ -70,14 +70,14 @@ section p {
   margin: 0 auto;
 }
 
-/* Espaço entre parágrafos consecutivos (secção Sobre) */
+/* Space between consecutive paragraphs (About section) */
 section p + p {
   margin-top: 1.25rem;
 }
 
-/* Hero: ecrã-cheio — foto escura de madeira com overlay escuro para legibilidade */
+/* Hero: full-screen — dark wood photo with dark overlay for legibility */
 #hero {
-  position: relative; /* ancora o canvas da poeira (ticket 09) */
+  position: relative; /* anchors the dust canvas (ticket 09) */
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -89,20 +89,20 @@ section p + p {
     url("../img/hero.jpg") center / cover no-repeat;
 }
 
-/* Camada 3 — poeira Three.js (ticket 09): o canvas fica dentro do hero,
-   acima do background e por baixo do conteúdo (z-index 1 vs 2); o grain
-   global (body::before, z-index 2) continua a pintar por cima. Com
-   pointer-events: none os cliques nos botões do hero não são interceptados. */
+/* Layer 3 — Three.js dust (ticket 09): the canvas sits inside the hero,
+   above the background and below the content (z-index 1 vs 2); the global
+   grain (body::before, z-index 2) keeps painting on top. With
+   pointer-events: none clicks on the hero buttons are not intercepted. */
 .hero-dust {
   position: absolute;
   inset: 0;
-  width: 100%; /* canvas é replaced element: sem isto usa a largura intrínseca (clientWidth × dpr) e estoura o viewport em telemóvel */
+  width: 100%; /* canvas is a replaced element: without this it uses the intrinsic width (clientWidth × dpr) and overflows the viewport on mobile */
   height: 100%;
   z-index: 1;
   pointer-events: none;
 }
 
-/* O conteúdo do hero precisa de z-index próprio para ficar à frente do canvas */
+/* Hero content needs its own z-index to stay in front of the canvas */
 #hero h1,
 #hero > p,
 #hero .hero-actions {
@@ -110,34 +110,33 @@ section p + p {
   z-index: 2;
 }
 
-/* Tagline do hero: um notch acima do corpo padrão. O piso é baixo de propósito:
-   em telemóvel o título SVG encolhe com a largura do ecrã (~16px de maiúsculas
-   a 390px) e um clamp alto faria a tagline crescer mais que o próprio título. */
+/* Hero tagline: one notch above body size. The floor is low on purpose:
+   on mobile the SVG title shrinks with the screen width (~16px caps at
+   390px) and a high clamp would make the tagline grow bigger than the title. */
 #hero > p {
   font-size: clamp(0.95rem, 2vw, 1.3rem);
 }
 
-/* Nome da marca: dois SVGs com o contorno gravado a laser (ticket 10).
-   Mobile (<600px): empilhados — SLOW CUT / ATELIER — para o título ganhar
-   presença num ecrã estreito. A linha 2 usa 83.4% da largura da linha 1
-   (6177/7406, proporção dos viewBox) para manter a mesma escala de glifos.
-   Desktop: os dois alinham-se numa linha só, com gap = avanço da palavra. */
+/* Brand name: two SVGs with the laser-engraved outline (ticket 10).
+   Mobile (<600px): stacked — SLOW CUT / ATELIER — so the title gains
+   presence on a narrow screen. Line 2 uses 83.4% of line 1's width
+   (6177/7406, the viewBox ratio) to keep the same glyph scale.
+   Desktop: the two align in a single row, with gap = word advance. */
 #hero h1 {
-  font-size: 0; /* o h1 já não tem texto directo; evita line-height fantasma */
+  font-size: 0; /* the h1 no longer has direct text; avoids ghost line-height */
   display: flex;
   flex-direction: column;
   align-items: center;
-  align-self: center; /* margin auto não centra em flex column (cross axis); em desktop ≥1288px o h1 de 1240px ficava colado à esquerda */
+  align-self: center; /* margin auto doesn't centre in a flex column (cross axis); on desktop ≥1288px the 1240px h1 stuck to the left padding */
   gap: 0.5rem;
-  width: min(96vw, 1240px);
-  width: min(100%, 1240px); /* 96vw era maior que a content box do hero (padding 1.5rem); margin auto não centra elemento que transborda → título torto em telemóvel */
+  width: min(100%, 1240px); /* 96vw was wider than the hero content box (1.5rem padding); margin auto can't centre an overflowing element → crooked title on mobile */
 }
 
 .laser-title {
   display: block;
   height: auto;
-  color: var(--fg); /* stroke/fill do path herdam currentColor */
-  overflow: visible; /* o glow da ponta não pode ser cortado */
+  color: var(--fg); /* path stroke/fill inherit currentColor */
+  overflow: visible; /* the tip glow must not be clipped */
 }
 
 .laser-title--1 { width: 100%; }
@@ -147,15 +146,15 @@ section p + p {
   #hero h1 {
     flex-direction: row;
     justify-content: center;
-    gap: 3.75%; /* avanço entre palavras, em % do contentor */
+    gap: 3.75%; /* word advance, in % of the container */
   }
 
   .laser-title--1 { width: 52.5%; }
   .laser-title--2 { width: 43.8%; }
 }
 
-/* A ponta do laser: círculo âmbar com blur (filter no SVG); o JS move-o ao
-   longo do path e esconde-o no fim (opacidade inline). */
+/* The laser tip: amber circle with blur (filter on the SVG); the JS moves
+   it along the path and hides it at the end (inline opacity). */
 .laser-tip {
   fill: var(--accent-bright);
   opacity: 0;
@@ -168,7 +167,7 @@ section p + p {
   flex-wrap: wrap;
 }
 
-/* Toggle PT|EN (ticket 06): fixo no canto, discreto, visível em todas as secções */
+/* PT|EN toggle (ticket 06): fixed in the corner, discreet, visible in all sections */
 #lang-toggle {
   position: fixed;
   top: 1rem;
@@ -192,12 +191,12 @@ section p + p {
   border-color: var(--fg);
 }
 
-/* Idioma ativo em destaque; o inativo fica em tom apagado */
+/* Active language highlighted; inactive in a muted tone */
 #lang-toggle .lang-active {
   color: var(--fg);
 }
 
-/* Botões de contorno fino: 1px, sem fill */
+/* Thin outline buttons: 1px, no fill */
 .btn {
   display: inline-block;
   border: 1px solid var(--line);
@@ -217,7 +216,7 @@ section p + p {
   transform: translateY(-2px);
 }
 
-/* CTA grande do ticket 05: mesmo botão de contorno fino, em escala acima */
+/* Ticket 05 big CTA: same thin outline button, upscaled */
 .encomendar-cta {
   margin-top: 2.5rem;
 }
@@ -227,18 +226,18 @@ section p + p {
   padding: 1.2rem 3.5rem;
 }
 
-/* Separadores subtis entre secções */
+/* Subtle separators between sections */
 #sobre,
 #como-feito,
 #galeria,
 #encomendar {
   border-top: 1px solid rgba(196, 144, 92, 0.18);
-  /* Brilho radial subtil em tom de madeira no topo de cada secção */
+  /* Subtle wood-tone radial glow at the top of each section */
   background: radial-gradient(120% 55% at 50% 0, rgba(196, 144, 92, 0.06), transparent 70%);
 }
 
-/* Como é feito: 4 passos numerados em grelha — 1 coluna em telemóvel,
-   2 em ecrãs médios, 4 em desktop (media queries partilhadas com a galeria) */
+/* How it's made: 4 numbered steps in a grid — 1 column on mobile,
+   2 on medium screens, 4 on desktop (media queries shared with the gallery) */
 .steps {
   list-style: none;
   display: grid;
@@ -248,7 +247,7 @@ section p + p {
   margin: 0 auto;
 }
 
-/* Número grande do passo; clamp encolhe em telemóvel sem cortar */
+/* Big step number; clamp shrinks on mobile without cutting */
 .step-num {
   display: block;
   font-size: clamp(2.5rem, 6vw, 4rem);
@@ -258,7 +257,7 @@ section p + p {
   margin-bottom: 0.75rem;
 }
 
-/* Título do passo: maiúsculas espaçadas como os h2/h3 do tema */
+/* Step title: wide-tracked caps like the theme's h2/h3 */
 .step h3 {
   text-transform: uppercase;
   letter-spacing: 0.2em;
@@ -271,7 +270,7 @@ section p + p {
   font-size: 0.85rem;
 }
 
-/* Galeria: grelha responsiva renderizada a partir de GALLERY_ITEMS (js/main.js) */
+/* Gallery: responsive grid rendered from GALLERY_ITEMS (js/main.js) */
 .gallery-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -281,9 +280,9 @@ section p + p {
   text-align: left;
 }
 
-/* Grelha com fotos mistas (retrato 3:4 e paisagem 4:3): um frame quadrado
-   com object-fit: cover mantém o corte moderado em ambos os sentidos —
-   em 4:3 as retrato seriam cortadas demais no eixo vertical. */
+/* Grid with mixed photos (portrait 3:4 and landscape 4:3): a square frame
+   with object-fit: cover keeps the crop moderate in both directions —
+   in 4:3 portraits would be cut too much on the vertical axis. */
 .gallery-item img {
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -302,7 +301,7 @@ section p + p {
   font-size: 0.9rem;
 }
 
-/* Anula o estilo global de section p para não centralizar/encolher a descrição */
+/* Overrides the global section p style so the description isn't centred/shrunk */
 .gallery-item p {
   max-width: none;
   margin: 0;
@@ -339,9 +338,9 @@ footer {
   text-transform: uppercase;
 }
 
-/* Reveal no scroll (ticket 08): a classe .reveal é adicionada via JS antes
-   de observar (IntersectionObserver), por isso sem JS o conteúdo nunca fica
-   escondido. Animação só em transform/opacity — sem layout shift. */
+/* Scroll reveal (ticket 08): the .reveal class is added via JS before
+   observing (IntersectionObserver), so without JS the content is never
+   hidden. Animation only on transform/opacity — no layout shift. */
 .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -353,7 +352,7 @@ footer {
   transform: none;
 }
 
-/* Hovers vivos nos cards da galeria: lift subtil no hover (ticket 08) */
+/* Lively hovers on gallery cards: subtle lift on hover (ticket 08) */
 .gallery-item {
   transition: transform 0.3s ease;
 }
@@ -362,7 +361,7 @@ footer {
   transform: translateY(-4px);
 }
 
-/* Cartão inteiro clica (ticket 11): affordance de cursor + foco visível */
+/* Whole card clickable (ticket 11): cursor affordance + visible focus */
 .gallery-item {
   cursor: pointer;
 }
@@ -372,8 +371,8 @@ footer {
   outline-offset: 4px;
 }
 
-/* prefers-reduced-motion: desliga reveal, parallax (guard no JS) e hovers
-   animados (ticket 08) */
+/* prefers-reduced-motion: turns off reveal, parallax (guard in JS) and
+   animated hovers (ticket 08) */
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;
@@ -393,8 +392,8 @@ footer {
   }
 }
 
-/* Chips de filtro por categoria (ticket 11): contorno fino como os botões,
-   seleção única com o ativo em fill */
+/* Category filter chips (ticket 11): thin outline like the buttons,
+   single selection with the active one filled */
 .gallery-filters {
   display: flex;
   flex-wrap: wrap;
@@ -427,7 +426,7 @@ footer {
   color: var(--bg);
 }
 
-/* Badge de personalizabilidade: contorno âmbar subtil no cartão e no modal */
+/* Customisable badge: subtle amber outline on card and modal */
 .badge-customizable {
   display: inline-block;
   margin-top: 0.5rem;
@@ -439,10 +438,10 @@ footer {
   padding: 0.2rem 0.6rem;
 }
 
-/* Modal de produto (ticket 11): painel escuro sobre backdrop; o dialog é
-   position:fixed por defeito no user-agent, por isso o close ancora nele */
+/* Product modal (ticket 11): dark panel over backdrop; the dialog is
+   position:fixed by user-agent default, so the close button anchors to it */
 #product-modal {
-  /* margin:auto repõe a centralização do dialog que o reset * { margin: 0 } mata */
+  /* margin:auto restores the dialog centring that the * { margin: 0 } reset kills */
   margin: auto;
   border: 1px solid var(--line);
   background: var(--bg);
@@ -485,7 +484,7 @@ footer {
   padding: 0.75rem 1.5rem 0;
 }
 
-/* Sem fotos extras não há barra de thumbs */
+/* No extra photos: no thumb bar */
 #modal-thumbs:empty {
   display: none;
 }
@@ -546,11 +545,11 @@ footer {
   text-align: center;
 }
 
-/* Carrossel do modal (ticket 12): pontinhos de posição sobre a foto e
-   slide subtil na troca; thumbs/pontinhos só existem com >1 foto. */
+/* Modal carousel (ticket 12): position dots over the photo and
+   subtle slide on change; thumbs/dots only exist with >1 photo. */
 .modal-photo-wrap {
   position: relative;
-  overflow: hidden; /* a camada que desliza entra de fora do frame */
+  overflow: hidden; /* the sliding layer enters from outside the frame */
 }
 
 .modal-dots {
@@ -585,8 +584,9 @@ footer {
   border-color: var(--accent-bright);
 }
 
-/* Camada B do slide (ticket 12): fica parada à direita do frame e desliza
-   por cima da foto atual; no fim da transição o JS assume-a como principal. */
+/* Layer B of the slide (ticket 12): parked at the right of the frame and
+   slides over the current photo; at the end of the transition the JS
+   takes it over as the main one. */
 #modal-photo-b {
   position: absolute;
   inset: 0;

@@ -1,16 +1,17 @@
-// Camada gráfica 3 — poeira a flutuar no hero (ticket 09).
+// Graphic layer 3 — dust drifting in the hero (ticket 09).
 //
-// Three.js r160 (pinado) como ES module trazido por import() dinâmico: o
-// fetch do CDN só acontece quando o hero é visto uma primeira vez, para não
-// competir com o LCP. Este ficheiro é carregado como script clássico (não
-// module) para funcionar também a partir de file://; import() é válido em
-// scripts clássicos e o CDN manda access-control-allow-origin: *. UMD
-// (three.min.js) fica de fora: é o build legado, descontinuado a partir da
-// r150.
+// Three.js r160 (pinned) as an ES module brought in by dynamic import(): the
+// CDN fetch only happens when the hero is seen for the first time, so it
+// never competes with the LCP. This file loads as a classic script (not a
+// module) so it also works from file://; import() is valid in classic
+// scripts and the CDN sends access-control-allow-origin: *. UMD
+// (three.min.js) is left out: it is the legacy build, discontinued from
+// r150 on.
 //
-// Degradação: prefers-reduced-motion desliga tudo; sem WebGL (ou se o
-// renderer/CDN falharem) o hero fica exatamente como está, sem erros na
-// consola; o render loop só corre com o hero visível e a página ativa.
+// Degradation: prefers-reduced-motion turns everything off; without WebGL
+// (or if the renderer/CDN fail) the hero stays exactly as is, with no
+// console errors; the render loop only runs while the hero is visible and
+// the page is active.
 
 (function () {
   'use strict';
@@ -19,17 +20,17 @@
   var MOBILE_MAX_WIDTH = 768;
   var PARTICLE_COUNT_DESKTOP = 4000;
   var PARTICLE_COUNT_MOBILE = 1000;
-  var DUST_COLOR = 0xdcc8aa; // rgba(220, 200, 170) — tom quente de poeira/madeira
+  var DUST_COLOR = 0xdcc8aa; // rgba(220, 200, 170) — warm dust/wood tone
 
-  // Volume do campo em unidades de mundo, à volta do eixo da câmara (z = 2).
+  // Field volume in world units around the camera axis (z = 2).
   var BOUNDS = { x: 8, y: 4, zNear: -6, zFar: 1 };
 
   var hero = document.getElementById('hero');
   if (!hero) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  // Sonda um contexto WebGL antes de pedir o CDN: sem contexto, nem se gasta
-  // rede nem se toca no hero.
+  // Probe a WebGL context before hitting the CDN: without a context, no
+  // network is spent and the hero is left untouched.
   function webglSupported() {
     try {
       var probe = document.createElement('canvas');
@@ -42,11 +43,11 @@
     }
   }
 
-  // Campo de poeira: posições e velocidades aleatórias; drift lento e
-  // subtil — a poeira paira mais do que cai, por isso a componente vertical
-  // é pequena e sempre ascendente.
-  // Sprite circular suave: gradiente radial num canvas 64×64 — sem texture
-  // externa. Sem map, o PointsMaterial desenha quadrados sólidos.
+  // Dust field: random positions and velocities; slow, subtle drift — the
+  // dust hovers more than it falls, so the vertical component is small and
+  // always upward.
+  // Soft circular sprite: radial gradient on a 64×64 canvas — no external
+  // texture. Without a map, PointsMaterial draws solid squares.
   function makeDustTexture(THREE) {
     var canvas = document.createElement('canvas');
     canvas.width = 64;
@@ -81,7 +82,7 @@
       sizeAttenuation: true,
       transparent: true,
       opacity: 0.35,
-      map: makeDustTexture(THREE), // partículas circulares em vez de quadrados
+      map: makeDustTexture(THREE), // circular particles instead of squares
       depthWrite: false
     });
     var points = new THREE.Points(geometry, material);
@@ -89,8 +90,8 @@
     return points;
   }
 
-  // Avança cada partícula pela sua velocidade e faz wrap no volume: a poeira
-  // que sai de um lado reentra pelo oposto, sem nunca acabar as posições.
+  // Advance each particle by its velocity and wrap within the volume: dust
+  // leaving one side re-enters on the opposite one, never ending positions.
   function drift(points, delta) {
     var attribute = points.geometry.attributes.position;
     var positions = attribute.array;
@@ -110,8 +111,8 @@
   }
 
   function init(THREE) {
-    // A criação do renderer também pode falhar (limite de contextos WebGL);
-    // se falhar, o canvas nem chega a entrar no hero.
+    // Creating the renderer can also fail (WebGL context limit); if it does,
+    // the canvas never even enters the hero.
     var renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
     var canvas = renderer.domElement;
     canvas.className = 'hero-dust';
@@ -130,21 +131,21 @@
       var width = hero.clientWidth;
       var height = hero.clientHeight;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(width, height, false); // o tamanho visual vem do CSS (inset: 0)
+      renderer.setSize(width, height, false); // visual size comes from CSS (inset: 0)
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
     }
     resize();
     window.addEventListener('resize', resize);
 
-    // Loop só enquanto o hero está no viewport e a página está visível.
+    // Loop only while the hero is in the viewport and the page is visible.
     var clock = new THREE.Clock();
     var rafId = null;
     var heroVisible = true;
 
     function renderFrame() {
       rafId = null;
-      // Delta limitado: depois de uma pausa longa a poeira não dá um salto.
+      // Clamped delta: after a long pause the dust doesn't jump.
       var delta = Math.min(clock.getDelta(), 0.1);
       drift(dust, delta);
       renderer.render(scene, camera);
@@ -153,7 +154,7 @@
 
     function startLoop() {
       if (rafId !== null || !heroVisible || document.hidden) return;
-      clock.getDelta(); // descarta o tempo parado
+      clock.getDelta(); // discards the idle time
       rafId = requestAnimationFrame(renderFrame);
     }
 
@@ -184,15 +185,15 @@
       try {
         init(THREE);
       } catch (err) {
-        // WebGL falhou ao nível do driver/limite de contextos: o hero fica como está.
+        // WebGL failed at driver/context-limit level: the hero stays as is.
       }
     }).catch(function () {
-      // CDN indisponível: o hero fica como está.
+      // CDN unavailable: the hero stays as is.
     });
   }
 
-  // Carregamento lazy: o three só é pedido quando o hero é visto uma vez.
-  // Sem IntersectionObserver o hero (topo da página) arranca diretamente.
+  // Lazy load: three is only requested once the hero has been seen.
+  // Without IntersectionObserver the hero (top of the page) boots directly.
   if ('IntersectionObserver' in window) {
     var booted = false;
     var loadObserver = new IntersectionObserver(function (entries) {

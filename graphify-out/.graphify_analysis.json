@@ -1,0 +1,139 @@
+{
+  "communities": {
+    "0": [
+      "github_workflows_ci_check_steps",
+      "github_workflows_ci_steps_name",
+      "github_workflows_ci_steps_run",
+      "github_workflows_ci_steps_uses",
+      "github_workflows_ci_steps_with",
+      "github_workflows_ci_with_node_version"
+    ],
+    "1": [
+      "js_main",
+      "js_main_applylanguage",
+      "js_main_initheroparallax",
+      "js_main_initheroparallax_update",
+      "js_main_initreveal",
+      "js_main_rendergallery"
+    ],
+    "2": [
+      "github_workflows_ci",
+      "github_workflows_ci_check_runs_on",
+      "github_workflows_ci_jobs",
+      "github_workflows_ci_jobs_check",
+      "github_workflows_ci_name"
+    ],
+    "3": [
+      "github_workflows_ci_on",
+      "github_workflows_ci_on_pull_request",
+      "github_workflows_ci_on_push",
+      "github_workflows_ci_push_branches",
+      "github_workflows_ci_push_paths_ignore"
+    ],
+    "4": [
+      "js_dust",
+      "js_dust_createdustfield",
+      "js_dust_makedusttexture",
+      "js_dust_webglsupported"
+    ],
+    "5": [
+      "js_dust_boot",
+      "js_dust_init",
+      "js_dust_init_resize",
+      "js_dust_init_stoploop"
+    ],
+    "6": [
+      "js_dust_drift",
+      "js_dust_init_renderframe",
+      "js_dust_init_startloop"
+    ],
+    "7": [
+      "js_laser",
+      "js_laser_run",
+      "js_laser_run_frame"
+    ],
+    "8": [
+      "js_i18n"
+    ]
+  },
+  "cohesion": {
+    "0": 0.3333333333333333,
+    "1": 0.4,
+    "2": 0.4,
+    "3": 0.4,
+    "4": 0.6666666666666666,
+    "5": 0.5,
+    "6": 0.6666666666666666,
+    "7": 0.6666666666666666,
+    "8": 1.0
+  },
+  "gods": [
+    {
+      "id": "js_dust_init",
+      "label": "init()",
+      "degree": 7
+    },
+    {
+      "id": "github_workflows_ci_check_steps",
+      "label": "steps",
+      "degree": 5
+    },
+    {
+      "id": "github_workflows_ci_on",
+      "label": "on",
+      "degree": 3
+    },
+    {
+      "id": "github_workflows_ci_on_push",
+      "label": "push",
+      "degree": 3
+    },
+    {
+      "id": "github_workflows_ci_jobs_check",
+      "label": "check",
+      "degree": 3
+    },
+    {
+      "id": "js_dust_createdustfield",
+      "label": "createDustField()",
+      "degree": 3
+    },
+    {
+      "id": "js_dust_init_renderframe",
+      "label": "renderFrame()",
+      "degree": 3
+    },
+    {
+      "id": "github_workflows_ci_jobs",
+      "label": "jobs",
+      "degree": 2
+    },
+    {
+      "id": "github_workflows_ci_steps_with",
+      "label": "with",
+      "degree": 2
+    },
+    {
+      "id": "js_dust_makedusttexture",
+      "label": "makeDustTexture()",
+      "degree": 2
+    }
+  ],
+  "surprises": [
+    {
+      "source": "init()",
+      "target": "createDustField()",
+      "source_files": [
+        "js/dust.js",
+        "js/dust.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 4 \u2192 community 5"
+    }
+  ],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}

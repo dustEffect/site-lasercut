@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SLOW CUT ATELIER — Artigos à mão com laser cutting</title>
   <meta name="description" content="Artigos feitos à mão com laser cutting. Encomendas via Instagram @silviadalmeida28.">
-  <!-- Cormorant Garamond (ticket 10): só para títulos h1/h2; corpo fica Helvetica -->
+  <!-- Cormorant Garamond (ticket 10): only for h1/h2 titles; body stays Helvetica -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&display=swap">
@@ -13,19 +13,20 @@
 </head>
 <body>
 
-  <!-- Toggle PT|EN (ticket 06): fixo no canto, troca o idioma sem reload -->
+  <!-- PT|EN toggle (ticket 06): fixed in the corner, switches language without reload -->
   <button id="lang-toggle" type="button" aria-label="Mudar idioma / Change language">
     <span data-lang="pt" class="lang-active">PT</span><span>|</span><span data-lang="en">EN</span>
   </button>
 
-  <!-- Hero: imagem de ecrã-cheio + nome da marca (ticket 02) -->
+  <!-- Hero: full-screen image + brand name (ticket 02) -->
   <section id="hero">
   <h1 class="hero-title" aria-label="SLOW CUT ATELIER">
-    <!-- Contorno do titulo gravado a laser (ticket 10): dois grupos de glifos
-         da Cormorant Garamond Medium (tracking 0.35em no avancamento). Em
-         desktop os dois SVGs alinham-se numa linha so; abaixo de 600px
-         empilham (SLOW CUT / ATELIER) para o titulo ganhar presenca.
-         A animacao e feita por js/laser.js; sem JS o titulo aparece ja desenhado. -->
+    <!-- Laser-engraved title outline (ticket 10): two glyph groups of
+         Cormorant Garamond Medium (0.35em tracking on the advance). On
+         desktop the two SVGs align in one row; below 600px they stack
+         (SLOW CUT / ATELIER) so the title gains presence.
+         The animation is done by js/laser.js; without JS the title appears
+         already drawn. -->
     <svg class="laser-title laser-title--1" viewBox="30 -694 7406 747" aria-hidden="true" focusable="false">
       <defs>
         <filter id="laser-glow" x="-100%" y="-100%" width="300%" height="300%">
@@ -58,7 +59,7 @@
     <p data-i18n="sobre.p3">E quando a ocasião pede mais do que uma peça — ofertas de casamento, batizados, presentes de empresa — escalamos a produção sem perder o cuidado de cada detalhe. Cada peça sai daqui como se fosse a única.</p>
   </section>
 
-  <!-- Como é feito: o ofício em 4 passos numerados; textos PT default, o i18n substitui no load -->
+  <!-- How it's made: the craft in 4 numbered steps; PT default texts, i18n replaces on load -->
   <section id="como-feito">
     <h2 data-i18n="comoFeito.title">COMO É FEITO</h2>
     <ol class="steps">
@@ -85,15 +86,15 @@
     </ol>
   </section>
 
-  <!-- Galeria: a grelha é renderizada a partir do bloco de dados GALLERY_ITEMS em js/main.js -->
+  <!-- Gallery: the grid is rendered from the GALLERY_ITEMS data block in js/main.js -->
   <section id="galeria">
     <h2 data-i18n="galeria.title">GALERIA</h2>
-    <!-- Chips de filtro por categoria (ticket 11), renderizadas a partir de CATEGORIES em js/main.js -->
+    <!-- Category filter chips (ticket 11), rendered from CATEGORIES in js/main.js -->
     <div class="gallery-filters" aria-label="Filtrar galeria / Filter gallery"></div>
     <div class="gallery-grid"></div>
   </section>
 
-  <!-- Encomendar: CTA grande para o Instagram em separador novo; footer com o handle segue abaixo -->
+  <!-- Order: big CTA to Instagram in a new tab; footer with the handle follows below -->
   <section id="encomendar">
     <h2 data-i18n="encomendar.title">ENCOMENDAR</h2>
     <p data-i18n="encomendar.text">Encomendas via Instagram — responde à DM e combinamos tudo.</p>
@@ -107,8 +108,8 @@
     <p data-i18n="footer.handle">@silviadalmeida28</p>
   </footer>
 
-  <!-- Modal de produto (ticket 11): um <dialog> partilhado que o JS preenche
-       ao clicar (ou Enter/Espaço) num cartão da galeria. -->
+  <!-- Product modal (ticket 11): a shared <dialog> that the JS fills
+       when clicking (or Enter/Space) on a gallery card. -->
   <dialog id="product-modal" aria-labelledby="modal-title">
     <button type="button" id="modal-close" aria-label="Fechar">×</button>
     <div class="modal-photo-wrap">
@@ -133,11 +134,11 @@
 
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
-  <!-- Camada 3: poeira Three.js no hero. Script clássico (não module) para
-       carregar também a partir de file://; o three (ES module) é pedido
-       por import() dinâmico dentro de dust.js, só quando o hero é visto -->
+  <!-- Layer 3: Three.js dust in the hero. Classic script (not module) so
+       it also loads from file://; three (ES module) is requested via
+       dynamic import() inside dust.js, only when the hero is seen -->
   <script src="js/dust.js"></script>
-  <!-- Camada 4: laser a gravar o contorno do título do hero (ticket 10) -->
+  <!-- Layer 4: laser engraving the hero title outline (ticket 10) -->
   <script src="js/laser.js"></script>
 </body>
 </html>

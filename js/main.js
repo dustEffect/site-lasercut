@@ -1,8 +1,8 @@
-// Galeria (tickets 04/11): blocos de dados únicos — para adicionar/trocar um
-// artigo basta editar estes arrays; a grelha e os chips de filtro são
-// renderizados a partir deles. Títulos, descrições e opções de customização
-// vivem em PT/EN aqui mesmo (ticket 06) para manter o bloco de dados como
-// única fonte de verdade.
+// Gallery (tickets 04/11): single source-of-truth data blocks — to add or
+// swap an item just edit these arrays; the grid and the filter chips are
+// rendered from them. Titles, descriptions and customisation options live
+// in PT/EN right here (ticket 06) to keep the data block as the single
+// source of truth.
 var CATEGORIES = [
   { id: 'porta-chaves', label: { pt: 'Porta-chaves', en: 'Keychains' } },
   { id: 'mapas', label: { pt: 'Mapas', en: 'City Maps' } },
@@ -85,16 +85,16 @@ var GALLERY_ITEMS = [
   }
 ];
 
-// Filtro ativo (ticket 11): seleção única, 'all' = sem filtro.
+// Active filter (ticket 11): single selection, 'all' = no filter.
 var activeCategory = 'all';
 
-// As traduções (I18N) vivem em js/i18n.js, carregado antes deste script;
-// aqui apenas se consomem via applyLanguage.
+// The translations (I18N) live in js/i18n.js, loaded before this script;
+// here we only consume them via applyLanguage.
 var LANG_STORAGE_KEY = 'lasercut-lang';
 var activeLang = 'pt';
 
-// Chips de filtro (ticket 11): "Tudo" + uma chip por categoria com itens —
-// categorias vazias ficam escondidas. Seleção única.
+// Filter chips (ticket 11): "Tudo" + one chip per category with items —
+// empty categories stay hidden. Single selection.
 function renderFilters(lang) {
   var wrap = document.querySelector('#galeria .gallery-filters');
   if (!wrap) return;
@@ -118,8 +118,8 @@ function renderFilters(lang) {
   });
 }
 
-// Renderiza a grelha da galeria a partir de GALLERY_ITEMS no idioma ativo,
-// filtrada pela categoria selecionada (ticket 11).
+// Renders the gallery grid from GALLERY_ITEMS in the active language,
+// filtered by the selected category (ticket 11).
 function renderGallery(items, lang) {
   var grid = document.querySelector('#galeria .gallery-grid');
   if (!grid) return;
@@ -146,8 +146,8 @@ function renderGallery(items, lang) {
         badge.textContent = I18N[lang]['galeria.customizable'];
         caption.appendChild(badge);
       }
-      // Cartão inteiro abre o modal (ticket 11); role/tabindex/keydown dão a
-      // mesma ação por teclado que o clique do rato.
+      // The whole card opens the modal (ticket 11); role/tabindex/keydown
+      // give the keyboard the same action as the mouse click.
       figure.tabIndex = 0;
       figure.setAttribute('role', 'button');
       figure.setAttribute('aria-label', I18N[lang]['galeria.details'] + ': ' + item.title[lang]);
@@ -164,8 +164,8 @@ function renderGallery(items, lang) {
     });
 }
 
-// Timer do carrossel automático do modal (ticket 12); null quando parado.
-// Token global: invalida trocas pendentes de aberturas/fechos anteriores.
+// Modal auto-carousel timer (ticket 12); null when stopped.
+// Global token: invalidates pending swaps from previous opens/closes.
 var modalTimer = null;
 var modalSlideToken = 0;
 
@@ -177,12 +177,12 @@ function stopModalCarousel() {
   }
 }
 
-// Modal de produto (ticket 11): <dialog> nativo partilhado, preenchido aqui —
-// foto(s) com thumbs, opções de customização e CTA de Instagram com mensagem
-// pré-preenchida que inclui o nome do produto no idioma ativo.
-// Com mais de uma foto o modal comporta-se como carrossel (ticket 12):
-// avança a cada 5s em ciclo; um clique num thumb/pontinho pára o autoplay
-// dessa abertura; fechar o modal limpa o timer.
+// Product modal (ticket 11): shared native <dialog>, filled here —
+// photo(s) with thumbs, customisation options and Instagram CTA with a
+// pre-filled message including the product name in the active language.
+// With more than one photo the modal behaves as a carousel (ticket 12):
+// advances every 5s in a cycle; a click on a thumb/dot stops the autoplay
+// for that opening; closing the modal clears the timer.
 function openProductModal(item, lang) {
   stopModalCarousel();
   var dialog = document.getElementById('product-modal');
@@ -200,10 +200,10 @@ function openProductModal(item, lang) {
   function showPhoto(i, animate) {
     modalIdx = i;
     if (animate && !prefersReducedMotion.matches) {
-      // Slide de duas camadas (ticket 12): a nova foto desliza por cima da
-      // atual a partir da direita; só no fim da transição assume o img
-      // principal. O token invalida trocas pendentes de interações rápidas
-      // ou de aberturas/fechos anteriores.
+      // Two-layer slide (ticket 12): the new photo slides over the current
+      // one from the right; only at the end of the transition does it take
+      // over the main img. The token invalidates pending swaps from fast
+      // interactions or previous opens/closes.
       var my = ++modalSlideToken;
       photoB.src = item.photos[i];
       photoB.classList.remove('slide-in');
@@ -231,7 +231,7 @@ function openProductModal(item, lang) {
       timg.loading = 'lazy';
       thumb.appendChild(timg);
       thumb.addEventListener('click', function () {
-        stopModalCarousel(); /* o utilizador tomou o controlo: autoplay pára */
+        stopModalCarousel(); /* the user took control: autoplay stops */
         showPhoto(i, true);
       });
       thumbs.appendChild(thumb);
@@ -286,16 +286,16 @@ function openProductModal(item, lang) {
 document.getElementById('modal-close').addEventListener('click', function () {
   document.getElementById('product-modal').close();
 });
-// Fechar o modal (qualquer via) limpa o timer do carrossel (ticket 12).
+// Closing the modal (any way) clears the carousel timer (ticket 12).
 document.getElementById('product-modal').addEventListener('close', stopModalCarousel);
-// Clique no backdrop fecha o modal: o contentor cobre todo o conteúdo, por
-// isso um target igual ao dialog só acontece fora do painel.
+// Clicking the backdrop closes the modal: the content container covers all
+// content, so a target equal to the dialog only happens outside the panel.
 document.getElementById('product-modal').addEventListener('click', function (event) {
   if (event.target === this) this.close();
 });
 
-// Aplica o idioma ativo: traduz os elementos data-i18n, re-renderiza a
-// galeria, atualiza <html lang> e o estado visual do toggle.
+// Applies the active language: translates data-i18n elements, re-renders
+// the gallery, updates <html lang> and the toggle's visual state.
 function applyLanguage(lang) {
   activeLang = I18N[lang] ? lang : 'pt';
   document.querySelectorAll('[data-i18n]').forEach(function (el) {
@@ -311,26 +311,26 @@ function applyLanguage(lang) {
   renderGallery(GALLERY_ITEMS, activeLang);
   try {
     localStorage.setItem(LANG_STORAGE_KEY, activeLang);
-  } catch { /* storage indisponível: troca continua a funcionar na sessão */ }
+  } catch { /* storage unavailable: the switch keeps working for the session */ }
 }
 
 document.getElementById('lang-toggle').addEventListener('click', function () {
   applyLanguage(activeLang === 'pt' ? 'en' : 'pt');
 });
 
-// Idioma por defeito PT; a preferência guardada aplica-se na próxima visita.
+// PT by default; the stored preference applies on the next visit.
 var storedLang = null;
 try {
   storedLang = localStorage.getItem(LANG_STORAGE_KEY);
-} catch { /* storage indisponível: fica PT */ }
+} catch { /* storage unavailable: stays PT */ }
 applyLanguage(storedLang || 'pt');
 
-// Helpers mínimos do site.
+// Minimal site helpers.
 
-// Smooth scroll para âncoras internas (ex.: botões do hero → secções).
-// O CSS já define scroll-behavior: smooth; este handler garante o
-// comportamento também em navegadores sem suporte e fecha o comportamento
-// nativo do hash ao clicar.
+// Smooth scroll for internal anchors (e.g. hero buttons → sections).
+// CSS already sets scroll-behavior: smooth; this handler guarantees the
+// behaviour on browsers without support and closes the native hash
+// behaviour when clicking.
 document.querySelectorAll('a[href^="#"]').forEach(function (link) {
   link.addEventListener('click', function (event) {
     var target = document.querySelector(link.getAttribute('href'));
@@ -340,18 +340,18 @@ document.querySelectorAll('a[href^="#"]').forEach(function (link) {
   });
 });
 
-// Camada gráfica 2 — movimento (ticket 08). Tudo desligado quando o
-// utilizador pede prefers-reduced-motion: reduce.
+// Graphic layer 2 — motion (ticket 08). All off when the user asks for
+// prefers-reduced-motion: reduce.
 var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-// Reveal das secções: fade/slide subtil ao entrar no viewport, uma vez só.
-// A classe .reveal é adicionada aqui (não no HTML) para que sem JS o
-// conteúdo fique sempre visível; a animação só toca em transform/opacity.
+// Section reveal: subtle fade/slide on entering the viewport, once only.
+// The .reveal class is added here (not in the HTML) so that without JS the
+// content stays always visible; the animation only touches transform/opacity.
 function initReveal() {
   if (prefersReducedMotion.matches || !('IntersectionObserver' in window)) return;
-  // threshold 0 + rootMargin: dispara pouco depois de a secção entrar no
-  // ecrã; um threshold por porcentagem falharia em secções mais altas que o
-  // viewport (galeria em telemóvel), que nunca atingiriam a percentagem.
+  // threshold 0 + rootMargin: fires shortly after the section enters the
+  // screen; a percentage threshold would fail on sections taller than the
+  // viewport (gallery on mobile), which would never reach the percentage.
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
@@ -366,9 +366,9 @@ function initReveal() {
 }
 initReveal();
 
-// Parallax ligeiro do hero (≤ 30px): o conteúdo desliza na direção do scroll
-// enquanto a página ainda mostra o hero; coalescido com requestAnimationFrame
-// para não rebolar.
+// Slight hero parallax (≤ 30px): the content slides in the scroll direction
+// while the page still shows the hero; coalesced with requestAnimationFrame
+// so it doesn't jitter.
 function initHeroParallax() {
   if (prefersReducedMotion.matches) return;
   var heroContent = document.getElementById('hero').children;
@@ -377,8 +377,8 @@ function initHeroParallax() {
     ticking = false;
     var offset = Math.min(window.scrollY * 0.15, 30);
     for (var i = 0; i < heroContent.length; i++) {
-      // O canvas da poeira (ticket 09) é filho direto do hero mas fica
-      // parado: o parallax só desliza o conteúdo textual.
+      // The dust canvas (ticket 09) is a direct hero child but stays
+      // still: the parallax only slides the textual content.
       if (heroContent[i].nodeName === 'CANVAS') continue;
       heroContent[i].style.transform = 'translate3d(0, ' + offset + 'px, 0)';
     }

@@ -1,48 +1,47 @@
 # AGENTS.md — site-lasercut
 
-Site estático de página única (HTML/CSS/JS puro, sem build) que divulga
-artigos feitos à mão com laser cutting. Estética dark premium — referência:
-fountainheadny.com (maiúsculas espaçadas, botões de contorno fino). Bilingue
-PT (default)/EN. Encomendas via Instagram @silviadalmeida28. Publicado no
-GitHub Pages.
+Static single-page site (pure HTML/CSS/JS, no build) showcasing hand-made
+laser-cutting pieces. Dark premium aesthetic — reference: fountainheadny.com
+(wide-tracked uppercase, thin outline buttons). Bilingual PT (default)/EN.
+Orders via Instagram @silviadalmeida28. Published on GitHub Pages.
 
-## Sistema de tickets
+## Ticket system
 
-O trabalho vive em `.scratch/lasercut-site/issues/` — um ficheiro por ticket,
-numerado em ordem de dependência. Antes de trabalhar, lê o ticket do que
-ficas a fazer e confirma que todos os seus "Blocked by" estão `done`; esse é
-o frontier.
+Work lives in `.scratch/lasercut-site/issues/` — one file per ticket,
+numbered in dependency order. Before working, read the ticket you are about
+to tackle and confirm all of its "Blocked by" are `done`; that is the
+frontier.
 
-A linha `**Status:**` no header de cada ficheiro é a fonte de verdade, com
-esta máquina de estados — atualiza-a à medida que trabalhas:
+The `**Status:**` line in each file's header is the source of truth, with
+this state machine — update it as you work:
 
-`ready-for-agent` → `in-progress` → `done` (acceptance criteria todos `[x]`).
+`ready-for-agent` → `in-progress` → `done` (all acceptance criteria `[x]`).
 
-Ticket novo: continua a numeração em ordem de dependência e copia a estrutura
-de um ficheiro existente.
+New ticket: continue the numbering in dependency order and copy the structure
+of an existing file.
 
 ## Maintenance matrix
 
-| Alteração | Também atualizar |
+| Change | Also update |
 |---|---|
-| Item novo na galeria | Só `GALLERY_ITEMS` em `js/main.js` (imagem em `img/`, título/descrição `{pt,en}` no mesmo bloco) |
-| Texto estático novo | Chave `data-i18n` em `index.html` **e** a mesma chave em `pt` e `en` no `js/i18n.js` — paridade verificável com grep dos dois lados |
-| Imagem nova | `img/` redimensionada com `sips` (≤700KB) + referência em `GALLERY_ITEMS` ou no CSS do hero |
-| Ticket trabalhado | `**Status:**` do ficheiro em `.scratch/lasercut-site/issues/` + acceptance criteria `[x]` |
+| New gallery item | Only `GALLERY_ITEMS` in `js/main.js` (image in `img/`, title/description `{pt,en}` in the same block) |
+| New static text | `data-i18n` key in `index.html` **and** the same key in `pt` and `en` in `js/i18n.js` — parity verifiable by grepping both sides |
+| New image | `img/` resized with `sips` (≤700KB) + reference in `GALLERY_ITEMS` or the hero CSS |
+| Worked ticket | `**Status:**` of the file in `.scratch/lasercut-site/issues/` + acceptance criteria `[x]` |
 
-Verificação rápida antes de commitar: `node --check js/*.js` e abrir `index.html` no browser sem erros na consola.
+Quick check before committing: `node --check js/*.js` and open `index.html` in the browser with no console errors.
 
 ## Done means
 
-- Todos os acceptance criteria do ticket trabalhado estão `[x]` e o seu `**Status:**` é `done` (verificável com grep nos ficheiros de `.scratch/lasercut-site/issues/`).
-- A página abre no browser sem erros na consola (aplicável a partir do ticket 01, que cria o `index.html`).
+- All acceptance criteria of the worked ticket are `[x]` and its `**Status:**` is `done` (verifiable by grepping the files in `.scratch/lasercut-site/issues/`).
+- The page opens in the browser without console errors (applicable from ticket 01, which creates `index.html`).
 
 ## Never merges without a human
 
 A person has to have **read this diff** before it lands. Telling an agent "merge it when you're done" is approving a goal, not this change — so it does not count for anything on this list. Everywhere else it counts fine, which is the point of having a list.
 
-Nenhuma fronteira por agora: agentes podem committar e fazer push direto para a default, sem PR obrigatório. Adiciona linhas aqui só quando aparecer um risco real (ex.: credenciais, dominios, dados de utilizadores).
+No boundaries for now: agents may commit and push directly to default, no mandatory PR. Add lines here only when a real risk appears (e.g. credentials, domains, user data).
 
 ## Docs
 
-Sem docs adicionais — não são precisas para um site estático de página única; este ficheiro é a única fonte.
+No additional docs — not needed for a static single-page site; this file is the single source.

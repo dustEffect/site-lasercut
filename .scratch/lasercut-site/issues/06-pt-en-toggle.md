@@ -1,13 +1,13 @@
-# 06: Toggle PT|EN
+# 06: PT|EN toggle
 
-**What to build:** o visitante pode ler o site todo em português ou inglês. Um botão pequeno "PT|EN" no canto troca todos os textos instantaneamente sem reload; o site nasce em PT; a escolha fica guardada entre visitas.
+**What to build:** the visitor can read the whole site in Portuguese or English. A small "PT|EN" button in the corner swaps all texts instantly without reload; the site is born in PT; the choice is stored between visits.
 
-**Blocked by:** 02 — Hero, 03 — Sobre, 04 — Galeria, 05 — Encomendar/Contacto (todos os textos têm de existir antes de traduzir).
+**Blocked by:** 02 — Hero, 03 — About, 04 — Gallery, 05 — Order/Contact (all texts must exist before translating).
 
 **Status:** done
 
-- [x] Botão PT|EN visível em todas as secções (canto, discreto)
-- [x] Dicionário JS com PT e EN para todos os textos do site, incluindo os itens da galeria
-- [x] Troca instantânea sem reload; PT é o idioma por defeito
-- [x] Preferência guardada em localStorage e aplicada na próxima visita
-- [x] `<html lang>` atualizado com o idioma ativo
+- [x] PT|EN button visible in all sections (corner, discreet)
+- [x] JS dictionary with PT and EN for all site texts, including gallery items
+- [x] instant swap without reload; PT is the default language
+- [x] preference stored in localStorage and applied on the next visit
+- [x] `<html lang>` updated with the active language

@@ -1,11 +1,11 @@
-# 05: Encomendar/Contacto
+# 05: Order/Contact
 
-**What to build:** secção final onde o visitante quer encomendar: CTA grande "ENCOMENDAR" que abre o Instagram @dusteffect8080 num separador novo, mais um footer simples com o handle.
+**What to build:** final section where the visitor wants to order: big "ENCOMENDAR" CTA opening Instagram @dusteffect8080 in a new tab, plus a simple footer with the handle.
 
-**Blocked by:** 01 — Esqueleto premium + publicação no GitHub Pages.
+**Blocked by:** 01 — Premium skeleton + GitHub Pages publish.
 
 **Status:** done
 
-- [x] Botão/CTA "Encomendar" aponta para https://instagram.com/dusteffect8080 com target=_blank
-- [x] Footer simples com o handle @dusteffect8080 visível
-- [x] Coerente com o estilo de botões de contorno fino do resto do site
+- [x] "Encomendar" button/CTA points to https://instagram.com/dusteffect8080 with target=_blank
+- [x] simple footer with the @dusteffect8080 handle visible
+- [x] coherent with the thin outline button style of the rest of the site
