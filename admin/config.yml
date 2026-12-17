@@ -1,20 +1,24 @@
-# Decap CMS config (ticket 16). The backoffice edits the single catalogue
-# file content/products.json, whose shape is {"products": [...]}: a Decap
-# file collection edits one file as one entry, so the whole catalogue is
-# one entry with a "products" list field. Saving commits to the repo and
-# CI redeploys.
+# Sveltia CMS config (ticket 16). The backoffice edits the single catalogue
+# file content/products.json, whose shape is {"products": [...]}: a Sveltia
+# file collection edits one file as one entry, so the whole catalogue is one
+# entry with a "products" list field. Saving commits to the repo and CI
+# redeploys.
 #
-# GitHub backend with the OAuth PKCE flow (client-side, no secret). The
-# OAuth App must be registered with:
+# GitHub backend, sign-in with a fine-grained personal access token (the
+# admin shows a "Sign In with Token" prompt; no secret, no OAuth round-trip).
+# Client-side OAuth PKCE is not possible on GitHub: its token endpoint
+# requires the client_secret, which a browser cannot hold. The registered
+# OAuth App stays available if the site ever switches to Sveltia's
+# Authenticator (that one needs a GitHub App, not an OAuth App):
 #   Homepage URL:           https://dusteffect.github.io/site-lasercut/
 #   Authorization callback: https://dusteffect.github.io/site-lasercut/admin/
-# Decap sends redirect_uri = the admin page URL, so the callback must match
-# it exactly (trailing slash included). Steps: README.md "Admin backoffice".
+# Token steps: README.md "Admin backoffice".
 backend:
   name: github
   repo: dustEffect/site-lasercut
   branch: main
-  # OAuth App client id (Decap reads it as backend.app_id).
+  # Reserved for a future Sveltia Authenticator switch (which would need a
+  # GitHub App); the token sign-in above does not use it.
   app_id: Ov23liRp9QxQJlDDFRRY
 
 site_url: https://dusteffect.github.io/site-lasercut/
@@ -28,17 +32,17 @@ public_folder: img
 collections:
   - name: products
     label: Produtos
-    # Collection-level format (the per-file schema has no format key):
-    # content/products.json is parsed with the json formatter.
+    # Collection-level format: content/products.json is parsed with the json
+    # formatter (a file entry could override it, but there is only one file).
     format: json
+    description: >
+      Todo o catalogo e uma entrada: a lista "products" abaixo. O id
+      de cada produto e um slug unico (minusculas, digitos e tracos);
+      ids duplicados falham no self-check do build.
     files:
       - file: content/products.json
         name: products
         label: Catalogo de produtos
-        description: >
-          Todo o catalogo e uma entrada: a lista "products" abaixo. O id
-          de cada produto e um slug unico (minusculas, digitos e tracos);
-          ids duplicados falham no self-check do build.
         fields:
           - label: Produtos
             name: products

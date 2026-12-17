@@ -31,31 +31,39 @@ steps and callback URL in its own notes or README section.
 
 ## Notes (implementation)
 
-- Admin sources live in `admin/` (`index.html` with the dark theme CSS
-  overrides, `config.yml`); `scripts/build.sh` now copies `admin/` into
-  `dist/` so it ships with the site.
-- Backend: GitHub OAuth PKCE flow — the token exchange sends `client_id`,
-  `code`, `redirect_uri` and `code_verifier` only; **no client secret** is
-  needed (or supported) for this flow. The client id is set in
-  `admin/config.yml` as `backend.app_id` (Decap's key name for it):
-  `Ov23liRp9QxQJlDDFRRY`.
-- OAuth App registration (full steps in README.md, "Admin backoffice"):
-  Settings → Developer settings → OAuth Apps → New OAuth App; Homepage URL
-  `https://dusteffect.github.io/site-lasercut/`; Authorization callback URL
-  `https://dusteffect.github.io/site-lasercut/admin/` — Decap hardcodes
-  `redirect_uri` to the admin page's own URL, so the callback must match it
-  exactly, trailing slash included.
+- **Decap CMS → Sveltia CMS switch (post-review fix).** The live login
+  test failed on the deployed site: Decap's github backend always routes
+  the OAuth round-trip through `api.netlify.com/auth`, which 404s for this
+  site (not a Netlify site). Sveltia CMS (maintained successor,
+  config-compatible) was swapped in: loader
+  `https://cdn.jsdelivr.net/npm/@sveltia/cms@5/dist/sveltia-cms.js`.
+- Auth is now **fine-grained PAT sign-in** (README has the steps). Client-
+  side OAuth PKCE is impossible on GitHub — its token endpoint requires the
+  `client_secret`, which a browser cannot hold — and Sveltia's config
+  parser blocks `auth_type: pkce` for the github backend anyway. The
+  registered OAuth App stays on file; its client id remains in
+  `admin/config.yml` as `backend.app_id`, reserved for a future switch to
+  Sveltia's Authenticator (which would need a GitHub App, not an OAuth
+  App). Access control: only token holders can sign in; saving needs the
+  repo write access the token carries.
+- Dark theme: Sveltia themes everything through `--sui-*` design tokens
+  under `[data-theme=dark|light]`; `admin/index.html` redefines the base
+  tokens (surfaces, borders, amber accent ladder, Cormorant headings) with
+  `!important`, so the admin stays dark whatever theme preference resolves
+  to.
+- Admin sources live in `admin/` (`index.html` + `config.yml`);
+  `scripts/build.sh` copies `admin/` into `dist/` so it ships with the
+  site.
 - The `category` select mirrors `CATEGORIES` in `js/main.js` (five fixed
   values); changing one side means changing the other.
 - Catalogue file shape: `content/products.json` is `{"products": [...]}`.
-  Decap file collections edit one file as one entry and have no array
-  format, so the whole catalogue is one entry with a `products` list
-  field; `loadCatalogue()` in `js/main.js` and the build's duplicate-id
-  check read the `products` key.
-- Local testing without the OAuth round-trip: add `local_backend: true`
-  under `backend:`; `npx decap-server` runs the local proxy (default port
-  8081) while any static server serves the site — open the static server's
-  `/admin/`.
+  File collections edit one file as one entry and have no array format, so
+  the whole catalogue is one entry with a `products` list field;
+  `loadCatalogue()` in `js/main.js` and the build's duplicate-id check read
+  the `products` key.
+- Local testing: serve the site with any static server and open its
+  `/admin/` — the github backend talks to the API directly, so token
+  sign-in works from localhost too (no proxy flag needed).
 - Criteria 1 and 3 are verified statically (the collection writes
   `content/products.json`, which the gallery already fetches); the live
-  login + commit round-trip waits for the human OAuth step above.
+  token sign-in + commit round-trip waits for the human step above.

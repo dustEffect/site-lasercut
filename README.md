@@ -10,34 +10,36 @@ Published on GitHub Pages. Every push to `main` runs `.github/workflows/ci.yml`:
 
 ## Admin backoffice
 
-Product changes go through Decap CMS at
+Product changes go through Sveltia CMS (the maintained successor to Decap
+CMS, config-compatible) at
 [`/admin`](https://dusteffect.github.io/site-lasercut/admin/)
 (sources in `admin/`): create, edit and delete products over
 `content/products.json`; saving commits to the repo and CI redeploys.
-The GitHub backend uses the OAuth PKCE flow, so no client secret is
-needed — the client id lives in `admin/config.yml` as `backend.app_id`.
+The GitHub backend signs in with a fine-grained personal access token —
+client-side OAuth PKCE is not possible on GitHub, because its token
+endpoint requires the client secret.
 
-### One-off GitHub OAuth App registration
+### One-off sign-in: GitHub fine-grained token
 
-1. GitHub → **Settings** → **Developer settings** → **OAuth Apps** →
-   **New OAuth App**.
-2. Fill in:
-   - **Application name:** e.g. `site-lasercut admin`.
-   - **Homepage URL:** `https://dusteffect.github.io/site-lasercut/`.
-   - **Authorization callback URL:**
-     `https://dusteffect.github.io/site-lasercut/admin/` — Decap sends
-     `redirect_uri` as the admin page's own URL, so it must match exactly
-     (trailing slash included).
-3. Copy the **Client ID** into `admin/config.yml` → `backend.app_id`
-   (no client secret required for the PKCE flow).
-4. Any GitHub account can start the login, but saving is restricted to
-   repo collaborators: the commit API rejects users without write access
-   to the repo.
+1. GitHub → **Settings** → **Developer settings** → **Fine-grained tokens**
+   → **Generate new token**.
+2. **Resource owner:** `dustEffect`. **Repository access:** *Only select
+   repositories* → `dustEffect/site-lasercut`.
+3. **Permissions** → **Contents:** *Read and write*.
+4. Generate, copy the token and paste it into Sveltia's **“Sign In with
+   Token”** prompt at `/admin`. Only token holders can sign in; the token
+   above carries the write access saving needs.
 
-To try the admin locally: run `npx decap-server` in the repo root (the
-proxy listens on port 8081), add `local_backend: true` under `backend:`
-in `admin/config.yml`, serve the site with any static server, then open
-that server's `/admin/`.
+The registered OAuth App (Homepage
+`https://dusteffect.github.io/site-lasercut/`, callback
+`https://dusteffect.github.io/site-lasercut/admin/`) stays on file for a
+future switch to Sveltia's Authenticator — which would need a GitHub App,
+not an OAuth App. Its client id is already in `admin/config.yml` as
+`backend.app_id`, reserved for that switch.
+
+To try the admin locally: serve the site with any static server and open
+its `/admin/` — the GitHub backend talks to the API directly, so sign-in
+works the same (the token is kept in the browser).
 
 ## Contributing
 

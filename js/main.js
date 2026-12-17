@@ -24,8 +24,8 @@ function loadCatalogue() {
       return res.json();
     })
     .then(function (items) {
-      // Ticket 16: the file wraps the catalogue in an object (Decap's file
-      // collection edits one file as one entry), so read the products key.
+      // Ticket 16: the file wraps the catalogue in an object (file
+      // collections edit one file as one entry), so read the products key.
       GALLERY_ITEMS = items.products;
       renderFilters(activeLang);
       renderGallery(GALLERY_ITEMS, activeLang);
