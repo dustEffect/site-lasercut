@@ -162,18 +162,48 @@ function renderGallery(items, lang) {
     });
 }
 
+// Timer do carrossel automático do modal (ticket 12); null quando parado.
+var modalTimer = null;
+
+function stopModalCarousel() {
+  if (modalTimer) {
+    clearInterval(modalTimer);
+    modalTimer = null;
+  }
+}
+
 // Modal de produto (ticket 11): <dialog> nativo partilhado, preenchido aqui —
 // foto(s) com thumbs, opções de customização e CTA de Instagram com mensagem
 // pré-preenchida que inclui o nome do produto no idioma ativo.
+// Com mais de uma foto o modal comporta-se como carrossel (ticket 12):
+// avança a cada 5s em ciclo; um clique num thumb/pontinho pára o autoplay
+// dessa abertura; fechar o modal limpa o timer.
 function openProductModal(item, lang) {
+  stopModalCarousel();
   var dialog = document.getElementById('product-modal');
   var photo = document.getElementById('modal-photo');
-  photo.src = item.photos[0];
   photo.alt = item.title[lang];
   var thumbs = document.getElementById('modal-thumbs');
   thumbs.innerHTML = '';
+  var dots = document.getElementById('modal-dots');
+  dots.innerHTML = '';
+  var modalIdx = 0;
+  var thumbBtns = [];
+  var dotBtns = [];
+  function showPhoto(i, animate) {
+    modalIdx = i;
+    photo.src = item.photos[i];
+    if (animate) {
+      // religar a animação de slide: remover, forçar reflow, readicionar
+      photo.classList.remove('modal-slide');
+      void photo.offsetWidth;
+      photo.classList.add('modal-slide');
+    }
+    thumbBtns.forEach(function (b, j) { b.classList.toggle('thumb-active', j === i); });
+    dotBtns.forEach(function (d, j) { d.classList.toggle('dot-active', j === i); });
+  }
   if (item.photos.length > 1) {
-    item.photos.forEach(function (src) {
+    item.photos.forEach(function (src, i) {
       var thumb = document.createElement('button');
       thumb.type = 'button';
       thumb.className = 'modal-thumb';
@@ -182,9 +212,31 @@ function openProductModal(item, lang) {
       timg.alt = '';
       timg.loading = 'lazy';
       thumb.appendChild(timg);
-      thumb.addEventListener('click', function () { photo.src = src; });
+      thumb.addEventListener('click', function () {
+        stopModalCarousel(); /* o utilizador tomou o controlo: autoplay pára */
+        showPhoto(i, true);
+      });
       thumbs.appendChild(thumb);
+      thumbBtns.push(thumb);
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'modal-dot';
+      dot.setAttribute('aria-label', (i + 1) + ' / ' + item.photos.length);
+      dot.addEventListener('click', function () {
+        stopModalCarousel();
+        showPhoto(i, true);
+      });
+      dots.appendChild(dot);
+      dotBtns.push(dot);
     });
+    showPhoto(0, false);
+    if (!prefersReducedMotion.matches) {
+      modalTimer = setInterval(function () {
+        showPhoto((modalIdx + 1) % item.photos.length, true);
+      }, 5000);
+    }
+  } else {
+    photo.src = item.photos[0];
   }
   document.getElementById('modal-close').setAttribute('aria-label', I18N[lang]['galeria.close']);
   document.getElementById('modal-title').textContent = item.title[lang];
@@ -216,6 +268,8 @@ function openProductModal(item, lang) {
 document.getElementById('modal-close').addEventListener('click', function () {
   document.getElementById('product-modal').close();
 });
+// Fechar o modal (qualquer via) limpa o timer do carrossel (ticket 12).
+document.getElementById('product-modal').addEventListener('close', stopModalCarousel);
 // Clique no backdrop fecha o modal: o contentor cobre todo o conteúdo, por
 // isso um target igual ao dialog só acontece fora do painel.
 document.getElementById('product-modal').addEventListener('click', function (event) {

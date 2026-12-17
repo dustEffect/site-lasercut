@@ -545,3 +545,62 @@ footer {
   margin-top: 1.5rem;
   text-align: center;
 }
+
+/* Carrossel do modal (ticket 12): pontinhos de posição sobre a foto e
+   slide subtil na troca; thumbs/pontinhos só existem com >1 foto. */
+.modal-photo-wrap {
+  position: relative;
+}
+
+.modal-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.75rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.modal-dots:empty {
+  display: none;
+}
+
+.modal-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  border: 1px solid var(--fg);
+  background: rgba(10, 10, 10, 0.35);
+  padding: 0;
+  cursor: pointer;
+}
+
+.modal-dot.dot-active {
+  background: var(--fg);
+}
+
+.modal-thumb.thumb-active {
+  border-color: var(--accent-bright);
+}
+
+@keyframes modal-slide-in {
+  from {
+    transform: translateX(32px);
+    opacity: 0.35;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+#modal-photo.modal-slide {
+  animation: modal-slide-in 0.45s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #modal-photo.modal-slide {
+    animation: none;
+  }
+}

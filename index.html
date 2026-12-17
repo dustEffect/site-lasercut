@@ -111,7 +111,10 @@
        ao clicar (ou Enter/Espaço) num cartão da galeria. -->
   <dialog id="product-modal" aria-labelledby="modal-title">
     <button type="button" id="modal-close" aria-label="Fechar">×</button>
-    <img id="modal-photo" alt="" />
+    <div class="modal-photo-wrap">
+      <img id="modal-photo" alt="" />
+      <div id="modal-dots" class="modal-dots"></div>
+    </div>
     <div id="modal-thumbs"></div>
     <div class="modal-body">
       <h3 id="modal-title"></h3>
