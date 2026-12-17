@@ -550,6 +550,7 @@ footer {
    slide subtil na troca; thumbs/pontinhos só existem com >1 foto. */
 .modal-photo-wrap {
   position: relative;
+  overflow: hidden; /* a camada que desliza entra de fora do frame */
 }
 
 .modal-dots {
@@ -584,23 +585,25 @@ footer {
   border-color: var(--accent-bright);
 }
 
-@keyframes modal-slide-in {
-  from {
-    transform: translateX(32px);
-    opacity: 0.35;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
+/* Camada B do slide (ticket 12): fica parada à direita do frame e desliza
+   por cima da foto atual; no fim da transição o JS assume-a como principal. */
+#modal-photo-b {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translateX(100%);
+  pointer-events: none;
 }
 
-#modal-photo.modal-slide {
-  animation: modal-slide-in 0.45s ease;
+#modal-photo-b.slide-in {
+  transition: transform 0.45s ease;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #modal-photo.modal-slide {
-    animation: none;
+  #modal-photo-b.slide-in {
+    transition: none;
   }
 }

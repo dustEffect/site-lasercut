@@ -163,9 +163,12 @@ function renderGallery(items, lang) {
 }
 
 // Timer do carrossel automático do modal (ticket 12); null quando parado.
+// Token global: invalida trocas pendentes de aberturas/fechos anteriores.
 var modalTimer = null;
+var modalSlideToken = 0;
 
 function stopModalCarousel() {
+  modalSlideToken++;
   if (modalTimer) {
     clearInterval(modalTimer);
     modalTimer = null;
@@ -182,7 +185,9 @@ function openProductModal(item, lang) {
   stopModalCarousel();
   var dialog = document.getElementById('product-modal');
   var photo = document.getElementById('modal-photo');
+  var photoB = document.getElementById('modal-photo-b');
   photo.alt = item.title[lang];
+  photoB.classList.remove('slide-in');
   var thumbs = document.getElementById('modal-thumbs');
   thumbs.innerHTML = '';
   var dots = document.getElementById('modal-dots');
@@ -192,12 +197,23 @@ function openProductModal(item, lang) {
   var dotBtns = [];
   function showPhoto(i, animate) {
     modalIdx = i;
-    photo.src = item.photos[i];
-    if (animate) {
-      // religar a animação de slide: remover, forçar reflow, readicionar
-      photo.classList.remove('modal-slide');
-      void photo.offsetWidth;
-      photo.classList.add('modal-slide');
+    if (animate && !prefersReducedMotion.matches) {
+      // Slide de duas camadas (ticket 12): a nova foto desliza por cima da
+      // atual a partir da direita; só no fim da transição assume o img
+      // principal. O token invalida trocas pendentes de interações rápidas
+      // ou de aberturas/fechos anteriores.
+      var my = ++modalSlideToken;
+      photoB.src = item.photos[i];
+      photoB.classList.remove('slide-in');
+      void photoB.offsetWidth;
+      photoB.classList.add('slide-in');
+      setTimeout(function () {
+        if (my !== modalSlideToken) return;
+        photo.src = photoB.src;
+        photoB.classList.remove('slide-in');
+      }, 470);
+    } else {
+      photo.src = item.photos[i];
     }
     thumbBtns.forEach(function (b, j) { b.classList.toggle('thumb-active', j === i); });
     dotBtns.forEach(function (d, j) { d.classList.toggle('dot-active', j === i); });
