@@ -15,6 +15,12 @@ CMS, config-compatible) at
 [`/admin`](https://dusteffect.github.io/site-lasercut/admin/)
 (sources in `admin/`): create, edit and delete products over
 `content/products.json`; saving commits to the repo and CI redeploys.
+The catalogue is ONE entry — a `products` list inside that single file —
+so adding a product means adding an item to the list (the list widget's
+add button), not creating a new entry. Photos are plain files in `img/`
+referenced by relative path: upload the file to the repo first (the admin
+has no upload browser yet), then type its path into the product's `photos`
+list. The gallery's pencil icons deep-link to that same single entry.
 The GitHub backend signs in with a fine-grained personal access token —
 client-side OAuth PKCE is not possible on GitHub, because its token
 endpoint requires the client secret.

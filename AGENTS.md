@@ -23,6 +23,10 @@ this state machine — update it as you work:
 
 New ticket: continue the numbering in dependency order and copy the structure
 of an existing file.
+Orchestration mode: `/skill:orchestrate` (no args = whole queue; a ticket
+number = that ticket; free text = grill open decisions, draft tickets, then
+orchestrate) drives the queue with parallel workers + a reviewer loop —
+process in `.agents/skills/orchestrate/SKILL.md`.
 
 ## Maintenance matrix
 
