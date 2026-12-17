@@ -35,8 +35,9 @@ needed — the client id lives in `admin/config.yml` as `backend.app_id`.
    to the repo.
 
 To try the admin locally: run `npx decap-server` in the repo root (the
-config has `local_backend: true`; the proxy listens on port 8081) and
-serve the site with any static server, then open that server's `/admin/`.
+proxy listens on port 8081), add `local_backend: true` under `backend:`
+in `admin/config.yml`, serve the site with any static server, then open
+that server's `/admin/`.
 
 ## Contributing
 

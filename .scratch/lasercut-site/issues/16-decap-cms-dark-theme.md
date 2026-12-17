@@ -52,9 +52,10 @@ steps and callback URL in its own notes or README section.
   format, so the whole catalogue is one entry with a `products` list
   field; `loadCatalogue()` in `js/main.js` and the build's duplicate-id
   check read the `products` key.
-- Local testing without the OAuth round-trip: `local_backend: true` is
-  set; `npx decap-server` runs the local proxy (default port 8081) while
-  any static server serves the site — open the static server's `/admin/`.
+- Local testing without the OAuth round-trip: add `local_backend: true`
+  under `backend:`; `npx decap-server` runs the local proxy (default port
+  8081) while any static server serves the site — open the static server's
+  `/admin/`.
 - Criteria 1 and 3 are verified statically (the collection writes
   `content/products.json`, which the gallery already fetches); the live
   login + commit round-trip waits for the human OAuth step above.

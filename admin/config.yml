@@ -16,9 +16,6 @@ backend:
   branch: main
   # OAuth App client id (Decap reads it as backend.app_id).
   app_id: Ov23liRp9QxQJlDDFRRY
-  # Local testing: `npx decap-server` runs the local proxy (default port
-  # 8081); serve the site with any static server and open its /admin/.
-  local_backend: true
 
 site_url: https://dusteffect.github.io/site-lasercut/
 display_url: https://dusteffect.github.io/site-lasercut/
