@@ -28,13 +28,13 @@ of an existing file.
 
 | Change | Also update |
 | --- | --- |
-| New gallery item | Only `content/products.json` (append an entry with a unique slug `id`; image in `img/`, title/description/options `{pt,en}` in the same entry) |
+| New gallery item | Through `/admin` (Decap CMS, ticket 16) or directly in `content/products.json`: append an entry to the `products` array with a unique slug `id`; image in `img/`, title/description/options `{pt,en}` in the same entry |
 | New static text | `data-i18n` key in `index.html` **and** the same key in `pt` and `en` in `js/i18n.js` — parity verifiable by grepping both sides |
-| New image | `img/` resized with `sips --resampleHeightWidthMax 800` (long edge ≤800px, ≤250KB); hero-only exception: ≤1920px / ≤700KB — plus reference in `GALLERY_ITEMS` or the hero CSS. Enforced in CI by `scripts/check_images.py` on every push (hero exemption read from the hero CSS reference) |
+| New image | `img/` resized with `sips --resampleHeightWidthMax 800` (long edge ≤800px, ≤250KB); hero-only exception: ≤1920px / ≤700KB — plus reference in `photos` of the entry in `content/products.json` (gallery) or the hero CSS (hero). Enforced in CI by `scripts/check_images.py` on every push (hero exemption read from the hero CSS reference) |
 | New JS file | Add it to the concat order in `scripts/build.sh` **and** a `<script src>` in `index.html` — the build swaps the four tags for one `js/app.js`. `dist/` is a CI artifact: never edit it by hand |
 | Worked ticket | `**Status:**` of the file in `.scratch/lasercut-site/issues/` + acceptance criteria `[x]` |
 
-Quick check before committing: `node --check js/*.js`, open `index.html` in the browser with no console errors, and run `bash scripts/build.sh` to verify the bundle self-check passes.
+Quick check before committing: `node --check js/*.js`, open `index.html` in the browser with no console errors (the catalogue needs a local static server — e.g. `python3 -m http.server` — because the `fetch` of `content/products.json` fails under `file://`), and run `bash scripts/build.sh` to verify the bundle self-check passes.
 
 ## Done means
 

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Conteudo - site-lasercut</title>
+  <style>
+    /* Dark theme (ticket 16): Decap v3 styles its UI with hashed emotion
+       classes (css-*) carrying hard-coded light-theme colors, so the
+       overrides below flip those surfaces/borders/text broadly and then
+       shape the main elements with the site palette from css/style.css. */
+    @font-face {
+      font-family: "Cormorant Garamond";
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      /* Same self-hosted file the site uses (../fonts from admin/). */
+      src: url("../fonts/cormorant-garamond-500-latin.woff2") format("woff2");
+    }
+
+    :root {
+      --bg: #0a0a0a;
+      --panel: #141414;
+      --fg: #f2f2f2;
+      --fg-muted: #9a9a9a;
+      --line: #2c2c2c;
+      --accent: #c4905c;
+      --accent-bright: #e9c29a;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      background: var(--bg) !important;
+      color: var(--fg);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    /* Emotion-styled surfaces: flip the light backgrounds and borders. */
+    [class*="css-"] {
+      background-color: var(--panel) !important;
+      color: var(--fg) !important;
+      border-color: var(--line) !important;
+    }
+
+    /* App shell: content area reads one shade darker than panels/cards. */
+    header,
+    main {
+      background-color: var(--bg) !important;
+    }
+
+    /* Typography: display serif + wide tracking on headings, like the site. */
+    h1,
+    h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      font-weight: 500;
+    }
+
+    a {
+      color: var(--accent-bright);
+    }
+    a:hover {
+      color: var(--accent);
+    }
+
+    /* Thin outline buttons, the site's signature (see .btn in style.css). */
+    button {
+      background: transparent !important;
+      color: var(--fg) !important;
+      border: 1px solid var(--line) !important;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    button:hover {
+      border-color: var(--accent) !important;
+      color: var(--accent-bright) !important;
+    }
+
+    /* Form controls. */
+    input,
+    textarea,
+    select {
+      background-color: var(--bg) !important;
+      color: var(--fg) !important;
+      border: 1px solid var(--line) !important;
+    }
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: 1px solid var(--accent);
+      border-color: var(--accent) !important;
+    }
+    ::placeholder {
+      color: var(--fg-muted);
+    }
+
+    /* Raw editor (CodeMirror) and previews. */
+    .CodeMirror {
+      background: var(--bg) !important;
+      color: var(--fg) !important;
+      border: 1px solid var(--line);
+    }
+    .CodeMirror-gutters {
+      background: var(--panel) !important;
+      border-right: 1px solid var(--line);
+    }
+    .cms-editor-raw,
+    .nc-widgetPreview {
+      color: var(--fg);
+    }
+
+    /* Notification toasts ship with their own light palette. */
+    .Toastify__toast {
+      background: var(--panel) !important;
+      color: var(--fg) !important;
+    }
+  </style>
+</head>
+<body>
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+</body>
+</html>
