@@ -1,4 +1,14 @@
 /* Premium dark theme — reference: fountainheadny.com */
+/* Self-hosted Cormorant Garamond 500 (latin subset, ~23KB): removes the
+   render-blocking Google Fonts stylesheet. The hero title is inline SVG
+   paths and never needs this font; only the h2 section titles use it. */
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/cormorant-garamond-500-latin.woff2") format("woff2");
+}
 
 :root {
   --bg: #0a0a0a;

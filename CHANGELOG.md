@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Hero dust (ticket 09): particles go from solid squares to soft circular points (`CanvasTexture` with radial gradient, generated at runtime).
 
 ### Added
+- Self-hosted Cormorant Garamond 500 (`fonts/cormorant-garamond-500-latin.woff2`, latin subset, ~23KB) with local `@font-face`: the render-blocking Google Fonts stylesheet and its two preconnects are gone; only h2 titles use the font (the hero title is inline SVG paths).
 - Backstage photo per step in "COMO É FEITO" (GitHub issue #1): measuring, laser cutting, sanding and assembled pieces (`img/bastidor-*.jpg`, ≤800px), bilingual `alt` via new `comoFeito.sNalt` i18n keys and a `data-i18n-alt` hook in `applyLanguage`.
 
 - Graphic layer 4 — laser engraving the hero title (ticket 10): `<h1>` becomes an inline SVG with the real outline of "SLOW CUT ATELIER" in Cormorant Garamond Medium (paths generated offline, `js/laser.js`); the outline draws stroke by stroke with an amber glow tip following the stroke (`getPointAtLength`) and the fill ramps in from 45% of the animation (5.6s, linear speed); fires once when the hero is seen, off with `prefers-reduced-motion`, and without JS the title appears already drawn. Adds the `--accent` token (#c4905c) and Cormorant Garamond (Google Fonts) on h1/h2.
