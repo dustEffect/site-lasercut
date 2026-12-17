@@ -51,10 +51,12 @@ Each worker's task names only its ticket `.md` path, then instructs:
   `/Users/ricardo.pinho/.pi/agent/skills/code-review/SKILL.md` and follow it
   (workers have no Skill tool).
 - Set the ticket's `**Status:**` to `in-progress` at the start.
-- Edit-tool discipline (two workers failed here): replacements go inside
-  `{replace:{old_text,new_text}}`, never top-level; anchors go stale the
-  moment a file changes — re-read immediately before editing, or write the
-  complete file in one call when composing whole content.
+- Edit-tool discipline (workers keep failing here): replacements go inside
+  `{replace:{old_text,new_text}}`, never top-level; line anchors must be the
+  full `LINE:HASH` string exactly as read prints it (e.g. `18:f44`) — a bare
+  hash is invalid; anchors go stale the moment a file changes — re-read
+  immediately before editing, or write the complete file in one call when
+  composing whole content.
 
 The project's own quick checks and conventions apply — AGENTS.md reaches
 every worker through inherited project context.
