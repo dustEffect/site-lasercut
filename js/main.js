@@ -14,7 +14,7 @@ var GALLERY_ITEMS = [
   {
     category: 'porta-chaves',
     customizable: true,
-    photos: ['img/chaveiro-pomba.jpg', 'img/chaveiro-pomba-epoxy.jpg', 'img/chaveiro-pomba-sem-epoxy.jpg'],
+    photos: ['img/chaveiro-pomba.jpg', 'img/chaveiro-pomba-epoxy.jpg', 'img/chaveiro-pomba-sem-epoxy.jpg', 'img/chaveiro-porto-skyline.jpg'],
     title: { pt: 'Porta-chaves Icónico Personalizado', en: 'Personalized Iconic Keychain' },
     description: { pt: 'Ícone ou figura à escolha, cortado a laser em madeira com acabamento lixado à mão.', en: 'Icon or figure of your choice, laser-cut wood with a hand-sanded finish.' },
     options: [
@@ -26,12 +26,14 @@ var GALLERY_ITEMS = [
   {
     category: 'mapas',
     customizable: true,
-    photos: ['img/mapa-porto.jpg'],
+    photos: ['img/mapa-porto.jpg', 'img/mapa-porto-epoxy.jpg', 'img/mapa-porto-sem-epoxy.jpg'],
     title: { pt: 'Mapa do Porto em Luz', en: 'Porto Map in Light' },
     description: { pt: 'Mapa cortada a laser com retroiluminação.', en: 'Laser-cut map with backlighting.' },
     options: [
       { pt: 'Qualquer cidade do mundo — não só o Porto', en: 'Any city in the world — not just Porto' },
-      { pt: 'Nome, data ou frase gravados à escolha', en: 'Name, date or phrase engraved to your choice' }
+      { pt: 'Nome, data ou frase gravados à escolha', en: 'Name, date or phrase engraved to your choice' },
+      { pt: 'Vários tamanhos à escolha', en: 'Several sizes to choose from' },
+      { pt: 'Com ou sem retroiluminação', en: 'With or without backlighting' }
     ]
   },
   {
