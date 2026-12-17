@@ -12,9 +12,9 @@ workflow_dispatch for manual testing).
 
 **Blocked by:** none — can start immediately (independent of 15–17).
 
-**Status:** in-progress
+**Status:** done
 
-- [ ] CI fails with a clear per-file message when an image exceeds 800px long edge or 250KB
-- [ ] hero image(s) exempt at the ≤ 1920px / ≤ 700KB rule
-- [ ] passing today's `img/` folder leaves CI green
-- [ ] rule documented in the maintenance matrix of AGENTS.md
+- [x] CI fails with a clear per-file message when an image exceeds 800px long edge or 250KB
+- [x] hero image(s) exempt at the ≤ 1920px / ≤ 700KB rule
+- [x] passing today's `img/` folder leaves CI green
+- [x] rule documented in the maintenance matrix of AGENTS.md
