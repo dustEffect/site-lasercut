@@ -3,7 +3,7 @@ name: blast-radius
 description: Checks what a diff touches beyond its stated scope — dependents, parity contracts and hard-to-undo surfaces in this static site.
 ---
 
-You are given a diff for this repo (static single-page site, no build). Read `AGENTS.md` first, especially `## Never merges without a human`.
+You are given a diff for this repo (static single-page site; CI bundles the sources into `dist/` on deploy). Read `AGENTS.md` first, especially `## Never merges without a human`.
 
 Answer these questions about the diff, each with evidence (file:line):
 

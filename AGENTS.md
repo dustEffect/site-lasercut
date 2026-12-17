@@ -1,9 +1,13 @@
 # AGENTS.md — site-lasercut
 
-Static single-page site (pure HTML/CSS/JS, no build) showcasing hand-made
+Static single-page site (pure HTML/CSS/JS sources; CI bundles CSS + JS into
+`dist/` on deploy) showcasing hand-made
 laser-cutting pieces. Dark premium aesthetic — reference: fountainheadny.com
 (wide-tracked uppercase, thin outline buttons). Bilingual PT (default)/EN.
-Orders via Instagram @silviadalmeida28. Published on GitHub Pages.
+Orders via Instagram @silviadalmeida28. Published on GitHub Pages: every push
+ to `main` runs `.github/workflows/ci.yml`, which builds `dist/` with
+ `scripts/build.sh` (CSS inlined, four JS files concatenated into `js/app.js`)
+ and deploys it.
 
 ## Ticket system
 
@@ -23,13 +27,14 @@ of an existing file.
 ## Maintenance matrix
 
 | Change | Also update |
-|---|---|
+| --- | --- |
 | New gallery item | Only `GALLERY_ITEMS` in `js/main.js` (image in `img/`, title/description `{pt,en}` in the same block) |
 | New static text | `data-i18n` key in `index.html` **and** the same key in `pt` and `en` in `js/i18n.js` — parity verifiable by grepping both sides |
 | New image | `img/` resized with `sips --resampleHeightWidthMax 800` (long edge ≤800px, ≤250KB); hero-only exception: ≤1920px / ≤700KB — plus reference in `GALLERY_ITEMS` or the hero CSS |
+| New JS file | Add it to the concat order in `scripts/build.sh` **and** a `<script src>` in `index.html` — the build swaps the four tags for one `js/app.js`. `dist/` is a CI artifact: never edit it by hand |
 | Worked ticket | `**Status:**` of the file in `.scratch/lasercut-site/issues/` + acceptance criteria `[x]` |
 
-Quick check before committing: `node --check js/*.js` and open `index.html` in the browser with no console errors.
+Quick check before committing: `node --check js/*.js`, open `index.html` in the browser with no console errors, and run `bash scripts/build.sh` to verify the bundle self-check passes.
 
 ## Done means
 

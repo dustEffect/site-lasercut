@@ -4,7 +4,9 @@
 
 Static single-page site showcasing hand-made laser-cutting pieces. Orders via
 Instagram [@silviadalmeida28](https://instagram.com/silviadalmeida28).
-Published on GitHub Pages.
+Published on GitHub Pages. Every push to `main` runs `.github/workflows/ci.yml`:
+`scripts/build.sh` inlines the CSS and concatenates the four JS files into
+`dist/js/app.js`, and the workflow deploys `dist/`.
 
 ## Contributing
 

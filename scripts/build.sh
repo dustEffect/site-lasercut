@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Build the deployable site into dist/: inline the CSS, concat the four
+# classic scripts into one bundle, copy static assets. Sources stay
+# untouched; dist/ is a CI artifact (also runnable locally to preview).
+#
+# JS order matches the <script> tags in index.html: i18n -> main -> dust ->
+# laser. The files are classic scripts with no import/export between them,
+# so plain concat is a valid bundle. three.js stays out: dust.js fetches it
+# from the CDN lazily when the hero is seen.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+rm -rf dist
+mkdir -p dist/js dist/img dist/fonts
+
+cat js/i18n.js js/main.js js/dust.js js/laser.js > dist/js/app.js
+
+python3 - <<'EOF'
+css = open('css/style.css').read().replace('../', '')  # css/ -> root paths
+html = open('index.html').read()
+html = html.replace('<link rel="stylesheet" href="css/style.css">',
+                    '<style>\n' + css + '</style>')
+lines = html.splitlines(keepends=True)
+out, first_script = [], True
+for line in lines:
+    s = line.strip()
+    if s.startswith('<script src="js/') and s != '<script src="js/app.js"></script>':
+        if first_script:
+            out.append('  <script src="js/app.js"></script>\n')
+            first_script = False
+        continue  # drop the other three tags; comments around them stay
+    out.append(line)
+open('dist/index.html', 'w').writelines(out)
+EOF
+
+cp img/*.jpg dist/img/
+cp fonts/*.woff2 dist/fonts/
+
+# Self-check: bundle parses, no stale references left in the built HTML.
+node --check dist/js/app.js
+if grep -q 'script src="js/\(i18n\|main\|dust\|laser\)\.js"\|link rel="stylesheet"\|\.\./' dist/index.html; then
+  echo "build.sh: stale reference in dist/index.html" >&2
+  exit 1
+fi
+grep -q '<style>' dist/index.html && grep -q 'js/app.js' dist/index.html
+echo "build.sh: dist/ OK ($(du -sh dist | cut -f1))"
