@@ -22,3 +22,20 @@ trigger).
 - [ ] affordances are subtle (low contrast, hover-revealed) and do not break the card's existing click-to-modal behaviour or keyboard access
 - [ ] clicking while logged out reaches the Decap login wall, no broken state
 - [ ] page opens in the browser without console errors; `node --check js/*.js` clean
+
+## Notes (orchestrator — verified facts, override the Decap assumptions above)
+
+- The CMS is **Sveltia** (ticket 16 rework). Deep-link format verified
+  live on the deployed site: `admin/#/collections/products/entries/products`
+  opens the entry editor directly (collection name `products`, entry name
+  `products`).
+- The catalogue is a **single entry** (file collection over
+  `content/products.json`): every card's pencil and the "+ New piece"
+  control point at that SAME entry URL. Per-product deep links do not
+  exist; do not invent `entries/<id>` URLs.
+- File collections cannot create entries via the UI (the "Create Entry"
+  menu offers only Assets). Creation happens through the list widget's
+  add-item button inside the catalogue entry — document this in the
+  affordance's title/aria-label hint if useful.
+- Logged-out visitors land on the Sveltia login screen at `admin/` —
+  plain `<a href>` links are enough; no special handling needed.
