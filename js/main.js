@@ -266,6 +266,18 @@ function openProductModal(item, lang) {
         showPhoto((modalIdx + 1) % item.photos.length, true);
       }, 5000);
     }
+    // Arrow keys step through the photos; the first press stops the
+    // autoplay, same contract as clicking a thumb (ticket 12).
+    function onArrowNav(event) {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      stopModalCarousel();
+      var step = event.key === 'ArrowRight' ? 1 : item.photos.length - 1;
+      showPhoto((modalIdx + step) % item.photos.length, true);
+    }
+    dialog.addEventListener('keydown', onArrowNav);
+    dialog.addEventListener('close', function () {
+      dialog.removeEventListener('keydown', onArrowNav);
+    }, { once: true });
   } else {
     photo.src = item.photos[0];
   }
