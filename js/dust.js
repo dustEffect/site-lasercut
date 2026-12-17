@@ -16,7 +16,7 @@
 (function () {
   'use strict';
 
-  var THREE_MODULE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+  var THREE_MODULE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
   var MOBILE_MAX_WIDTH = 768;
   var PARTICLE_COUNT_DESKTOP = 4000;
   var PARTICLE_COUNT_MOBILE = 1000;
