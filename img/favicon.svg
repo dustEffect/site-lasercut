@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SLOW CUT ATELIER favicon: an "S" drawn as a laser cut path (amber),
+       with the bright tip where the cut ends. Palette mirrors the CSS
+       variables of style.css: bg, accent, accent-bright. -->
+  <rect width="64" height="64" rx="14" fill="#0a0a0a"/>
+  <path d="M 45 17 C 36 11, 20 12, 19 23 C 18 33, 44 32, 45 42 C 46 53, 28 55, 19 48"
+        fill="none" stroke="#c4905c" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="19" cy="48" r="9" fill="#e9c29a" opacity="0.3"/>
+  <circle cx="19" cy="48" r="5" fill="#e9c29a"/>
+</svg>
