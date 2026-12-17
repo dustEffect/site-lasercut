@@ -7,6 +7,7 @@ var CATEGORIES = [
   { id: 'porta-chaves', label: { pt: 'Porta-chaves', en: 'Keychains' } },
   { id: 'mapas', label: { pt: 'Mapas', en: 'City Maps' } },
   { id: 'natal', label: { pt: 'Natal', en: 'Christmas' } },
+  { id: 'placas', label: { pt: 'Placas', en: 'Plaques' } },
   { id: 'pecas-unicas', label: { pt: 'Peças únicas', en: 'Unique Pieces' } }
 ];
 
@@ -26,9 +27,9 @@ var GALLERY_ITEMS = [
   {
     category: 'mapas',
     customizable: true,
-    photos: ['img/mapa-porto.jpg', 'img/mapa-porto-epoxy.jpg', 'img/mapa-porto-sem-epoxy.jpg'],
+    photos: ['img/mapa-porto-epoxy.jpg', 'img/mapa-porto.jpg', 'img/mapa-porto-sem-epoxy.jpg', 'img/mapa-porto-verso.jpg'],
     title: { pt: 'Mapa do Porto em Luz', en: 'Porto Map in Light' },
-    description: { pt: 'Mapa cortada a laser com retroiluminação.', en: 'Laser-cut map with backlighting.' },
+    description: { pt: 'Mapa cortado a laser com retroiluminação. O verso pode levar texto gravado à escolha.', en: 'Laser-cut map with backlighting. The back can carry engraved text of your choice.' },
     options: [
       { pt: 'Qualquer cidade do mundo — não só o Porto', en: 'Any city in the world — not just Porto' },
       { pt: 'Nome, data ou frase gravados à escolha', en: 'Name, date or phrase engraved to your choice' },
@@ -39,7 +40,7 @@ var GALLERY_ITEMS = [
   {
     category: 'natal',
     customizable: true,
-    photos: ['img/bola-personalizada.jpg'],
+    photos: ['img/bola-personalizada.jpg', 'img/bola-personalizada-2.jpg'],
     title: { pt: 'Bola de Natal Personalizada', en: 'Personalized Christmas Bauble' },
     description: { pt: 'Bola gravada a laser com nome e data à escolha.', en: 'Bauble laser-engraved with a name and date of your choice.' },
     options: [
@@ -66,6 +67,18 @@ var GALLERY_ITEMS = [
     title: { pt: 'Presépio Natalino em Caixa', en: 'Christmas Nativity Box' },
     description: { pt: 'Presépio com camadas que abrem, cortado e gravado a laser em madeira.', en: 'Layered nativity that opens, laser-cut and engraved wood.' },
     options: []
+  },
+  {
+    category: 'placas',
+    customizable: true,
+    photos: ['img/placa-sinalizadora.jpg', 'img/placa-sinalizadora-2.jpg'],
+    title: { pt: 'Placa Sinalizadora Personalizada', en: 'Personalized Sign Plaque' },
+    description: { pt: 'Placa em madeira com o texto à escolha: as letras são feitas em epoxy colorido e toda a placa recebe uma fina camada de epoxy a envernizar.', en: 'Wooden plaque with your chosen text: the letters are made in colored epoxy and the whole plaque gets a thin epoxy layer to varnish and seal it.' },
+    options: [
+      { pt: 'Texto à escolha — nome, andar, divisão ou mensagem', en: 'Text of your choice — name, floor, room or message' },
+      { pt: 'Cor das letras em epoxy à escolha', en: 'Color of the epoxy letters to your choice' },
+      { pt: 'Tamanhos vários à escolha', en: 'Several sizes to choose from' }
+    ]
   },
   {
     category: 'pecas-unicas',
