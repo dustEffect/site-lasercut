@@ -1,15 +1,19 @@
 <!doctype html>
-<html lang="pt">
+<html lang="pt" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
   <title>Conteudo - site-lasercut</title>
   <style>
-    /* Dark theme (ticket 16): Decap v3 styles its UI with hashed emotion
-       classes (css-*) carrying hard-coded light-theme colors, so the
-       overrides below flip those surfaces/borders/text broadly and then
-       shape the main elements with the site palette from css/style.css. */
+    /* Dark theme (ticket 16): Sveltia CMS themes its whole UI through the
+       --sui-* design tokens (surfaces, borders, accent, fonts) under
+       [data-theme=dark|light] on :root. The overrides below redefine those
+       base tokens with the site palette from css/style.css, so the admin
+       stays dark-premium whatever theme Sveltia's own setting resolves to
+       (its JS rewrites data-theme from the stored preference at runtime).
+       !important is required: Sveltia's theme rules carry higher specificity
+       (:root[data-theme=...]) than a bare :root. */
     @font-face {
       font-family: "Cormorant Garamond";
       font-style: normal;
@@ -20,109 +24,54 @@
     }
 
     :root {
-      --bg: #0a0a0a;
-      --panel: #141414;
-      --fg: #f2f2f2;
-      --fg-muted: #9a9a9a;
-      --line: #2c2c2c;
-      --accent: #c4905c;
-      --accent-bright: #e9c29a;
+      color-scheme: dark !important;
+      /* Warm base hue: Sveltia tints derived states with it. */
+      --sui-base-hue: 30 !important;
+      /* Surfaces 1-5: page, panel, secondary, controls, hover/active. */
+      --sui-background-color-1-hsl: 0 0% 4% !important; /* #0a0a0a */
+      --sui-background-color-2-hsl: 0 0% 8% !important; /* #141414 */
+      --sui-background-color-3-hsl: 0 0% 11% !important;
+      --sui-background-color-4-hsl: 0 0% 15% !important;
+      --sui-background-color-5-hsl: 0 0% 24% !important;
+      /* Text 1-5: primary through disabled. */
+      --sui-foreground-color-1-hsl: 0 0% 95% !important; /* #f2f2f2 */
+      --sui-foreground-color-2-hsl: 0 0% 60% !important; /* #9a9a9a */
+      --sui-foreground-color-3-hsl: 0 0% 50% !important;
+      --sui-foreground-color-4-hsl: 0 0% 40% !important;
+      --sui-foreground-color-5-hsl: 0 0% 28% !important;
+      /* Borders and shadows. */
+      --sui-border-color-1-hsl: 0 0% 30% !important;
+      --sui-border-color-2-hsl: 0 0% 20% !important;
+      --sui-border-color-3-hsl: 0 0% 15% !important;
+      --sui-shadow-color: 0 0% 0% !important;
+      /* Amber accent ladder (site --accent/--accent-bright); buttons and
+         focus rings derive from these, dark text on the amber primary. */
+      --sui-primary-accent-color: hsl(30 47% 56%) !important; /* #c4905c */
+      --sui-primary-accent-color-text: hsl(30 64% 76%) !important; /* #e9c29a */
+      --sui-primary-accent-color-light: hsl(30 64% 76%) !important;
+      --sui-primary-accent-color-dark: hsl(30 47% 42%) !important;
+      --sui-primary-accent-color-inverted: hsl(0 0% 4%) !important;
+      --sui-primary-accent-color-translucent: hsl(30 47% 56% / 60%) !important;
+      --sui-primary-accent-color-translucent-light: hsl(30 47% 56% / 40%) !important;
+      --sui-focus-ring-color: hsl(30 64% 76%) !important;
+      /* Site typography: Helvetica body, Cormorant display headings. */
+      --sui-font-family-default: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+      --sui-heading-font-family: "Cormorant Garamond", Georgia, serif !important;
+      --sui-h1-font-family: "Cormorant Garamond", Georgia, serif !important;
+      --sui-h2-font-family: "Cormorant Garamond", Georgia, serif !important;
+      --sui-h1-font-weight: 500 !important;
+      --sui-h2-font-weight: 500 !important;
     }
 
-    html {
-      color-scheme: dark;
-    }
-
-    body {
-      background: var(--bg) !important;
-      color: var(--fg);
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    }
-
-    /* Emotion-styled surfaces: flip the light backgrounds and borders. */
-    [class*="css-"] {
-      background-color: var(--panel) !important;
-      color: var(--fg) !important;
-      border-color: var(--line) !important;
-    }
-
-    /* App shell: content area reads one shade darker than panels/cards. */
-    header,
-    main {
-      background-color: var(--bg) !important;
-    }
-
-    /* Typography: display serif + wide tracking on headings, like the site. */
+    /* The site's signature wide-tracked uppercase headings. */
     h1,
     h2 {
-      font-family: "Cormorant Garamond", Georgia, serif;
       text-transform: uppercase;
       letter-spacing: 0.25em;
-      font-weight: 500;
-    }
-
-    a {
-      color: var(--accent-bright);
-    }
-    a:hover {
-      color: var(--accent);
-    }
-
-    /* Thin outline buttons, the site's signature (see .btn in style.css). */
-    button {
-      background: transparent !important;
-      color: var(--fg) !important;
-      border: 1px solid var(--line) !important;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    button:hover {
-      border-color: var(--accent) !important;
-      color: var(--accent-bright) !important;
-    }
-
-    /* Form controls. */
-    input,
-    textarea,
-    select {
-      background-color: var(--bg) !important;
-      color: var(--fg) !important;
-      border: 1px solid var(--line) !important;
-    }
-    input:focus,
-    textarea:focus,
-    select:focus {
-      outline: 1px solid var(--accent);
-      border-color: var(--accent) !important;
-    }
-    ::placeholder {
-      color: var(--fg-muted);
-    }
-
-    /* Raw editor (CodeMirror) and previews. */
-    .CodeMirror {
-      background: var(--bg) !important;
-      color: var(--fg) !important;
-      border: 1px solid var(--line);
-    }
-    .CodeMirror-gutters {
-      background: var(--panel) !important;
-      border-right: 1px solid var(--line);
-    }
-    .cms-editor-raw,
-    .nc-widgetPreview {
-      color: var(--fg);
-    }
-
-    /* Notification toasts ship with their own light palette. */
-    .Toastify__toast {
-      background: var(--panel) !important;
-      color: var(--fg) !important;
     }
   </style>
 </head>
 <body>
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@sveltia/cms@5/dist/sveltia-cms.js"></script>
 </body>
 </html>
