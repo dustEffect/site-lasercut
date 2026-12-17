@@ -46,8 +46,10 @@ The invocation argument picks the scope:
 Each worker's task names only its ticket `.md` path, then instructs:
 
 - Read and follow `/Users/ricardo.pinho/.pi/agent/skills/implement/SKILL.md`;
-  where it says to use the `tdd` or `code-review` skill, read that skill's
-  `SKILL.md` in the same directory and follow it (workers have no Skill tool).
+  where it says to use the `tdd` or `code-review` skill, read
+  `/Users/ricardo.pinho/.pi/agent/skills/tdd/SKILL.md` or
+  `/Users/ricardo.pinho/.pi/agent/skills/code-review/SKILL.md` and follow it
+  (workers have no Skill tool).
 - Set the ticket's `**Status:**` to `in-progress` at the start.
 - Edit-tool discipline (two workers failed here): replacements go inside
   `{replace:{old_text,new_text}}`, never top-level; anchors go stale the
