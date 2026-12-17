@@ -246,15 +246,45 @@ section p + p {
   background: radial-gradient(120% 55% at 50% 0, rgba(196, 144, 92, 0.06), transparent 70%);
 }
 
-/* How it's made: 4 numbered steps in a grid — 1 column on mobile,
-   2 on medium screens, 4 on desktop (media queries shared with the gallery) */
+/* How it's made: full-bleed horizontal filmstrip — the steps span the
+   viewport width (negative margin cancels the section's 1.5rem side
+   padding). Below 900px it is a swipeable carousel (scroll-snap, next
+   card peeking); at ≥900px the 4 steps fill one row. */
 .steps {
   list-style: none;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 3rem;
-  max-width: 1100px;
-  margin: 0 auto;
+  grid-auto-flow: column;
+  grid-auto-columns: min(72vw, 300px);
+  gap: 1rem;
+  margin-inline: -1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* carousel bar hidden: the peeking card signals swipeability */
+}
+
+.steps::-webkit-scrollbar {
+  display: none;
+}
+
+/* Accordion hover (desktop pointer only): the hovered panel takes ~70%
+   and the others collapse to thin strips (reference ratios); the text
+   overlay fades/slides in */
+@media (hover: hover) and (min-width: 900px) {
+  .step:hover {
+    flex-grow: 7.5;
+  }
+
+  .step:hover .step-num,
+  .step:hover h3,
+  .step:hover p {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Carousel card: snaps to the strip's left edge while swiping */
+.step {
+  scroll-snap-align: start;
 }
 
 /* Big step number; clamp shrinks on mobile without cutting */
@@ -331,10 +361,6 @@ section p + p {
   .gallery-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-
-  .steps {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 @media (min-width: 900px) {
@@ -342,8 +368,87 @@ section p + p {
     grid-template-columns: repeat(3, 1fr);
   }
 
+  /* Accordion: flex panels; the hovered one grows (see hover block) */
   .steps {
-    grid-template-columns: repeat(4, 1fr);
+    display: flex;
+    gap: 0;
+    height: 26rem;
+    overflow: visible;
+  }
+
+  .step {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    transition: flex-grow 0.5s ease;
+  }
+
+  /* Photo fills the panel; collapsed panels read as tall portrait strips */
+  .step-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    margin-bottom: 0;
+  }
+
+  /* Text overlay: hidden until the panel expands on hover */
+  .step-num,
+  .step h3,
+  .step p {
+    position: absolute;
+    left: 1.5rem;
+    right: 1.5rem;
+    margin: 0;
+    text-align: left;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    pointer-events: none;
+  }
+
+  .step-num {
+    bottom: 7rem;
+    font-size: 2.2rem;
+    font-weight: 700;
+  }
+
+  .step h3 {
+    bottom: 4.5rem;
+  }
+
+  .step p {
+    bottom: 1.5rem;
+    max-width: none;
+    color: var(--fg);
+  }
+
+  /* Default state: panel 1 starts expanded (as if hovered) with its overlay
+     visible; once the pointer enters the strip the expansion follows the
+     hovered panel. */
+  .step:first-child {
+    flex-grow: 7.5;
+  }
+
+  .steps:hover .step:first-child:not(:hover) {
+    flex-grow: 1;
+  }
+
+  .step:first-child .step-num,
+  .step:first-child h3,
+  .step:first-child p {
+    opacity: 1;
+    transform: none;
+  }
+
+  .steps:hover .step:not(:hover) .step-num,
+  .steps:hover .step:not(:hover) h3,
+  .steps:hover .step:not(:hover) p {
+    opacity: 0;
+    transform: translateY(12px);
   }
 }
 
@@ -401,12 +506,19 @@ footer {
 
   .btn,
   .filter-chip,
-  .gallery-item {
+  .gallery-item,
+  .step,
+  .step-num,
+  .step h3,
+  .step p {
     transition: none;
   }
 
   .btn:hover,
-  .gallery-item:hover {
+  .gallery-item:hover,
+  .step:hover .step-num,
+  .step:hover h3,
+  .step:hover p {
     transform: none;
   }
 }

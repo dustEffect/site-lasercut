@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- "COMO É FEITO" as a full-bleed accordion filmstrip (ticket 14): steps span the viewport width — swipeable scroll-snap carousel on mobile; on desktop (hover pointer) panels are equal and the hovered one grows to ~70% while the others collapse to thin strips (flex-grow 7.5:1, 500ms), with the step text as an overlay that fades/slides in on hover. flexes to the hovered panel; by default panel 1 starts expanded (as if hovered) until the pointer enters the strip. Step 3 photo swapped for a cleaner crop (the old file had bright edge bars that showed once panels expanded); overlay numbers at 2.2rem/700 for legibility over photos. All motion off with `prefers-reduced-motion`.
+
 - Orders Instagram: @dusteffect8080 → @silviadalmeida28 (CTA, footer, meta, docs).
 - Hero dust (ticket 09): particles go from solid squares to soft circular points (`CanvasTexture` with radial gradient, generated at runtime).
 
