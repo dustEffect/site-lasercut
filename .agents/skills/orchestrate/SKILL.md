@@ -1,6 +1,6 @@
 ---
 name: orchestrate
-description: Drive the site-lasercut ticket queue as an orchestrator — batch workers, review loop, close-out.
+description: Drive the site-lasercut ticket queue as an orchestrator — whole queue, one ticket number, or free text (drafts tickets first).
 disable-model-invocation: true
 ---
 
@@ -8,6 +8,18 @@ disable-model-invocation: true
 
 Every code change is delegated: the orchestrator reads files, runs git and
 the subagent tools, and edits only ticket `.md` files.
+
+## Modes
+
+The invocation argument picks the scope:
+
+- **No argument** — the whole queue: run §1–§5 over every pending frontier.
+- **Ticket number** (e.g. `17`) — that ticket only: skip the queue scan,
+  check its "Blocked by" entries are all `done` (otherwise stop and report
+  what is missing), then run the cycle for it alone.
+- **Free text** — the work is not ticketed yet: draft it into ticket `.md`
+  file(s) in the queue first (continue the numbering, structure of an
+  existing ticket, `**Status:** ready-for-agent`), then orchestrate those.
 
 ## 1. Queue
 
