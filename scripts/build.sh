@@ -11,7 +11,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 rm -rf dist
-mkdir -p dist/js dist/img dist/fonts dist/content dist/admin
+mkdir -p dist/js dist/img dist/fonts dist/content dist/admin dist/css
 
 BUNDLE_FILES="js/i18n.js js/main.js js/dust.js js/laser.js"
 # shellcheck disable=SC2086  # word splitting is intended: fixed list of paths
@@ -44,6 +44,9 @@ EOF
 
 cp -R img/. dist/img/
 cp -R admin/. dist/admin/
+# css/ ships too: the admin preview template loads ../css/style.css (ticket 21);
+# dist/index.html keeps its own inlined copy.
+cp -R css/. dist/css/
 cp -R content/. dist/content/
 cp -R fonts/. dist/fonts/
 cp fonts/*.woff2 dist/fonts/
