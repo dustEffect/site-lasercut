@@ -4,6 +4,11 @@
 # entry with a "products" list field. Saving commits to the repo and CI
 # redeploys.
 #
+# auth_methods: [token] hides Sveltia's OAuth button: without base_url set,
+# Sveltia's default OAuth client is Netlify (backward compatibility with
+# Netlify CMS), and that flow 404s on api.netlify.com for a site not hosted
+# on Netlify. Token sign-in is the only working method here.
+#
 # GitHub backend, sign-in with a fine-grained personal access token (the
 # admin shows a "Sign In with Token" prompt; no secret, no OAuth round-trip).
 # Client-side OAuth PKCE is not possible on GitHub: its token endpoint
@@ -17,6 +22,7 @@ backend:
   name: github
   repo: dustEffect/site-lasercut
   branch: main
+  auth_methods: [token]
   # Reserved for a future Sveltia Authenticator switch (which would need a
   # GitHub App); the token sign-in above does not use it.
   app_id: Ov23liRp9QxQJlDDFRRY
