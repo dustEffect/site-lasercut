@@ -26,6 +26,12 @@
   box-sizing: border-box;
 }
 
+/* Any author display rule (e.g. .badge-customizable's inline-block) beats
+   the UA [hidden] rule, so the JS toggles via `hidden` would show anyway. */
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -367,8 +373,13 @@ section p + p {
   .gallery-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+}
 
-  /* Accordion: flex panels; the hovered one grows (see hover block) */
+/* Accordion: flex panels; the hovered one grows (see hover block). Needs a
+   hover pointer: on touch devices of any width (iPad landscape) the text of
+   the collapsed panels could never be revealed, so they keep the swipeable
+   carousel above. */
+@media (hover: hover) and (min-width: 900px) {
   .steps {
     display: flex;
     gap: 0;
@@ -612,10 +623,6 @@ footer {
   text-decoration: none;
   opacity: 0.45;
   transition: opacity 0.25s ease, color 0.25s ease;
-}
-
-.new-piece[hidden] {
-  display: none;
 }
 
 .new-piece:hover,

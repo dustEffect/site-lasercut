@@ -53,10 +53,14 @@ jobs:
         run: |
           python3 scripts/check-images-test.py
           python3 scripts/check_images.py
+      - name: Translations
+        run: node scripts/check-i18n.js
       - name: Catalogue
         run: |
           python3 scripts/check-catalogue-test.py
           python3 scripts/check_catalogue.py
+      - name: Build (bundle guards)
+        run: bash scripts/build.sh
 
   build-deploy:
     needs: check
