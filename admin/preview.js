@@ -164,7 +164,25 @@ CMS.registerPreviewTemplate('products', CataloguePreview);
     var card = frame.contentDocument.querySelector(
       '[data-key-path="products.' + index + '"]'
     );
-    if (card) card.scrollIntoView({ block: 'start' });
+    // Instant: the site CSS sets scroll-behavior: smooth, and a smooth
+    // snap re-animated on every wheel tick is what made scrolling feel
+    // sluggish (and never ran at all in throttled/background tabs).
+    if (card) card.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+
+  // Product at the top of the preview pane: hit test inside the iframe at
+  // the card's horizontal centre, any depth below the card root.
+  function previewTop(frame) {
+    var doc = frame && frame.contentDocument;
+    if (!doc) return -1;
+    var stack = doc.elementsFromPoint(doc.documentElement.clientWidth / 2, 60);
+    for (var i = 0; i < stack.length; i++) {
+      var el = stack[i].closest && stack[i].closest('[data-key-path]');
+      var key = el && el.getAttribute('data-key-path');
+      var m = key && /^products\.(\d+)(\.|$)/.exec(key);
+      if (m) return parseInt(m[1], 10);
+    }
+    return 0;
   }
 
   function snap() {
@@ -189,6 +207,12 @@ CMS.registerPreviewTemplate('products', CataloguePreview);
         break;
       }
     }
+    // Skip when the preview already shows the product at the edit top:
+    // Sveltia's reverse sync (preview wheel -> edit pane) lands there on its
+    // own, and re-snapping on top of it yanks the preview back to the card
+    // top on every wheel tick (sluggish scroll).
+    var frame = document.querySelector('iframe.preview');
+    if (previewTop(frame) === index) return;
     show(index);
   }
 
