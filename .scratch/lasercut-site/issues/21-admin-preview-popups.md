@@ -4,10 +4,12 @@
 
 **Blocked by:** 16 (done), 20 (done).
 
-**Status:** in-progress
+**Status:** done
 
 - [x] `admin/preview.js`: preview template — one modal-style card per product (PT labels mirroring `js/i18n.js`), static thumb strip with click-to-switch (no autoplay), inert CTA (no Instagram navigation from the admin), `data-key-path` per field group (`products.N.title`, `.description`, `.photos`, `.customisable`, `.customises`, `.options`), photo URLs resolved against the site root
 - [x] `admin/index.html`: loads `preview.js` after the Sveltia CDN script
 - [x] `scripts/build.sh`: ships `css/` into `dist/` (preview style resolves in production)
 - [x] `node --check admin/preview.js` and `bash scripts/build.sh` pass
-- [ ] Preview verified in `/admin` with real data: cards look like the site popup, editing a field scrolls/highlights its card, no console errors
+- [x] `admin/preview.js`: pane sync — scrolling the edit pane snaps the preview to the product whose list item tops the pane (Sveltia's built-in sync cannot: inside a list widget its probe matches the list wrapper keyPath, which the template does not carry); a ResizeObserver re-snaps after lazy-render reflows; focusin re-lands the preview on the focused product's card
+- [x] `admin/preview.js`: preview cards render at the site modal's width (`min(560px, calc(100% - 3rem))`, centred) instead of the full pane width, so editors see customer proportions
+- [x] Preview verified in `/admin` with real data: cards look like the site popup at customer width, scrolling the edit pane keeps the preview on the product at its top, editing a field scrolls/highlights its card, no console errors

@@ -108,14 +108,18 @@ function ProductCard(props) {
 
 // The catalogue is one entry: data.products is the whole list, so the
 // preview stacks one card per product. data-key-path carries the list index,
-// which is what Sveltia's scroll-sync and click-to-highlight match against
-// the field being edited (e.g. products.2.title).
+// which is what Sveltia's click-to-highlight matches against the field being
+// edited (e.g. products.2.title); see the scroll-sync block below for why
+// scrolling needs its own handling.
 function CataloguePreview(props) {
   var entry = props.entry;
   var list = entry.getIn(['data', 'products']);
   var products = list ? list.toJS() : [];
+  // Cards render at the site modal's width (#product-modal in css/style.css:
+  // min(560px, calc(100% - 3rem)), centred) so editors see customer
+  // proportions instead of a full-pane-width card.
   return html`
-    <div style="padding: 1.5rem 1rem; display: flex; flex-direction: column; gap: 2.5rem;">
+    <div style="padding: 1.5rem 0; width: min(560px, calc(100% - 3rem)); margin: 0 auto; display: flex; flex-direction: column; gap: 2.5rem;">
       ${products.map(function (product, i) {
         return html`<${ProductCard} key=${i} product=${product} index=${i} />`;
       })}
@@ -125,3 +129,118 @@ function CataloguePreview(props) {
 
 CMS.registerPreviewStyle('../css/style.css');
 CMS.registerPreviewTemplate('products', CataloguePreview);
+
+// Pane sync (edit pane -> preview pane). Sveltia's built-in sync probes the
+// edit pane for the outermost [data-key-path] element at the top of the pane
+// and looks that keyPath up in the preview; inside a list widget the probe
+// always lands on the list wrapper itself ("products"), which has no
+// per-item counterpart in the preview, so the preview never moves. The
+// native focus sync has the same gap: it scrolls to the focused field's
+// keyPath, which the template does not carry. Instead: snap the preview to
+// the card of the product at the top of the edit pane, and re-land on the
+// focused product's card on focusin. The built-in sync finds no counterpart
+// and leaves the preview alone, so the two never fight over its scroll.
+(function () {
+  var pending = false;
+  var ro = null;
+  var observed = null;
+
+  // The first .item-list is the top-level products list; its direct
+  // .item-wrapper children are one per product (nested lists live deeper).
+  function products(content) {
+    var list = content && content.querySelector('.item-list');
+    if (!list) return null;
+    return {
+      list: list,
+      wrappers: Array.prototype.filter.call(list.children, function (el) {
+        return /item-wrapper/.test(el.className);
+      }),
+    };
+  }
+
+  function show(index) {
+    var frame = document.querySelector('iframe.preview');
+    if (!frame || !frame.contentDocument) return;
+    var card = frame.contentDocument.querySelector(
+      '[data-key-path="products.' + index + '"]'
+    );
+    if (card) card.scrollIntoView({ block: 'start' });
+  }
+
+  function snap() {
+    pending = false;
+    var pane = document.querySelector('.pane[data-mode="edit"]');
+    if (!pane) return;
+    var content = pane.querySelector('.content');
+    var found = products(content);
+    if (!found) return;
+    watch(found.list);
+    var top = content.getBoundingClientRect().top;
+    var index = 0;
+    for (var i = 0; i < found.wrappers.length; i++) {
+      if (found.wrappers[i].getBoundingClientRect().top - top > 0) break;
+      index = i;
+    }
+    show(index);
+  }
+
+  // Lazy rendering resizes list items without firing scroll events, and a
+  // jump-scroll reflows after the snap; watch the list and re-snap after any
+  // reflow instead of going stale until the next wheel.
+  function watch(list) {
+    if (observed === list) return;
+    if (ro) ro.disconnect();
+    observed = list;
+    ro = new ResizeObserver(function () {
+      if (!pending) {
+        pending = true;
+        requestAnimationFrame(snap);
+      }
+    });
+    ro.observe(list);
+  }
+
+  // Scroll events do not bubble: listen in the capture phase and only react
+  // to the edit pane's scrollable .content, so preview-pane and other pane
+  // scrolling never triggers a snap.
+  document.addEventListener(
+    'scroll',
+    function (event) {
+      var target = event.target;
+      if (
+        !pending &&
+        target.classList &&
+        target.classList.contains('content') &&
+        target.closest('.pane[data-mode="edit"]')
+      ) {
+        pending = true;
+        requestAnimationFrame(snap);
+      }
+    },
+    true
+  );
+
+  // Focus sync: Svelte's pane-level handler scrolls the preview to the
+  // focused field's keyPath, which the template does not carry (only the
+  // per-product cards). Land on the focused product's card now, and again on
+  // the next frame to cancel the native smooth scroll when in flight; the
+  // native handler can still land later, leaving the right product in view
+  // with imperfect framing.
+  document.addEventListener('focusin', function (event) {
+    var target = event.target;
+    if (!target || !target.closest) return;
+    var pane = target.closest('.pane[data-mode="edit"]');
+    if (!pane) return;
+    var found = products(pane.querySelector('.content'));
+    if (!found) return;
+    for (var i = 0; i < found.wrappers.length; i++) {
+      if (found.wrappers[i].contains(target)) {
+        show(i);
+        requestAnimationFrame(function () {
+          show(i);
+        });
+        return;
+      }
+    }
+  });
+})();
