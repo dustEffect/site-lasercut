@@ -175,11 +175,19 @@ CMS.registerPreviewTemplate('products', CataloguePreview);
     var found = products(content);
     if (!found) return;
     watch(found.list);
-    var top = content.getBoundingClientRect().top;
+    // Product occupying the top of the pane: hit-test its top edge. The
+    // wrapper-bounds loop alone mis-picks when a reflow leaves the line in
+    // the gap between items; no hit (scroll 0, gap) means product 0.
+    var box = content.getBoundingClientRect();
+    var stack = document.elementsFromPoint(box.left + 80, box.top + 2);
     var index = 0;
-    for (var i = 0; i < found.wrappers.length; i++) {
-      if (found.wrappers[i].getBoundingClientRect().top - top > 0) break;
-      index = i;
+    for (var i = 0; i < stack.length; i++) {
+      var wrapper = stack[i].closest && stack[i].closest('.item-wrapper');
+      var at = wrapper ? found.wrappers.indexOf(wrapper) : -1;
+      if (at !== -1) {
+        index = at;
+        break;
+      }
     }
     show(index);
   }
