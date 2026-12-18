@@ -20,9 +20,11 @@ fallback.
 - [x] a malformed value under those keys (invalid JSON or wrong shape) is ignored without breaking the page
 - [x] `?edit=1` still works as a fallback
 - [x] `node --check js/*.js` clean
+- [x] the pencil is visible over any photo without hovering: solid dark chip + near-white glyph, no opacity dimming (owner-only control; visibility over stealth)
 
 ## Notes
 
 - Key verified in the pinned bundle `@sveltia/cms@5.11.0` (`admin/index.html`): sign-in writes `sveltia-cms.user`, sign-out deletes it plus `decap-cms-user`/`netlify-cms-user`; Sveltia's own reader accepts any of the three holding an object with a string `backendName`. Internal storage format, not a public API — re-verify on a Sveltia version bump (the upgrade procedure in `admin/index.html` already requires an SRI recompute).
 - Detection is a UX hint, not a security boundary: anyone can set the key themselves; the admin page still enforces the token sign-in, and the pencil is a plain link.
 - No live update: signing in at `/admin` in another tab reveals the pencils after a reload (a `storage`-event listener was skipped as out of scope).
+- Contrast fix (same ticket): `.card-edit` is now always visible — solid dark chip `rgba(10, 10, 10, 0.85)`, `--fg` glyph, no opacity dimming. The old design (muted color, no background, opacity 0.25 until hover) vanished over photos; fine for customer-facing stealth, wrong for an owner-only control.

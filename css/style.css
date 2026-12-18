@@ -570,9 +570,11 @@ footer {
   color: var(--bg);
 }
 
-/* Pencil edit affordance (ticket 17): discreet low-contrast control over
-   the card, revealed on hover or keyboard focus. The anchor's
-   click/keydown handlers in js/main.js keep the card's modal closed. */
+/* Pencil edit affordance (tickets 17/22): owner-only control over the card
+   (rendered only in edit mode). Solid dark chip + near-white glyph so it
+   stays visible over any photo, with or without hover; amber on
+   hover/focus. The anchor's click/keydown handlers in js/main.js keep the
+   card's modal closed. */
 .gallery-item {
   position: relative;
 }
@@ -589,23 +591,22 @@ footer {
   height: 2rem;
   border: 1px solid var(--fg-muted);
   border-radius: 50%;
-  color: var(--fg-muted);
+  /* solid dark chip: always readable over any photo (ticket 22) */
+  background: rgba(10, 10, 10, 0.85);
+  color: var(--fg);
   font-size: 0.9rem;
   line-height: 1;
   text-decoration: none;
-  opacity: 0.25;
-  transition: opacity 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  transition: color 0.25s ease, border-color 0.25s ease;
 }
 
 .gallery-item:hover .card-edit,
 .gallery-item:focus-within .card-edit {
-  opacity: 1;
   color: var(--accent-bright);
   border-color: var(--accent);
 }
 
 .card-edit:focus-visible {
-  opacity: 1;
   outline: 1px solid var(--fg);
   outline-offset: 2px;
 }
