@@ -64,10 +64,10 @@ collections:
                 # Fixed list: mirrors CATEGORIES in js/main.js. Changing a
                 # value here means updating that file too.
                 options:
-                  - {label: "Porta-chaves / Keychains", value: porta-chaves}
-                  - {label: "Mapas / City Maps", value: mapas}
+                  - {label: "Lembrancas / Keepsakes", value: lembrancas}
+                  - label: "Casa e escritorio / Home & Office"
+                    value: casa-escritorio
                   - {label: "Natal / Christmas", value: natal}
-                  - {label: "Placas / Plaques", value: placas}
                   - {label: "Pecas unicas / Unique Pieces", value: pecas-unicas}
               - label: Personalizavel
                 name: customizable
@@ -101,7 +101,11 @@ collections:
                 name: options
                 widget: list
                 required: false
-                hint: Deixar vazio quando o produto nao e personalizavel.
+                hint: >
+                  Lista primeiro as customizacoes (texto, imagem, cor) com as
+                  formulas canonicas do AGENTS.md; depois as caracteristicas do
+                  produto (tamanho, cidade, iluminacao, acabamento). Deixar
+                  vazio quando o produto nao e personalizavel.
                 fields:
                   - {label: Portugues, name: pt, widget: string, required: true}
                   - {label: English, name: en, widget: string, required: true}

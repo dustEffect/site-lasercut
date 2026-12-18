@@ -49,9 +49,24 @@ cp -R fonts/. dist/fonts/
 cp fonts/*.woff2 dist/fonts/
 
 # Self-check: bundle parses, catalogue JSON parses with unique slug ids
-# (ids back deep links, so duplicates would break them), no stale references.
+# (ids back deep links, so duplicates would break them), every product
+# category exists in CATEGORIES (js/main.js), customizable matches
+# non-empty options, no stale references.
 node --check dist/js/app.js
-python3 -c "import json,sys; ids=[i['id'] for i in json.load(open('content/products.json'))['products']]; sys.exit('build.sh: duplicate id in content/products.json' if len(ids)!=len(set(ids)) else 0)"
+python3 - <<'EOF'
+import json, re, sys
+src = open('js/main.js').read()
+cats = set(re.findall(r"id:\s*'([^']+)'", src.split('var CATEGORIES')[1].split('];')[0]))
+products = json.load(open('content/products.json'))['products']
+ids = [p['id'] for p in products]
+if len(ids) != len(set(ids)):
+    sys.exit('build.sh: duplicate id in content/products.json')
+for p in products:
+    if p['category'] not in cats:
+        sys.exit("build.sh: unknown category '%s' in product '%s'" % (p['category'], p['id']))
+    if bool(p['customizable']) != bool(p['options']):
+        sys.exit("build.sh: customizable must match options in product '%s'" % p['id'])
+EOF
 if grep -q 'script src="js/\(i18n\|main\|dust\|laser\)\.js"\|link rel="stylesheet"\|\.\./' dist/index.html; then
   echo "build.sh: stale reference in dist/index.html" >&2
   exit 1

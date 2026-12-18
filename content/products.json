@@ -2,7 +2,7 @@
   "products": [
     {
       "id": "porta-chaves-icone",
-      "category": "porta-chaves",
+      "category": "lembrancas",
       "customizable": true,
       "photos": [
         "img/chaveiro-pomba.jpg",
@@ -23,18 +23,18 @@
           "en": "With or without an engraved image"
         },
         {
-          "pt": "Com ou sem texto",
-          "en": "With or without text"
+          "pt": "Com ou sem texto gravado",
+          "en": "With or without engraved text"
         },
         {
           "pt": "Com ou sem epoxy de fundo",
-          "en": "With or without a backing epoxy finish"
+          "en": "With or without backing epoxy"
         }
       ]
     },
     {
       "id": "porta-chaves-skyline-porto",
-      "category": "porta-chaves",
+      "category": "lembrancas",
       "customizable": false,
       "photos": [
         "img/chaveiro-porto-skyline.jpg"
@@ -51,7 +51,7 @@
     },
     {
       "id": "mapa-porto-em-luz",
-      "category": "mapas",
+      "category": "casa-escritorio",
       "customizable": true,
       "photos": [
         "img/mapa-porto-epoxy.jpg",
@@ -69,16 +69,16 @@
       },
       "options": [
         {
+          "pt": "Texto gravado à escolha",
+          "en": "Engraved text of your choice"
+        },
+        {
           "pt": "Qualquer cidade do mundo — não só o Porto",
           "en": "Any city in the world — not just Porto"
         },
         {
-          "pt": "Nome, data ou frase gravados à escolha",
-          "en": "Name, date or phrase engraved to your choice"
-        },
-        {
-          "pt": "Vários tamanhos à escolha",
-          "en": "Several sizes to choose from"
+          "pt": "Disponível em vários tamanhos",
+          "en": "Available in several sizes"
         },
         {
           "pt": "Com ou sem retroiluminação",
@@ -104,16 +104,12 @@
       },
       "options": [
         {
-          "pt": "Com nome próprio ou data",
-          "en": "With a name or a date"
+          "pt": "Texto gravado à escolha",
+          "en": "Engraved text of your choice"
         },
         {
-          "pt": "Com a inscrição que quiseres",
-          "en": "With any message you like"
-        },
-        {
-          "pt": "Para empresas: com o logotipo da marca",
-          "en": "For companies: with your brand logo"
+          "pt": "Imagem ou logótipo gravado à escolha",
+          "en": "Engraved image or logo of your choice"
         }
       ]
     },
@@ -134,12 +130,8 @@
       },
       "options": [
         {
-          "pt": "Com nome ou data gravados",
-          "en": "With an engraved name or date"
-        },
-        {
-          "pt": "Com frase à escolha",
-          "en": "With a phrase of your choice"
+          "pt": "Texto gravado à escolha",
+          "en": "Engraved text of your choice"
         }
       ]
     },
@@ -162,7 +154,7 @@
     },
     {
       "id": "placa-sinalizadora-personalizada",
-      "category": "placas",
+      "category": "casa-escritorio",
       "customizable": true,
       "photos": [
         "img/placa-sinalizadora.jpg",
@@ -178,16 +170,16 @@
       },
       "options": [
         {
-          "pt": "Texto à escolha — nome, andar, divisão ou mensagem",
-          "en": "Text of your choice — name, floor, room or message"
+          "pt": "Texto gravado à escolha",
+          "en": "Engraved text of your choice"
         },
         {
           "pt": "Cor das letras em epoxy à escolha",
           "en": "Color of the epoxy letters to your choice"
         },
         {
-          "pt": "Tamanhos vários à escolha",
-          "en": "Several sizes to choose from"
+          "pt": "Disponível em vários tamanhos",
+          "en": "Available in several sizes"
         }
       ]
     },

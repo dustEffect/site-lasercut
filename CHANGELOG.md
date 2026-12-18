@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - Orders Instagram: @dusteffect8080 → @silviadalmeida28 (CTA, footer, meta, docs).
 - Hero dust (ticket 09): particles go from solid squares to soft circular points (`CanvasTexture` with radial gradient, generated at runtime).
+- Catalogue normalised (ticket 19): categories merge from five to four by browsing intent — `lembrancas` (keychains + magnets), `casa-escritorio` (maps + plaques + bookends), `natal`, `pecas-unicas`; product options now separate customisation dimensions (text, image, colour — what the customer supplies) from fixed product characteristics (size, city, lighting, backing epoxy), with canonical PT/EN wordings in AGENTS.md. Build self-check gains two guards: category membership in CATEGORIES and `customizable` ⇔ non-empty options.
 
 ### Added
 - Edit affordances in the gallery (ticket 17): each card gets a discreet pencil (hover/focus-revealed) that opens the Sveltia backoffice entry for the catalogue, and a low-key "+ New piece" link under the gallery title — both point to the same deep link `admin/#/collections/products/entries/products` (the whole catalogue is one entry, so it is both the edit and the create form). The pencil stops click/keydown propagation so the card's modal behaviour and keyboard access are untouched; visitors without the sign-in token land on the token prompt and cannot write.

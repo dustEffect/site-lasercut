@@ -3,10 +3,9 @@
 // CATEGORIES below. Titles, descriptions and customisation options live
 // in PT/EN in the JSON to keep the data as the single source of truth.
 var CATEGORIES = [
-  { id: 'porta-chaves', label: { pt: 'Porta-chaves', en: 'Keychains' } },
-  { id: 'mapas', label: { pt: 'Mapas', en: 'City Maps' } },
+  { id: 'lembrancas', label: { pt: 'Lembranças', en: 'Keepsakes' } },
+  { id: 'casa-escritorio', label: { pt: 'Casa e escritório', en: 'Home & Office' } },
   { id: 'natal', label: { pt: 'Natal', en: 'Christmas' } },
-  { id: 'placas', label: { pt: 'Placas', en: 'Plaques' } },
   { id: 'pecas-unicas', label: { pt: 'Peças únicas', en: 'Unique Pieces' } }
 ];
 
