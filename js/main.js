@@ -19,6 +19,20 @@ var GALLERY_ITEMS = [];
 // index.html.
 var ADMIN_ENTRY_URL = 'admin/#/collections/products/entries/products';
 
+// Ticket 22: cache-buster for the deep link. Browsers heuristically cache
+// admin/index.html (no cache-control headers on some hosts) and a stale copy
+// lacks the deeplink script tag, so the pencil would open at the top of the
+// catalogue. A fresh query per click guarantees the current HTML.
+function adminEntryUrl() {
+  return 'admin/?v=' + Date.now() + '#/collections/products/entries/products';
+}
+
+// Ticket 22: pencil focus. The catalogue is a single Sveltia entry, so the
+// route carries no per-product segment; the clicked product's id is handed
+// to admin/deeplink.js through localStorage (same origin), which scrolls the
+// editor to that list item once it renders.
+var CMS_FOCUS_KEY = 'lasercut-cms-focus-id';
+
 // Owner controls (pencil + "+ New piece") stay hidden from customers. They
 // appear automatically when the browser holds a Sveltia CMS session: signing
 // in at /admin writes localStorage 'sveltia-cms.user' (sign-out deletes it),
@@ -39,7 +53,14 @@ function hasCmsSession() {
 }
 var EDIT_MODE = hasCmsSession() || /[?&]edit=1(&|$)/.test(window.location.search);
 var newPiece = document.querySelector('#galeria .new-piece');
-if (newPiece) newPiece.hidden = !EDIT_MODE;
+if (newPiece) {
+  newPiece.hidden = !EDIT_MODE;
+  // A fresh catalogue open should not jump to a stale pencil target.
+  newPiece.addEventListener('click', function () {
+    newPiece.href = adminEntryUrl();
+    try { window.localStorage.removeItem(CMS_FOCUS_KEY); } catch { /* ignore */ }
+  });
+}
 
 // Fetches the catalogue (ticket 15) and re-renders filters + gallery in
 // the active language. A failed fetch leaves the gallery empty and logs
@@ -145,7 +166,13 @@ function renderGallery(items, lang) {
         edit.href = ADMIN_ENTRY_URL;
         edit.setAttribute('aria-label', I18N[lang]['galeria.edit'] + ': ' + item.title[lang]);
         edit.textContent = '\u270E';
-        edit.addEventListener('click', function (event) { event.stopPropagation(); });
+        edit.addEventListener('click', function (event) {
+          event.stopPropagation();
+          edit.href = adminEntryUrl();
+          try {
+            window.localStorage.setItem(CMS_FOCUS_KEY, item.id);
+          } catch { /* no storage: admin opens without focus */ }
+        });
         edit.addEventListener('keydown', function (event) {
           if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
         });

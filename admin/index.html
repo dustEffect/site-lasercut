@@ -74,12 +74,15 @@
 <body>
   <!-- Pinned exact version + SRI: this page holds the GitHub write token, so
        the bundle must not change underneath it. To upgrade, bump the version
-       and recompute: curl -s <url> | openssl dgst -sha384 -binary | openssl base64 -A -->
+       and recompute: curl -s <url> | openssl dgst -sha384 -binary | openssl base64 -A. Also re-verify admin/deeplink.js: its selectors key off Sveltia's internal list DOM. -->
   <script src="https://cdn.jsdelivr.net/npm/@sveltia/cms@5.11.0/dist/sveltia-cms.js"
           integrity="sha384-lvueH2Qq3wYqRnw9MGtyYNjfsp52NaQJvOnizAHQimrdy2gAzha5ATSRIKya9u8f"
           crossorigin="anonymous"></script>
   <!-- Ticket 21: preview template — catalogue products rendered as the site's
        product popups. Must load after the bundle (uses the CMS global). -->
   <script src="preview.js"></script>
+  <!-- Ticket 22: pencil deep-link — jump the editor to the clicked
+       product's list item (reads the id js/main.js stashes in localStorage). -->
+  <script src="deeplink.js"></script>
 </body>
 </html>
