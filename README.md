@@ -21,8 +21,10 @@ add button), not creating a new entry. Photos are plain files in `img/`
 referenced by relative path: upload the file to the repo first (the admin
 has no upload browser yet), then type its path into the product's `photos`
 list. The gallery's pencil icons and the "+ Nova peça" link deep-link to that same
-single entry; they are hidden from customers and only show when the site is
-opened with `?edit=1` (e.g. `https://dusteffect.github.io/site-lasercut/?edit=1`).
+single entry; they are hidden from customers and show automatically when the
+browser holds a CMS session (signing in at `/admin` writes `sveltia-cms.user`
+in localStorage), or when the site is opened with `?edit=1` as a manual
+fallback.
 The admin page loads Sveltia from a pinned version with an integrity hash (see
 `admin/index.html` for how to upgrade it).
 The GitHub backend signs in with a fine-grained personal access token —

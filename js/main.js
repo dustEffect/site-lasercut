@@ -19,9 +19,25 @@ var GALLERY_ITEMS = [];
 // index.html.
 var ADMIN_ENTRY_URL = 'admin/#/collections/products/entries/products';
 
-// Owner controls (pencil + "+ New piece") stay hidden from customers; the
-// owner opens the site with ?edit=1 to see them.
-var EDIT_MODE = /[?&]edit=1(&|$)/.test(window.location.search);
+// Owner controls (pencil + "+ New piece") stay hidden from customers. They
+// appear automatically when the browser holds a Sveltia CMS session: signing
+// in at /admin writes localStorage 'sveltia-cms.user' (sign-out deletes it),
+// and the site shares that origin, so the check runs here before rendering.
+// Mirrors Sveltia's own validity rule (object with a string backendName) and
+// its legacy Decap keys; the token value inside is never read. ?edit=1
+// remains as a manual fallback.
+var CMS_SESSION_KEYS = ['sveltia-cms.user', 'decap-cms-user', 'netlify-cms-user'];
+function hasCmsSession() {
+  return CMS_SESSION_KEYS.some(function (key) {
+    try {
+      var value = JSON.parse(window.localStorage.getItem(key));
+      return !!value && typeof value.backendName === 'string';
+    } catch { /* malformed value: treat as no session */
+      return false;
+    }
+  });
+}
+var EDIT_MODE = hasCmsSession() || /[?&]edit=1(&|$)/.test(window.location.search);
 var newPiece = document.querySelector('#galeria .new-piece');
 if (newPiece) newPiece.hidden = !EDIT_MODE;
 
