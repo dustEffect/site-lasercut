@@ -241,6 +241,17 @@ function openProductModal(item, lang) {
   var badge = document.getElementById('modal-badge');
   badge.hidden = !item.customizable;
   badge.textContent = I18N[lang]['galeria.customizable'];
+  // Dimension tags (ticket 20): canonical order, neutral chips beside the badge.
+  var dimsWrap = document.getElementById('modal-dims');
+  dimsWrap.innerHTML = '';
+  var DIM_KEYS = { texto: 'galeria.dimTexto', imagem: 'galeria.dimImagem', cor: 'galeria.dimCor' };
+  ['texto', 'imagem', 'cor'].forEach(function (dim) {
+    if ((item.customises || []).indexOf(dim) === -1) return;
+    var tag = document.createElement('span');
+    tag.className = 'badge-dimension';
+    tag.textContent = I18N[lang][DIM_KEYS[dim]];
+    dimsWrap.appendChild(tag);
+  });
   var hasOptions = item.options && item.options.length > 0;
   document.getElementById('modal-options').hidden = !hasOptions;
   document.getElementById('modal-options-title').textContent = I18N[lang]['galeria.customizations'];

@@ -51,10 +51,12 @@ cp fonts/*.woff2 dist/fonts/
 # Self-check: bundle parses, catalogue JSON parses with unique slug ids
 # (ids back deep links, so duplicates would break them), every product
 # category exists in CATEGORIES (js/main.js), customizable matches
-# non-empty options, no stale references.
+# non-empty options, customises holds valid unique dimensions, no stale
+# references.
 node --check dist/js/app.js
 python3 - <<'EOF'
 import json, re, sys
+DIMS = ('texto', 'imagem', 'cor')
 src = open('js/main.js').read()
 cats = set(re.findall(r"id:\s*'([^']+)'", src.split('var CATEGORIES')[1].split('];')[0]))
 products = json.load(open('content/products.json'))['products']
@@ -66,6 +68,11 @@ for p in products:
         sys.exit("build.sh: unknown category '%s' in product '%s'" % (p['category'], p['id']))
     if bool(p['customizable']) != bool(p['options']):
         sys.exit("build.sh: customizable must match options in product '%s'" % p['id'])
+    dims = p.get('customises', [])
+    if not isinstance(dims, list) or len(set(dims)) != len(dims) or any(d not in DIMS for d in dims):
+        sys.exit("build.sh: invalid customises in product '%s'" % p['id'])
+    if bool(p['customizable']) != bool(dims):
+        sys.exit("build.sh: customizable must match customises in product '%s'" % p['id'])
 EOF
 if grep -q 'script src="js/\(i18n\|main\|dust\|laser\)\.js"\|link rel="stylesheet"\|\.\./' dist/index.html; then
   echo "build.sh: stale reference in dist/index.html" >&2

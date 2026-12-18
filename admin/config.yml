@@ -73,6 +73,19 @@ collections:
                 name: customizable
                 widget: boolean
                 default: false
+              - label: Customizavel com
+                name: customises
+                widget: select
+                multiple: true
+                required: false
+                options:
+                  - {label: "Texto / Text", value: texto}
+                  - {label: "Imagem / Image", value: imagem}
+                  - {label: "Cor / Color", value: cor}
+                hint: >
+                  Dimensoes de customizacao suportadas pelo produto
+                  (convencao em AGENTS.md). Obrigatorias quando
+                  Personalizavel e true; so texto, imagem e cor.
               - label: Fotos
                 name: photos
                 widget: list

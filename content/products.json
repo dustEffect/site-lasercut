@@ -4,6 +4,10 @@
       "id": "porta-chaves-icone",
       "category": "lembrancas",
       "customizable": true,
+      "customises": [
+        "texto",
+        "imagem"
+      ],
       "photos": [
         "img/chaveiro-pomba.jpg",
         "img/chaveiro-pomba-epoxy.jpg",
@@ -53,6 +57,9 @@
       "id": "mapa-porto-em-luz",
       "category": "casa-escritorio",
       "customizable": true,
+      "customises": [
+        "texto"
+      ],
       "photos": [
         "img/mapa-porto-epoxy.jpg",
         "img/mapa-porto.jpg",
@@ -90,6 +97,10 @@
       "id": "bola-natal-personalizada",
       "category": "natal",
       "customizable": true,
+      "customises": [
+        "texto",
+        "imagem"
+      ],
       "photos": [
         "img/bola-personalizada.jpg",
         "img/bola-personalizada-2.jpg"
@@ -117,6 +128,9 @@
       "id": "ornamento-estrela-personalizado",
       "category": "natal",
       "customizable": true,
+      "customises": [
+        "texto"
+      ],
       "photos": [
         "img/ornamento-estrela.jpg"
       ],
@@ -156,6 +170,10 @@
       "id": "placa-sinalizadora-personalizada",
       "category": "casa-escritorio",
       "customizable": true,
+      "customises": [
+        "texto",
+        "cor"
+      ],
       "photos": [
         "img/placa-sinalizadora.jpg",
         "img/placa-sinalizadora-2.jpg"

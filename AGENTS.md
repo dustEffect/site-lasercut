@@ -32,7 +32,7 @@ process in `.agents/skills/orchestrate/SKILL.md`.
 
 | Change | Also update |
 | --- | --- |
-| New gallery item | Through `/admin` (Sveltia CMS, ticket 16) or directly in `content/products.json`: append an entry to the `products` array with a unique slug `id`; image in `img/`, title/description/options `{pt,en}` in the same entry — options follow the "Catalogue conventions" section below |
+| New gallery item | Through `/admin` (Sveltia CMS, ticket 16) or directly in `content/products.json`: append an entry to the `products` array with a unique slug `id`; image in `img/`, title/description/options `{pt,en}` in the same entry, `customises` dimensions when customisable — all follow the "Catalogue conventions" section below |
 | New static text | `data-i18n` key in `index.html` **and** the same key in `pt` and `en` in `js/i18n.js` — parity verifiable by grepping both sides |
 | New image | `img/` resized with `sips --resampleHeightWidthMax 800` (long edge ≤800px, ≤250KB); hero-only exception: ≤1920px / ≤700KB — plus reference in `photos` of the entry in `content/products.json` (gallery) or the hero CSS (hero). Enforced in CI by `scripts/check_images.py` on every push (hero exemption read from the hero CSS reference) |
 | New JS file | Add it to the concat order in `scripts/build.sh` **and** a `<script src>` in `index.html` — the build swaps the four tags for one `js/app.js`. `dist/` is a CI artifact: never edit it by hand |
@@ -46,7 +46,10 @@ The catalogue (`content/products.json`) splits each product's `options`
 list into two concepts:
 
 - **Customisation dimensions** — what the customer supplies. Three only:
-  text (`texto`), image/logo (`imagem`), colour (`cor`).
+  text (`texto`), image/logo (`imagem`), colour (`cor`). They live in each
+  product's `customises` array (build-validated: unique, ⊆ the three, and
+  `customizable` ⇔ non-empty); the modal renders them as neutral tags beside
+  the customizable badge.
 - **Product characteristics** — fixed per-product lists the customer
   chooses from: size, city, lighting, backing epoxy. Not customisation.
 

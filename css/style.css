@@ -632,6 +632,19 @@ footer {
   padding: 0.2rem 0.6rem;
 }
 
+/* Dimension tags (ticket 20): neutral-light chips beside the amber
+   customizable badge in the modal — same shape, no accent hue. */
+.badge-dimension {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fg);
+  border: 1px solid rgba(242, 242, 242, 0.35);
+  padding: 0.2rem 0.6rem;
+}
+
 /* Product modal (ticket 11): dark panel over backdrop; the dialog is
    position:fixed by user-agent default, so the close button anchors to it */
 #product-modal {
