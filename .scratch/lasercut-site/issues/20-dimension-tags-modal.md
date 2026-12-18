@@ -17,3 +17,5 @@
 - [x] `node --check js/*.js` and `bash scripts/build.sh` pass; modal verified in the browser (tags render beside the badge, no console errors)
 
 **Post-deploy (not an acceptance criterion):** verify the CMS multi-select renders in `/admin` (needs the PAT sign-in). Fallback if `multiple: true` is unsupported by Sveltia: boolean object or list-of-selects.
+
+**Verified 2026-12-18:** the multi-select renders in `/admin` — options Texto/Imagem/Cor with per-product checks (icone keychain: Texto+Imagem checked, Cor unchecked); category select shows the four merged categories. No fallback needed.
