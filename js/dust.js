@@ -192,6 +192,13 @@
     });
   }
 
+  // The hero is on screen at once, so "seen" alone would start the CDN fetch
+  // while the hero image (the LCP) is still downloading: wait for `load`.
+  function bootAfterLoad() {
+    if (document.readyState === 'complete') boot();
+    else window.addEventListener('load', boot);
+  }
+
   // Lazy load: three is only requested once the hero has been seen.
   // Without IntersectionObserver the hero (top of the page) boots directly.
   if ('IntersectionObserver' in window) {
@@ -202,10 +209,10 @@
       if (!visible) return;
       booted = true;
       loadObserver.disconnect();
-      if (webglSupported()) boot();
+      if (webglSupported()) bootAfterLoad();
     });
     loadObserver.observe(hero);
   } else if (webglSupported()) {
-    boot();
+    bootAfterLoad();
   }
 })();

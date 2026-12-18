@@ -20,7 +20,11 @@ so adding a product means adding an item to the list (the list widget's
 add button), not creating a new entry. Photos are plain files in `img/`
 referenced by relative path: upload the file to the repo first (the admin
 has no upload browser yet), then type its path into the product's `photos`
-list. The gallery's pencil icons deep-link to that same single entry.
+list. The gallery's pencil icons and the "+ Nova peça" link deep-link to that same
+single entry; they are hidden from customers and only show when the site is
+opened with `?edit=1` (e.g. `https://dusteffect.github.io/site-lasercut/?edit=1`).
+The admin page loads Sveltia from a pinned version with an integrity hash (see
+`admin/index.html` for how to upgrade it).
 The GitHub backend signs in with a fine-grained personal access token —
 client-side OAuth PKCE is not possible on GitHub, because its token
 endpoint requires the client secret.

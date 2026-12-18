@@ -614,6 +614,10 @@ footer {
   transition: opacity 0.25s ease, color 0.25s ease;
 }
 
+.new-piece[hidden] {
+  display: none;
+}
+
 .new-piece:hover,
 .new-piece:focus-visible {
   opacity: 1;

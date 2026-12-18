@@ -19,6 +19,12 @@ var GALLERY_ITEMS = [];
 // index.html.
 var ADMIN_ENTRY_URL = 'admin/#/collections/products/entries/products';
 
+// Owner controls (pencil + "+ New piece") stay hidden from customers; the
+// owner opens the site with ?edit=1 to see them.
+var EDIT_MODE = /[?&]edit=1(&|$)/.test(window.location.search);
+var newPiece = document.querySelector('#galeria .new-piece');
+if (newPiece) newPiece.hidden = !EDIT_MODE;
+
 // Fetches the catalogue (ticket 15) and re-renders filters + gallery in
 // the active language. A failed fetch leaves the gallery empty and logs
 // nothing to the console (graceful degradation).
@@ -113,20 +119,22 @@ function renderGallery(items, lang) {
       });
       figure.appendChild(img);
       figure.appendChild(caption);
-      // Pencil (ticket 17): a separate control over the card opening the
-      // admin entry. stopPropagation keeps the card's modal closed on
-      // click; Enter/Space stop here too so the card's keydown handler
-      // (above) does not also fire.
-      var edit = document.createElement('a');
-      edit.className = 'card-edit';
-      edit.href = ADMIN_ENTRY_URL;
-      edit.setAttribute('aria-label', I18N[lang]['galeria.edit'] + ': ' + item.title[lang]);
-      edit.textContent = '\u270E';
-      edit.addEventListener('click', function (event) { event.stopPropagation(); });
-      edit.addEventListener('keydown', function (event) {
-        if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
-      });
-      figure.appendChild(edit);
+      if (EDIT_MODE) {
+        // Pencil (ticket 17): a separate control over the card opening the
+        // admin entry. stopPropagation keeps the card's modal closed on
+        // click; Enter/Space stop here too so the card's keydown handler
+        // (above) does not also fire.
+        var edit = document.createElement('a');
+        edit.className = 'card-edit';
+        edit.href = ADMIN_ENTRY_URL;
+        edit.setAttribute('aria-label', I18N[lang]['galeria.edit'] + ': ' + item.title[lang]);
+        edit.textContent = '\u270E';
+        edit.addEventListener('click', function (event) { event.stopPropagation(); });
+        edit.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
+        });
+        figure.appendChild(edit);
+      }
       grid.appendChild(figure);
     });
 }
@@ -292,6 +300,10 @@ function applyLanguage(lang) {
     var key = el.getAttribute('data-i18n');
     var text = I18N[activeLang][key];
     if (text) el.textContent = text;
+  });
+  document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+    var alt = I18N[activeLang][el.getAttribute('data-i18n-alt')];
+    if (alt) el.alt = alt;
   });
   document.documentElement.lang = activeLang;
   document.querySelectorAll('#lang-toggle [data-lang]').forEach(function (el) {

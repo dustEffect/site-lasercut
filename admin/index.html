@@ -72,7 +72,12 @@
   </style>
 </head>
 <body>
-  <script src="https://cdn.jsdelivr.net/npm/@sveltia/cms@5/dist/sveltia-cms.js"></script>
+  <!-- Pinned exact version + SRI: this page holds the GitHub write token, so
+       the bundle must not change underneath it. To upgrade, bump the version
+       and recompute: curl -s <url> | openssl dgst -sha384 -binary | openssl base64 -A -->
+  <script src="https://cdn.jsdelivr.net/npm/@sveltia/cms@5.11.0/dist/sveltia-cms.js"
+          integrity="sha384-lvueH2Qq3wYqRnw9MGtyYNjfsp52NaQJvOnizAHQimrdy2gAzha5ATSRIKya9u8f"
+          crossorigin="anonymous"></script>
   <!-- Ticket 21: preview template — catalogue products rendered as the site's
        product popups. Must load after the bundle (uses the CMS global). -->
   <script src="preview.js"></script>

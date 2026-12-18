@@ -38,7 +38,7 @@ process in `.agents/skills/orchestrate/SKILL.md`.
 | New JS file | Add it to the concat order in `scripts/build.sh` **and** a `<script src>` in `index.html` — the build swaps the four tags for one `js/app.js`. `dist/` is a CI artifact: never edit it by hand |
 | Worked ticket | `**Status:**` of the file in `.scratch/lasercut-site/issues/` + acceptance criteria `[x]` |
 
-Quick check before committing: `node --check js/*.js`, open `index.html` in the browser with no console errors (the catalogue needs a local static server — e.g. `python3 -m http.server` — because the `fetch` of `content/products.json` fails under `file://`), and run `bash scripts/build.sh` to verify the bundle self-check passes.
+Quick check before committing: `node --check js/*.js`, `python3 scripts/check_catalogue.py` (catalogue rules + photo files exist; test: `scripts/check-catalogue-test.py`; CI runs both in the `check` job), open `index.html` in the browser with no console errors (the catalogue needs a local static server — e.g. `python3 -m http.server` — because the `fetch` of `content/products.json` fails under `file://`), and run `bash scripts/build.sh` to verify the bundle self-check passes.
 
 ## Catalogue conventions
 

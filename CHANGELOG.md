@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Audit fixes: the catalogue rules moved out of `build.sh` into `scripts/check_catalogue.py` (+ `check-catalogue-test.py`), now also run by the CI `check` job so a bad CMS save fails before deploy, and extended to require existing photo files and filled PT/EN titles/descriptions; the admin loads Sveltia pinned to 5.11.0 with an SRI hash; the gallery's pencils and "+ Nova peça" link only show with `?edit=1`; the "como é feito" photos now get their EN alt text (`data-i18n-alt` was never applied); three.js is requested after the window `load` event instead of as soon as the hero is seen; redundant font `cp` dropped from the build.
 - "COMO É FEITO" as a full-bleed accordion filmstrip (ticket 14): steps span the viewport width — swipeable scroll-snap carousel on mobile; on desktop (hover pointer) panels are equal and the hovered one grows to ~70% while the others collapse to thin strips (flex-grow 7.5:1, 500ms), with the step text as an overlay that fades/slides in on hover. flexes to the hovered panel; by default panel 1 starts expanded (as if hovered) until the pointer enters the strip. Step 3 photo swapped for a cleaner crop (the old file had bright edge bars that showed once panels expanded); overlay numbers at 2.2rem/700 for legibility over photos. All motion off with `prefers-reduced-motion`.
 
 - Orders Instagram: @dusteffect8080 → @silviadalmeida28 (CTA, footer, meta, docs).
