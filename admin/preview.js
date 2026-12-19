@@ -194,8 +194,11 @@ CMS.registerPreviewTemplate('products', CataloguePreview);
     // Product occupying the top of the pane: hit-test its top edge. The
     // wrapper-bounds loop alone mis-picks when a reflow leaves the line in
     // the gap between items; no hit (scroll 0, gap) means product 0.
+    // Hit inside the list's own column: the pane content can carry layout
+    // gutters (sidebar columns), so its left edge is not the list's left.
     var box = content.getBoundingClientRect();
-    var stack = document.elementsFromPoint(box.left + 80, box.top + 2);
+    var listRect = found.list.getBoundingClientRect();
+    var stack = document.elementsFromPoint(listRect.left + 80, box.top + 2);
     var index = 0;
     for (var i = 0; i < stack.length; i++) {
       var wrapper = stack[i].closest && stack[i].closest('.item-wrapper');
