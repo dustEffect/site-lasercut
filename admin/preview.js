@@ -141,7 +141,6 @@ CMS.registerPreviewTemplate('products', CataloguePreview);
 // focused product's card on focusin. The built-in sync finds no counterpart
 // and leaves the preview alone, so the two never fight over its scroll.
 (function () {
-  var pending = false;
   var ro = null;
   var observed = null;
 
@@ -186,7 +185,6 @@ CMS.registerPreviewTemplate('products', CataloguePreview);
   }
 
   function snap() {
-    pending = false;
     var pane = document.querySelector('.pane[data-mode="edit"]');
     if (!pane) return;
     var content = pane.querySelector('.content');
@@ -223,30 +221,24 @@ CMS.registerPreviewTemplate('products', CataloguePreview);
     if (observed === list) return;
     if (ro) ro.disconnect();
     observed = list;
-    ro = new ResizeObserver(function () {
-      if (!pending) {
-        pending = true;
-        requestAnimationFrame(snap);
-      }
-    });
+    ro = new ResizeObserver(snap);
     ro.observe(list);
   }
 
   // Scroll events do not bubble: listen in the capture phase and only react
   // to the edit pane's scrollable .content, so preview-pane and other pane
-  // scrolling never triggers a snap.
+  // scrolling never triggers a snap. Snap runs synchronously: rAF coalescing
+  // stalled in throttled background tabs and added a frame of latency.
   document.addEventListener(
     'scroll',
     function (event) {
       var target = event.target;
       if (
-        !pending &&
         target.classList &&
         target.classList.contains('content') &&
         target.closest('.pane[data-mode="edit"]')
       ) {
-        pending = true;
-        requestAnimationFrame(snap);
+        snap();
       }
     },
     true
