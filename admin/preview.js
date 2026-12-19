@@ -51,13 +51,14 @@ function ProductCard(props) {
   var carousel = photos.length > 1; /* site modal: thumbs/dots only with >1 photo */
 
   return html`
-    <div data-key-path=${key}>
+    <div data-key-path=${key}
+      style=${index > 0 ? 'border-top: 1px dashed rgba(255, 255, 255, 0.25); padding-top: 2.5rem;' : ''}>
       ${photos.length > 0 && html`
         <div class="modal-photo-wrap" data-key-path=${key + '.photos'}>
           <img id="modal-photo" src=${SITE_BASE + photos[active]} alt=${titlePt} />
           ${carousel && html`
             <div class="modal-dots">
-              ${photos.map(function (src, i) {
+              ${photos.map(function (_, i) {
                 return html`<button type="button"
                   class="modal-dot${i === active ? ' dot-active' : ''}"
                   aria-label=${(i + 1) + ' / ' + photos.length}
