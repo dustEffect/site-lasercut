@@ -9,6 +9,20 @@ Orders via Instagram @silviadalmeida28. Published on GitHub Pages: every push
  `scripts/build.sh` (CSS inlined, four JS files concatenated into `js/app.js`)
  and deploys it.
 
+## Domain (slowcut.pt)
+
+The site is live at https://slowcut.pt — apex only; www intentionally has no
+record (GitHub's "www improperly configured" warning is expected). The custom
+domain lives in repo Settings → Pages (server-side); no CNAME file in the repo.
+
+DNS: Cloudflare (Free), A records → GitHub Pages IPs, all DNS only (grey
+cloud) — proxying breaks GitHub's Let's Encrypt certificate (it would need
+Full (strict) + an origin certificate). Enforce HTTPS is on; GitHub renews
+the certificate itself. Registrar: Amen.
+
+Verify public DNS via DoH (https://dns.google/resolve?name=slowcut.pt&type=A) —
+local dig answers can be stale or intercepted (router DNS).
+
 ## Ticket system
 
 Work lives in `.scratch/lasercut-site/issues/` — one file per ticket,
