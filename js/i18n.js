@@ -36,7 +36,7 @@ var I18N = {
     'encomendar.text': 'Encomendas via Instagram — responde à DM e combinamos tudo.',
     'encomendar.b2b': 'Também fazemos ofertas e brindes de empresa — peças e gravações com o logotipo da tua marca.',
     'encomendar.cta': 'ENCOMENDAR',
-    'footer.handle': '@silviadalmeida28'
+    'footer.handle': '@slowcutatelier'
   },
   en: {
     'hero.tagline': 'The keepsake warms in caring hands.',
@@ -74,6 +74,6 @@ var I18N = {
     'encomendar.text': 'Orders via Instagram — reply to the DM and we sort everything out.',
     'encomendar.b2b': 'We also make corporate gifts — pieces and engravings carrying your company logo.',
     'encomendar.cta': 'ORDER NOW',
-    'footer.handle': '@silviadalmeida28'
+    'footer.handle': '@slowcutatelier'
   }
 };

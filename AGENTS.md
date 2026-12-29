@@ -4,7 +4,7 @@ Static single-page site (pure HTML/CSS/JS sources; CI bundles CSS + JS into
 `dist/` on deploy) showcasing hand-made
 laser-cutting pieces. Dark premium aesthetic — reference: fountainheadny.com
 (wide-tracked uppercase, thin outline buttons). Bilingual PT (default)/EN.
-Orders via Instagram @silviadalmeida28. Published on GitHub Pages: every push
+Orders via Instagram @slowcutatelier. Published on GitHub Pages: every push
  to `main` runs `.github/workflows/ci.yml`, which builds `dist/` with
  `scripts/build.sh` (CSS inlined, four JS files concatenated into `js/app.js`)
  and deploys it.

@@ -319,7 +319,7 @@ function openProductModal(item, lang) {
     ? 'Hi! I\'d like to order: ' + item.title.en
     : 'Olá! Gostava de encomendar: ' + item.title.pt;
   var cta = document.getElementById('modal-cta');
-  cta.href = 'https://ig.me/m/silviadalmeida28?text=' + encodeURIComponent(message);
+  cta.href = 'https://ig.me/m/slowcutatelier?text=' + encodeURIComponent(message);
   cta.textContent = I18N[lang]['encomendar.cta'];
   dialog.showModal();
 }

@@ -3,7 +3,7 @@
 [![AI Ready](https://img.shields.io/badge/AI--Ready-yes-brightgreen?style=flat)](https://github.com/johnpapa/ai-ready)
 
 Static single-page site showcasing hand-made laser-cutting pieces. Orders via
-Instagram [@silviadalmeida28](https://instagram.com/silviadalmeida28).
+Instagram [@slowcutatelier](https://instagram.com/slowcutatelier).
 Published on GitHub Pages at [slowcut.pt](https://slowcut.pt). Every push to `main` runs `.github/workflows/ci.yml`:
 `scripts/build.sh` inlines the CSS and concatenates the four JS files into
 `dist/js/app.js`, and the workflow deploys `dist/`.
